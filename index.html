@@ -1024,19 +1024,22 @@
       const userObj = await getStudentByUsername(savedUser);
       if (userObj) {
         currentUser = userObj;
-        subscribeToCurrentStudent(savedUser);
+        await subscribeToCurrentStudent(savedUser);
         loadStudentDashboard();
       } else {
         localStorage.removeItem("bm_session");
       }
     }
 
-    function subscribeToCurrentStudent(username) {
+    async function subscribeToCurrentStudent(username) {
       if (unsubscribeCurrentStudentListener) {
         unsubscribeCurrentStudentListener();
         unsubscribeCurrentStudentListener = null;
       }
-      if (useLocalFallback || !db || !auth || !auth.currentUser || !username) return;
+      if (!username) return;
+
+      const cloudOk = await ensureCloudReady();
+      if (!cloudOk || !db) return;
 
       const cleanUser = username.trim().toLowerCase();
       const studentRef = doc(db, "artifacts", appId, "public", "data", "students", cleanUser);
@@ -1479,7 +1482,14 @@
             return;
           }
           target.balance = currentBal - 1;
-          await saveStudentRecord(target);
+          const cloudOk = await ensureCloudReady();
+          if (cloudOk && db) {
+            await updateDoc(doc(db, "artifacts", appId, "public", "data", "students", uname), {
+              balance: increment(-1)
+            });
+          } else {
+            await saveStudentRecord(target);
+          }
           const houseMeta = HOUSES_META[target.house] || HOUSES_META.pardo;
           await logBankActivity(target.house, `El profesor restó 1 moneda a ${target.nombre} ${target.apellido} (${houseMeta.name})`);
           if (currentUser && currentUser.username === uname) {
@@ -1498,7 +1508,15 @@
           if (!target) return;
           target.balance = (Number(target.balance) || 0) + 1;
           target.totalEarned = (Number(target.totalEarned) || 0) + 1;
-          await saveStudentRecord(target);
+          const cloudOk = await ensureCloudReady();
+          if (cloudOk && db) {
+            await updateDoc(doc(db, "artifacts", appId, "public", "data", "students", uname), {
+              balance: increment(1),
+              totalEarned: increment(1)
+            });
+          } else {
+            await saveStudentRecord(target);
+          }
           const houseMeta = HOUSES_META[target.house] || HOUSES_META.pardo;
           await logBankActivity(target.house, `El profesor asignó +1 moneda a ${target.nombre} ${target.apellido} (${houseMeta.name})`);
           if (currentUser && currentUser.username === uname) {
@@ -1517,7 +1535,15 @@
           if (!target) return;
           target.balance = (Number(target.balance) || 0) + 10;
           target.totalEarned = (Number(target.totalEarned) || 0) + 10;
-          await saveStudentRecord(target);
+          const cloudOk = await ensureCloudReady();
+          if (cloudOk && db) {
+            await updateDoc(doc(db, "artifacts", appId, "public", "data", "students", uname), {
+              balance: increment(10),
+              totalEarned: increment(10)
+            });
+          } else {
+            await saveStudentRecord(target);
+          }
           const houseMeta = HOUSES_META[target.house] || HOUSES_META.pardo;
           await logBankActivity(target.house, `El profesor asignó +10 monedas a ${target.nombre} ${target.apellido} (${houseMeta.name})`);
           if (currentUser && currentUser.username === uname) {
