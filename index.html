@@ -420,6 +420,25 @@
             </div>
           </div>
 
+          <!-- Buscador por Apellido y Filtro por Grupo -->
+          <div class="flex flex-wrap items-center justify-between gap-2.5 bg-slate-950/70 border border-slate-800 rounded-xl p-3">
+            <div class="relative flex-1 min-w-[200px]">
+              <i class="fa-solid fa-magnifying-glass text-slate-500 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input type="text" id="prof-search-student" placeholder="Buscar por apellido, nombre o usuario..." class="w-full pl-9 pr-3.5 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs sm:text-sm text-white focus:border-amber-500 focus:outline-none">
+            </div>
+            <div class="flex items-center gap-2">
+              <select id="prof-filter-group" class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs sm:text-sm text-white font-semibold focus:border-amber-500 focus:outline-none cursor-pointer">
+                <option value="ALL">Todos los grupos</option>
+                <option value="A">Grupo A</option>
+                <option value="B">Grupo B</option>
+                <option value="C">Grupo C</option>
+              </select>
+              <button type="button" id="prof-clear-filters" class="hidden px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300 cursor-pointer" title="Limpiar búsqueda">
+                Limpiar
+              </button>
+            </div>
+          </div>
+
           <!-- Tabla de Alumnos -->
           <div class="overflow-x-auto max-h-80 border border-slate-800 rounded-xl bg-slate-950">
             <table class="w-full text-left text-xs sm:text-sm">
@@ -472,10 +491,6 @@
       getDocs
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // =========================================================================
-    // PASO 1: PEGA AQUÍ LAS LLAVES DE TU PROYECTO DE FIREBASE PARA GITHUB PAGES
-    // (Reemplaza los textos "TU_..." con los valores que te da Firebase)
-    // =========================================================================
     const MI_CONFIGURACION_FIREBASE = {
       apiKey: "AIzaSyDZHxFJmj67zZS8olmqxVYRdoo_wlRVVrc",
       authDomain: "banco-matematicas.firebaseapp.com",
@@ -491,10 +506,10 @@
     const appId = "banco-matematico";
 
     const HOUSES_META = {
-      pardo: { name: "PARDO", colorName: "", bg: "bg-amber-900", border: "border-amber-700", text: "text-amber-400", bar: "bg-amber-600", icon: "fa-paw" },
-      polar: { name: "POLAR", colorName: "", bg: "bg-sky-900", border: "border-sky-600", text: "text-sky-400", bar: "bg-sky-500", icon: "fa-snowflake" },
-      kodiak: { name: "KODIAK", colorName: "", bg: "bg-red-900", border: "border-red-600", text: "text-red-400", bar: "bg-red-500", icon: "fa-fire" },
-      grizzlie: { name: "GRIZZLIE", colorName: "", bg: "bg-emerald-900", border: "border-emerald-600", text: "text-emerald-400", bar: "bg-emerald-500", icon: "fa-tree" }
+      pardo: { name: "PARDO", colorName: "Café", bg: "bg-amber-900", border: "border-amber-700", text: "text-amber-400", bar: "bg-amber-600", icon: "fa-paw" },
+      polar: { name: "POLAR", colorName: "Azul", bg: "bg-sky-900", border: "border-sky-600", text: "text-sky-400", bar: "bg-sky-500", icon: "fa-snowflake" },
+      kodiak: { name: "KODIAK", colorName: "Rojo", bg: "bg-red-900", border: "border-red-600", text: "text-red-400", bar: "bg-red-500", icon: "fa-fire" },
+      grizzlie: { name: "GRIZZLIE", colorName: "Verde", bg: "bg-emerald-900", border: "border-emerald-600", text: "text-emerald-400", bar: "bg-emerald-500", icon: "fa-tree" }
     };
 
     const OFFICIAL_COINS_META = {
@@ -966,7 +981,7 @@
 
         currentUser = newStudent;
         localStorage.setItem("bm_session", generatedUsername);
-        subscribeToCurrentStudent(generatedUsername);
+        await subscribeToCurrentStudent(generatedUsername);
 
         document.getElementById("form-register").reset();
         document.getElementById("generated-username-display").textContent = generatedUsername;
@@ -1008,7 +1023,7 @@
 
         currentUser = userObj;
         localStorage.setItem("bm_session", username);
-        subscribeToCurrentStudent(username);
+        await subscribeToCurrentStudent(username);
         document.getElementById("form-login").reset();
         loadStudentDashboard();
         showToast(`¡Bienvenido de nuevo, ${currentUser.nombre}!`, "success");
@@ -1061,7 +1076,6 @@
             }
             return;
           }
-
           const updatedData = snap.data();
           if (currentUser && currentUser.username === cleanUser) {
             currentUser = updatedData;
@@ -1399,12 +1413,69 @@
       }
     }
 
+    async function updateStudentBalanceByProfessor(target, delta) {
+      const nextBalance = Math.max(0, (Number(target.balance) || 0) + delta);
+      target.balance = nextBalance;
+      if (delta > 0) {
+        target.totalEarned = (Number(target.totalEarned) || 0) + delta;
+      }
+
+      const localUsers = JSON.parse(localStorage.getItem("bm_users") || "{}");
+      localUsers[target.username] = target;
+      localStorage.setItem("bm_users", JSON.stringify(localUsers));
+
+      const cloudOk = await ensureCloudReady();
+      if (cloudOk && db) {
+        try {
+          const patch = { balance: nextBalance };
+          if (delta > 0) {
+            patch.totalEarned = increment(delta);
+          }
+          await updateDoc(doc(db, "artifacts", appId, "public", "data", "students", target.username), patch);
+        } catch (err) {
+          console.error("Error actualizando saldo en Firestore:", err);
+          await saveStudentRecord(target);
+        }
+      }
+    }
+
     function renderProfessorStudentsTable(studentsArray) {
       allStudentsCache = studentsArray.sort((a, b) =>
         (a.apellido || "").localeCompare(b.apellido || "")
       );
 
-      document.getElementById("prof-students-count").textContent = allStudentsCache.length;
+      const searchInput = document.getElementById("prof-search-student");
+      const groupSelect = document.getElementById("prof-filter-group");
+      const clearBtn = document.getElementById("prof-clear-filters");
+
+      const queryText = (searchInput ? searchInput.value : "")
+        .trim()
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+      const selectedGroup = groupSelect ? groupSelect.value : "ALL";
+
+      if (clearBtn) {
+        clearBtn.classList.toggle("hidden", !queryText && selectedGroup === "ALL");
+      }
+
+      const filteredStudents = allStudentsCache.filter((s) => {
+        const matchesGroup = selectedGroup === "ALL" || (s.group || "") === selectedGroup;
+        if (!matchesGroup) return false;
+        if (!queryText) return true;
+
+        const searchable = `${s.apellido || ""} ${s.nombre || ""} ${s.username || ""}`
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "");
+        return searchable.includes(queryText);
+      });
+
+      document.getElementById("prof-students-count").textContent =
+        filteredStudents.length === allStudentsCache.length
+          ? `${allStudentsCache.length}`
+          : `${filteredStudents.length} de ${allStudentsCache.length}`;
+
       const tbody = document.getElementById("prof-students-table");
 
       if (allStudentsCache.length === 0) {
@@ -1412,7 +1483,12 @@
         return;
       }
 
-      tbody.innerHTML = allStudentsCache.map((s) => {
+      if (filteredStudents.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" class="p-6 text-center text-slate-500 italic">No se encontraron alumnos con ese apellido o grupo.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filteredStudents.map((s) => {
         const houseMeta = HOUSES_META[s.house] || HOUSES_META.pardo;
         const pc = s.purchasedCoins || { semilla: 0, virtud: 0, caballero: 0 };
         const isRevealed = revealedPasswords.has(s.username);
@@ -1481,15 +1557,7 @@
             showToast(`${target.nombre} ya tiene 0 monedas`, "error");
             return;
           }
-          target.balance = currentBal - 1;
-          const cloudOk = await ensureCloudReady();
-          if (cloudOk && db) {
-            await updateDoc(doc(db, "artifacts", appId, "public", "data", "students", uname), {
-              balance: increment(-1)
-            });
-          } else {
-            await saveStudentRecord(target);
-          }
+          await updateStudentBalanceByProfessor(target, -1);
           const houseMeta = HOUSES_META[target.house] || HOUSES_META.pardo;
           await logBankActivity(target.house, `El profesor restó 1 moneda a ${target.nombre} ${target.apellido} (${houseMeta.name})`);
           if (currentUser && currentUser.username === uname) {
@@ -1506,17 +1574,7 @@
           const uname = btn.dataset.addOne;
           const target = allStudentsCache.find((st) => st.username === uname);
           if (!target) return;
-          target.balance = (Number(target.balance) || 0) + 1;
-          target.totalEarned = (Number(target.totalEarned) || 0) + 1;
-          const cloudOk = await ensureCloudReady();
-          if (cloudOk && db) {
-            await updateDoc(doc(db, "artifacts", appId, "public", "data", "students", uname), {
-              balance: increment(1),
-              totalEarned: increment(1)
-            });
-          } else {
-            await saveStudentRecord(target);
-          }
+          await updateStudentBalanceByProfessor(target, 1);
           const houseMeta = HOUSES_META[target.house] || HOUSES_META.pardo;
           await logBankActivity(target.house, `El profesor asignó +1 moneda a ${target.nombre} ${target.apellido} (${houseMeta.name})`);
           if (currentUser && currentUser.username === uname) {
@@ -1533,17 +1591,7 @@
           const uname = btn.dataset.addCoins;
           const target = allStudentsCache.find((st) => st.username === uname);
           if (!target) return;
-          target.balance = (Number(target.balance) || 0) + 10;
-          target.totalEarned = (Number(target.totalEarned) || 0) + 10;
-          const cloudOk = await ensureCloudReady();
-          if (cloudOk && db) {
-            await updateDoc(doc(db, "artifacts", appId, "public", "data", "students", uname), {
-              balance: increment(10),
-              totalEarned: increment(10)
-            });
-          } else {
-            await saveStudentRecord(target);
-          }
+          await updateStudentBalanceByProfessor(target, 10);
           const houseMeta = HOUSES_META[target.house] || HOUSES_META.pardo;
           await logBankActivity(target.house, `El profesor asignó +10 monedas a ${target.nombre} ${target.apellido} (${houseMeta.name})`);
           if (currentUser && currentUser.username === uname) {
@@ -1733,6 +1781,21 @@
         await setDoc(doc(db, "artifacts", appId, "public", "data", "houses", "scores"), resetState);
       }
       showToast("Marcadores y monedas oficiales de las 4 casas reiniciados a 0", "success");
+    });
+
+    // Filtros de búsqueda por apellido y grupo en Panel del Profesor
+    document.getElementById("prof-search-student").addEventListener("input", () => {
+      renderProfessorStudentsTable(allStudentsCache);
+    });
+
+    document.getElementById("prof-filter-group").addEventListener("change", () => {
+      renderProfessorStudentsTable(allStudentsCache);
+    });
+
+    document.getElementById("prof-clear-filters").addEventListener("click", () => {
+      document.getElementById("prof-search-student").value = "";
+      document.getElementById("prof-filter-group").value = "ALL";
+      renderProfessorStudentsTable(allStudentsCache);
     });
 
     // Arrancar aplicación
