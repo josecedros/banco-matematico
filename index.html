@@ -543,6 +543,7 @@
     let pendingUrlCode = null;
     let userPendingDeletion = null;
     let unsubscribeStudentsListener = null;
+    let unsubscribeCurrentStudentListener = null;
     const revealedPasswords = new Set();
 
     // ==========================================
@@ -769,7 +770,6 @@
     }
 
     function getActiveFirebaseConfig() {
-      // 1. Si el usuario ya pegó sus credenciales propias de Firebase (para GitHub Pages / Sites)
       if (
         MI_CONFIGURACION_FIREBASE &&
         MI_CONFIGURACION_FIREBASE.apiKey &&
@@ -777,7 +777,6 @@
       ) {
         return MI_CONFIGURACION_FIREBASE;
       }
-      // 2. Si está ejecutándose dentro de la vista previa de Gemini
       if (typeof __firebase_config !== "undefined" && __firebase_config) {
         return typeof __firebase_config === "string"
           ? JSON.parse(__firebase_config)
@@ -967,6 +966,7 @@
 
         currentUser = newStudent;
         localStorage.setItem("bm_session", generatedUsername);
+        subscribeToCurrentStudent(generatedUsername);
 
         document.getElementById("form-register").reset();
         document.getElementById("generated-username-display").textContent = generatedUsername;
@@ -1008,6 +1008,7 @@
 
         currentUser = userObj;
         localStorage.setItem("bm_session", username);
+        subscribeToCurrentStudent(username);
         document.getElementById("form-login").reset();
         loadStudentDashboard();
         showToast(`¡Bienvenido de nuevo, ${currentUser.nombre}!`, "success");
@@ -1023,10 +1024,54 @@
       const userObj = await getStudentByUsername(savedUser);
       if (userObj) {
         currentUser = userObj;
+        subscribeToCurrentStudent(savedUser);
         loadStudentDashboard();
       } else {
         localStorage.removeItem("bm_session");
       }
+    }
+
+    function subscribeToCurrentStudent(username) {
+      if (unsubscribeCurrentStudentListener) {
+        unsubscribeCurrentStudentListener();
+        unsubscribeCurrentStudentListener = null;
+      }
+      if (useLocalFallback || !db || !auth || !auth.currentUser || !username) return;
+
+      const cleanUser = username.trim().toLowerCase();
+      const studentRef = doc(db, "artifacts", appId, "public", "data", "students", cleanUser);
+      unsubscribeCurrentStudentListener = onSnapshot(
+        studentRef,
+        (snap) => {
+          if (!snap.exists()) {
+            if (currentUser && currentUser.username === cleanUser) {
+              currentUser = null;
+              localStorage.removeItem("bm_session");
+              if (unsubscribeCurrentStudentListener) {
+                unsubscribeCurrentStudentListener();
+                unsubscribeCurrentStudentListener = null;
+              }
+              document.getElementById("auth-section").classList.remove("hidden");
+              document.getElementById("student-dashboard").classList.add("hidden");
+              document.getElementById("btn-logout").classList.add("hidden");
+              showToast("Tu cuenta fue eliminada por el profesor.", "error");
+            }
+            return;
+          }
+
+          const updatedData = snap.data();
+          if (currentUser && currentUser.username === cleanUser) {
+            currentUser = updatedData;
+            const localUsers = JSON.parse(localStorage.getItem("bm_users") || "{}");
+            localUsers[cleanUser] = updatedData;
+            localStorage.setItem("bm_users", JSON.stringify(localUsers));
+            loadStudentDashboard();
+          }
+        },
+        (err) => {
+          console.warn("Error en listener en vivo del alumno:", err);
+        }
+      );
     }
 
     function loadStudentDashboard() {
@@ -1074,6 +1119,10 @@
     }
 
     document.getElementById("btn-logout").addEventListener("click", () => {
+      if (unsubscribeCurrentStudentListener) {
+        unsubscribeCurrentStudentListener();
+        unsubscribeCurrentStudentListener = null;
+      }
       currentUser = null;
       localStorage.removeItem("bm_session");
       document.getElementById("auth-section").classList.remove("hidden");
