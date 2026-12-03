@@ -318,19 +318,16 @@
 
       <!-- Actividad Reciente del Banco (Ancha en la parte inferior en pantalla inicial; en barra derecha al iniciar sesión) -->
       <div id="recent-activity-section" class="xl:col-span-12 w-full flex-1 flex flex-col bg-slate-900/85 border border-slate-800/90 rounded-3xl p-4 sm:p-5 shadow-2xl">
-        <div class="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-slate-800/80 shrink-0">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-8 h-8 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 text-sm shrink-0">
-              <i class="fa-solid fa-clock-rotate-left"></i>
-            </div>
-            <div class="min-w-0 flex items-center gap-2">
-              <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-tight text-white truncate">
-                Actividad Reciente
-              </h3>
-              <span class="hidden sm:inline text-xs text-slate-400">&bull; Historial cronológico en vivo</span>
-            </div>
+        <div class="flex items-center gap-3 pb-2.5 mb-2.5 border-b border-slate-800/80 shrink-0">
+          <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 text-sm shrink-0">
+            <i class="fa-solid fa-clock-rotate-left"></i>
           </div>
-          <span id="recent-activity-count" class="text-xs text-amber-300 bg-amber-500/10 border border-amber-500/25 px-2.5 py-0.5 rounded-full font-bold shrink-0">0</span>
+          <div class="min-w-0">
+            <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-tight text-white leading-tight">
+              Actividad Reciente
+            </h3>
+            <p class="text-[11px] text-slate-400 leading-tight mt-0.5">Historial cronológico en vivo</p>
+          </div>
         </div>
         <div id="recent-activity-list" class="flex flex-col gap-2 overflow-y-auto flex-1 min-h-[160px] max-h-[260px] pr-1">
           <div class="py-4 text-center text-slate-500 italic text-xs my-auto">Sin movimientos recientes.</div>
@@ -718,9 +715,12 @@
     let userPendingDeletion = null;
     let unsubscribeStudentsListener = null;
     let unsubscribeCurrentStudentListener = null;
+    let isCompactSidebarActivity = false;
+    let latestActivityCache = null;
     const revealedPasswords = new Set();
 
     function syncActivityLayout(isLoggedIn) {
+      isCompactSidebarActivity = Boolean(isLoggedIn);
       const activitySection = document.getElementById("recent-activity-section");
       const activityList = document.getElementById("recent-activity-list");
       const rightSidebar = document.getElementById("right-sidebar");
@@ -732,7 +732,7 @@
       if (isLoggedIn) {
         // Dentro de la barra lateral derecha, debajo del perfil del alumno y arriba de Cobrar Código
         activitySection.className = "w-full flex flex-col bg-slate-900/85 border border-slate-800/90 rounded-3xl p-4 sm:p-5 shadow-2xl";
-        activityList.className = "flex flex-col gap-2 overflow-y-auto max-h-[210px] pr-1";
+        activityList.className = "flex flex-col gap-2 overflow-y-auto max-h-[230px] pr-1";
         if (claimCard) {
           rightSidebar.insertBefore(activitySection, claimCard);
         } else {
@@ -744,6 +744,8 @@
         activityList.className = "flex flex-col gap-2 overflow-y-auto flex-1 min-h-[160px] max-h-[260px] pr-1";
         mainGrid.appendChild(activitySection);
       }
+
+      renderRecentActivity(latestActivityCache);
     }
 
     // ==========================================
@@ -916,22 +918,20 @@
     }
 
     function renderRecentActivity(listFromFirebase) {
+      if (Array.isArray(listFromFirebase)) {
+        latestActivityCache = listFromFirebase;
+      }
       const container = document.getElementById("recent-activity-list");
-      const countEl = document.getElementById("recent-activity-count");
-      const rawItems = Array.isArray(listFromFirebase)
-        ? [...listFromFirebase]
+      const rawItems = Array.isArray(latestActivityCache)
+        ? [...latestActivityCache]
         : JSON.parse(localStorage.getItem("bm_activity") || "[]");
 
       // Ordenar cronológicamente del más reciente al más antiguo
       const items = rawItems.sort((a, b) => (Number(b.timestamp) || 0) - (Number(a.timestamp) || 0));
 
       if (!items || items.length === 0) {
-        if (countEl) countEl.textContent = "0";
         container.innerHTML = '<div class="py-8 text-center text-slate-500 italic text-xs col-span-full">Sin movimientos recientes.</div>';
         return;
-      }
-      if (countEl) {
-        countEl.textContent = `${items.length}`;
       }
       container.innerHTML = items.map((item) => {
         const meta = HOUSES_META[item.house] || HOUSES_META.pardo;
@@ -946,6 +946,25 @@
         else if (lowerTxt.includes("restó")) actionIcon = "fa-minus";
         else if (lowerTxt.includes("asignó")) actionIcon = "fa-gift";
         else if (lowerTxt.includes("automáticamente") || lowerTxt.includes("completó")) actionIcon = "fa-circle-check";
+
+        if (isCompactSidebarActivity) {
+          // Modo legible en columna derecha (panel del alumno): texto completo sin recortes y sin fecha/hora para ahorrar espacio
+          const cleanTxt = txt.replace(/\s*\([A-Z]+\)\s*$/i, "");
+          return `
+            <div class="bg-slate-950/90 hover:bg-slate-950 border border-slate-800/90 hover:border-slate-700 rounded-xl px-3 py-2.5 flex items-start gap-2.5 transition shadow-sm">
+              <div class="w-7 h-7 rounded-lg ${meta.bg} border ${meta.border} flex items-center justify-center ${meta.text} text-xs shrink-0 mt-0.5">
+                <i class="fa-solid ${actionIcon}"></i>
+              </div>
+              <div class="min-w-0 flex-1">
+                <p class="text-xs text-slate-100 font-medium leading-snug break-words">${escapeHtml(cleanTxt)}</p>
+                <span class="inline-flex items-center gap-1 mt-1 px-1.5 py-0.5 rounded text-[9px] font-extrabold uppercase tracking-wider ${meta.bg} ${meta.text} border ${meta.border}">
+                  <i class="fa-solid ${meta.icon} text-[8px]"></i>
+                  ${meta.name}
+                </span>
+              </div>
+            </div>
+          `;
+        }
 
         let dateLabel = "";
         if (item.timestamp) {
