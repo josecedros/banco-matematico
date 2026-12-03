@@ -51,11 +51,11 @@
   <main class="max-w-6xl mx-auto px-4 py-6 flex-1 w-full space-y-8">
 
     <!-- Marcador en Vivo de las 4 Casas -->
-    <section>
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <h2 class="text-lg sm:text-xl font-extrabold flex items-center gap-2 text-white">
+    <section class="bg-slate-900/60 border border-slate-800/90 rounded-3xl p-5 sm:p-6 shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+        <h2 class="text-base sm:text-lg font-extrabold flex items-center gap-2.5 text-white tracking-tight">
           <i class="fa-solid fa-trophy text-amber-400"></i>
-          <span>Marcador Copa de Casas</span>
+          <span>MARCADOR OFICIAL DE LA COPA DE CASAS</span>
         </h2>
         <span id="connection-badge" class="text-xs font-semibold text-emerald-400 bg-emerald-950/60 px-3 py-1 rounded-full border border-emerald-500/30 flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -63,24 +63,26 @@
         </span>
       </div>
 
-      <div id="houses-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div id="houses-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <!-- Tarjetas generadas dinámicamente -->
       </div>
     </section>
 
     <!-- Sección de Acceso / Registro del Alumno -->
-    <section id="auth-section" class="max-w-md mx-auto bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-2xl">
-      <div class="flex bg-slate-950 p-1 rounded-xl mb-6 border border-slate-800">
-        <button type="button" id="tab-login" class="flex-1 py-2.5 text-xs sm:text-sm font-extrabold rounded-lg bg-amber-500 text-slate-950 transition cursor-pointer">
-          Ya tengo usuario
+    <section id="auth-section" class="max-w-xl mx-auto bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl">
+      <div class="grid grid-cols-2 border-b border-slate-800 bg-slate-950/60">
+        <button type="button" id="tab-login" class="py-4 text-xs sm:text-sm font-extrabold text-amber-400 border-b-2 border-amber-400 bg-slate-900 transition flex items-center justify-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-key"></i>
+          <span>Iniciar Sesión</span>
         </button>
-        <button type="button" id="tab-register" class="flex-1 py-2.5 text-xs sm:text-sm font-extrabold rounded-lg text-slate-400 hover:text-white transition cursor-pointer">
-          Soy Nuevo (Registrarme)
+        <button type="button" id="tab-register" class="py-4 text-xs sm:text-sm font-extrabold text-slate-400 hover:text-slate-200 border-b-2 border-transparent transition flex items-center justify-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-user-plus"></i>
+          <span>Crear Cuenta Nueva</span>
         </button>
       </div>
 
       <!-- Formulario Iniciar Sesión -->
-      <form id="form-login" class="space-y-4">
+      <form id="form-login" class="p-6 sm:p-8 space-y-4">
         <div>
           <label for="login-username" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Tu Usuario Generado</label>
           <input type="text" id="login-username" required autocomplete="username" placeholder="ej. lopez.sofia482" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-amber-500 focus:outline-none">
@@ -95,7 +97,7 @@
       </form>
 
       <!-- Formulario Registro Nuevo -->
-      <form id="form-register" class="hidden space-y-4">
+      <form id="form-register" class="hidden p-6 sm:p-8 space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="reg-apellido" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Primer Apellido</label>
@@ -301,18 +303,19 @@
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- Actividad Reciente del Banco (Abajo de la página y solo al iniciar sesión) -->
-      <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5 sm:p-6">
-        <div class="flex items-center justify-between gap-2 mb-3">
-          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 flex items-center gap-2">
-            <i class="fa-solid fa-clock-rotate-left text-amber-400"></i>
-            <span>Actividad Reciente del Banco</span>
-          </h3>
-        </div>
-        <div id="recent-activity-list" class="space-y-2 max-h-60 overflow-y-auto pr-1">
-          <p class="text-slate-500 italic text-xs">Sin movimientos recientes.</p>
-        </div>
+    <!-- Actividad Reciente del Banco (Siempre visible hasta abajo, con o sin sesión iniciada) -->
+    <section id="recent-activity-section" class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 flex items-center gap-2">
+          <i class="fa-solid fa-clock-rotate-left text-amber-400"></i>
+          <span>Actividad Reciente del Banco (Historial Cronológico Completo)</span>
+        </h3>
+        <span id="recent-activity-count" class="text-[11px] text-slate-400 font-semibold">0 movimientos</span>
+      </div>
+      <div id="recent-activity-list" class="space-y-2 max-h-96 overflow-y-auto pr-1">
+        <p class="text-slate-500 italic text-xs">Sin movimientos recientes.</p>
       </div>
     </section>
   </main>
@@ -588,8 +591,6 @@
       increment,
       arrayUnion,
       addDoc,
-      query,
-      limit,
       getDocs
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
@@ -608,10 +609,46 @@
     const appId = "banco-matematico";
 
     const HOUSES_META = {
-      pardo: { name: "PARDO", colorName: "Café", bg: "bg-amber-900", border: "border-amber-700", text: "text-amber-400", bar: "bg-amber-600", icon: "fa-paw" },
-      polar: { name: "POLAR", colorName: "Azul", bg: "bg-sky-900", border: "border-sky-600", text: "text-sky-400", bar: "bg-sky-500", icon: "fa-snowflake" },
-      kodiak: { name: "KODIAK", colorName: "Rojo", bg: "bg-red-900", border: "border-red-600", text: "text-red-400", bar: "bg-red-500", icon: "fa-fire" },
-      grizzlie: { name: "GRIZZLIE", colorName: "Verde", bg: "bg-emerald-900", border: "border-emerald-600", text: "text-emerald-400", bar: "bg-emerald-500", icon: "fa-tree" }
+      pardo: {
+        name: "PARDO",
+        colorName: "Café",
+        bg: "bg-amber-900/40",
+        border: "border-amber-600/50",
+        text: "text-amber-500",
+        subText: "text-amber-500/90",
+        bar: "bg-gradient-to-r from-amber-800 to-amber-500",
+        icon: "fa-paw"
+      },
+      polar: {
+        name: "POLAR",
+        colorName: "Azul",
+        bg: "bg-sky-900/40",
+        border: "border-sky-500/50",
+        text: "text-sky-400",
+        subText: "text-sky-400/90",
+        bar: "bg-gradient-to-r from-sky-700 to-sky-400",
+        icon: "fa-snowflake"
+      },
+      kodiak: {
+        name: "KODIAK",
+        colorName: "Rojo",
+        bg: "bg-rose-900/40",
+        border: "border-rose-500/50",
+        text: "text-rose-400",
+        subText: "text-rose-400/90",
+        bar: "bg-gradient-to-r from-rose-700 to-rose-500",
+        icon: "fa-fire-flame-curved"
+      },
+      grizzlie: {
+        name: "GRIZZLIE",
+        colorName: "Verde",
+        bg: "bg-emerald-900/40",
+        border: "border-emerald-500/50",
+        text: "text-emerald-400",
+        subText: "text-emerald-400/90",
+        bar: "bg-gradient-to-r from-emerald-700 to-emerald-400",
+        icon: "fa-tree"
+      }
     };
 
     const OFFICIAL_COINS_META = {
@@ -749,11 +786,25 @@
     // ==========================================
     function renderHouses() {
       const grid = document.getElementById("houses-grid");
+      const memberCounts = { pardo: 0, polar: 0, kodiak: 0, grizzlie: 0 };
+      const studentsSource =
+        allStudentsCache && allStudentsCache.length > 0
+          ? allStudentsCache
+          : Object.values(JSON.parse(localStorage.getItem("bm_users") || "{}"));
+
+      studentsSource.forEach((st) => {
+        const hKey = String(st.house || "").toLowerCase();
+        if (Object.prototype.hasOwnProperty.call(memberCounts, hKey)) {
+          memberCounts[hKey] += 1;
+        }
+      });
+
       const entries = Object.keys(HOUSES_META).map((key) => {
         const c = (housesData.coins && housesData.coins[key]) || { semilla: 0, virtud: 0, caballero: 0 };
         return {
           key,
           points: Number(housesData[key]) || 0,
+          members: memberCounts[key] || 0,
           semilla: Number(c.semilla) || 0,
           virtud: Number(c.virtud) || 0,
           caballero: Number(c.caballero) || 0,
@@ -770,41 +821,46 @@
       });
 
       grid.innerHTML = entries.map((h) => {
-        const pct = Math.min(100, Math.round((h.points / maxPoints) * 100));
+        const pct = Math.max(6, Math.min(100, Math.round((h.points / maxPoints) * 100)));
         const isLeader = h.points > 0 && h.points === leaderPoints;
+        const membersLabel = `${h.members} ${h.members === 1 ? "integrante" : "integrantes"}`;
         return `
-          <div class="house-card bg-slate-900 border ${isLeader ? "border-amber-400 shadow-lg shadow-amber-500/10" : h.border} rounded-2xl p-5 relative overflow-hidden flex flex-col justify-between">
-            ${isLeader ? '<div class="absolute top-3.5 right-3.5 text-amber-400 text-lg" title="Casa Líder"><i class="fa-solid fa-crown"></i></div>' : ""}
+          <div class="house-card bg-slate-950/90 border ${isLeader ? "border-amber-400 shadow-lg shadow-amber-500/10" : h.border} rounded-2xl p-5 relative overflow-hidden flex flex-col justify-between gap-4">
+            ${isLeader ? '<div class="absolute top-2.5 right-3 text-amber-400 text-xs" title="Casa Líder"><i class="fa-solid fa-crown"></i></div>' : ""}
             <div>
-              <div class="flex items-center gap-3 mb-3">
-                <div class="w-11 h-11 rounded-xl ${h.bg} border ${h.border} flex items-center justify-center text-white text-xl shrink-0">
-                  <i class="fa-solid ${h.icon}"></i>
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-11 h-11 rounded-xl ${h.bg} border ${h.border} flex items-center justify-center ${h.text} text-xl shrink-0">
+                    <i class="fa-solid ${h.icon}"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <h3 class="font-extrabold text-sm sm:text-base tracking-wide ${h.text} truncate">${h.name}</h3>
+                    <p class="text-xs text-slate-400 mt-0.5">${membersLabel}</p>
+                  </div>
                 </div>
-                <div>
-                  <h3 class="font-extrabold text-base sm:text-lg tracking-wide text-white">${h.name}</h3>
+                <div class="text-right shrink-0">
+                  <span class="text-2xl sm:text-3xl font-black text-white leading-none block">${h.points}</span>
+                  <span class="block text-[10px] uppercase tracking-wider ${h.subText} font-extrabold mt-1">PUNTOS</span>
                 </div>
               </div>
-              <div class="flex items-baseline justify-between mb-2">
-                <span class="text-3xl font-black text-white">${h.points}</span>
-                <span class="text-xs text-slate-400 uppercase font-bold tracking-wider">puntos totales</span>
-              </div>
-              <div class="w-full h-2.5 bg-slate-950 rounded-full overflow-hidden mb-4">
-                <div class="h-full ${h.bar} transition-all duration-500" style="width: ${pct}%"></div>
+
+              <div class="w-full h-2.5 bg-slate-800/90 rounded-full overflow-hidden mt-4">
+                <div class="h-full ${h.bar} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
               </div>
             </div>
 
             <!-- Desglose de Monedas Oficiales Compradas -->
-            <div class="grid grid-cols-3 gap-1.5 pt-3 border-t border-slate-800/80 text-center">
-              <div class="bg-emerald-950/50 border border-emerald-700/40 rounded-lg py-1.5 px-1" title="Monedas Semilla Cedros (1 pt c/u)">
-                <p class="text-[10px] font-bold text-emerald-400 uppercase">Semilla</p>
+            <div class="grid grid-cols-3 gap-2 pt-3 border-t border-slate-800/80 text-center">
+              <div class="bg-emerald-950/40 border border-emerald-700/40 rounded-xl py-1.5 px-2" title="Monedas Semilla Cedros (1 pt c/u)">
+                <p class="text-[10px] font-bold text-emerald-400 uppercase tracking-wide">Semilla</p>
                 <p class="text-sm font-black text-white">${h.semilla}</p>
               </div>
-              <div class="bg-blue-950/50 border border-blue-700/40 rounded-lg py-1.5 px-1" title="Monedas Virtud Cedros (50 pts c/u)">
-                <p class="text-[10px] font-bold text-blue-400 uppercase">Virtud</p>
+              <div class="bg-blue-950/40 border border-blue-700/40 rounded-xl py-1.5 px-2" title="Monedas Virtud Cedros (50 pts c/u)">
+                <p class="text-[10px] font-bold text-blue-400 uppercase tracking-wide">Virtud</p>
                 <p class="text-sm font-black text-white">${h.virtud}</p>
               </div>
-              <div class="bg-amber-950/50 border border-amber-600/40 rounded-lg py-1.5 px-1" title="Monedas Caballero Cedros (150 pts c/u)">
-                <p class="text-[10px] font-bold text-amber-400 uppercase">Caballero</p>
+              <div class="bg-amber-950/40 border border-amber-600/40 rounded-xl py-1.5 px-2" title="Monedas Caballero Cedros (150 pts c/u)">
+                <p class="text-[10px] font-bold text-amber-400 uppercase tracking-wide">Caballero</p>
                 <p class="text-sm font-black text-white">${h.caballero}</p>
               </div>
             </div>
@@ -815,17 +871,45 @@
 
     function renderRecentActivity(listFromFirebase) {
       const container = document.getElementById("recent-activity-list");
-      const items = listFromFirebase || JSON.parse(localStorage.getItem("bm_activity") || "[]");
+      const countEl = document.getElementById("recent-activity-count");
+      const rawItems = Array.isArray(listFromFirebase)
+        ? [...listFromFirebase]
+        : JSON.parse(localStorage.getItem("bm_activity") || "[]");
+
+      // Ordenar cronológicamente del más reciente al más antiguo
+      const items = rawItems.sort((a, b) => (Number(b.timestamp) || 0) - (Number(a.timestamp) || 0));
+
       if (!items || items.length === 0) {
+        if (countEl) countEl.textContent = "0 movimientos";
         container.innerHTML = '<p class="text-slate-500 italic text-xs">Sin movimientos recientes.</p>';
         return;
       }
+      if (countEl) {
+        countEl.textContent = `${items.length} ${items.length === 1 ? "movimiento registrado" : "movimientos registrados"}`;
+      }
       container.innerHTML = items.map((item) => {
         const meta = HOUSES_META[item.house] || HOUSES_META.pardo;
+        let dateLabel = "";
+        if (item.timestamp) {
+          try {
+            const d = new Date(Number(item.timestamp));
+            if (!isNaN(d.getTime())) {
+              dateLabel = d.toLocaleString("es-MX", {
+                day: "2-digit",
+                month: "short",
+                hour: "2-digit",
+                minute: "2-digit"
+              });
+            }
+          } catch (e) {}
+        }
         return `
-          <div class="flex items-center gap-2.5 text-xs bg-slate-950/80 px-3.5 py-2.5 rounded-xl border border-slate-800/80 text-slate-200">
-            <span class="w-2.5 h-2.5 rounded-full ${meta.bar} shrink-0"></span>
-            <span>${escapeHtml(item.text)}</span>
+          <div class="flex items-center justify-between gap-3 text-xs bg-slate-950/80 px-3.5 py-2.5 rounded-xl border border-slate-800/80 text-slate-200">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-2.5 h-2.5 rounded-full ${meta.bar} shrink-0"></span>
+              <span class="break-words">${escapeHtml(item.text)}</span>
+            </div>
+            ${dateLabel ? `<span class="text-[11px] font-mono text-slate-400 shrink-0">${escapeHtml(dateLabel)}</span>` : ""}
           </div>
         `;
       }).join("");
@@ -841,7 +925,7 @@
 
       const actList = JSON.parse(localStorage.getItem("bm_activity") || "[]");
       actList.unshift(entry);
-      localStorage.setItem("bm_activity", JSON.stringify(actList.slice(0, 15)));
+      localStorage.setItem("bm_activity", JSON.stringify(actList));
 
       const cloudOk = await ensureCloudReady();
       if (!cloudOk) {
@@ -958,15 +1042,35 @@
 
         const actCollection = collection(db, "artifacts", appId, "public", "data", "activity");
         onSnapshot(
-          query(actCollection, limit(25)),
+          actCollection,
           (snap) => {
             const list = [];
             snap.forEach((d) => list.push(d.data()));
             list.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-            renderRecentActivity(list.slice(0, 8));
+            renderRecentActivity(list);
           },
           (err) => {
             console.warn("Error en listener de actividad:", err);
+          }
+        );
+
+        const studentsCollection = collection(db, "artifacts", appId, "public", "data", "students");
+        onSnapshot(
+          studentsCollection,
+          (snap) => {
+            const list = [];
+            const freshLocalObj = {};
+            snap.forEach((docSnap) => {
+              const data = docSnap.data();
+              list.push(data);
+              freshLocalObj[docSnap.id] = data;
+            });
+            allStudentsCache = list;
+            localStorage.setItem("bm_users", JSON.stringify(freshLocalObj));
+            renderHouses();
+          },
+          (err) => {
+            console.warn("Error en listener público de integrantes:", err);
           }
         );
       }
@@ -1020,12 +1124,12 @@
       document.getElementById("form-register").classList.toggle("hidden", isLogin);
 
       document.getElementById("tab-login").className = isLogin
-        ? "flex-1 py-2.5 text-xs sm:text-sm font-extrabold rounded-lg bg-amber-500 text-slate-950 transition cursor-pointer"
-        : "flex-1 py-2.5 text-xs sm:text-sm font-extrabold rounded-lg text-slate-400 hover:text-white transition cursor-pointer";
+        ? "py-4 text-xs sm:text-sm font-extrabold text-amber-400 border-b-2 border-amber-400 bg-slate-900 transition flex items-center justify-center gap-2 cursor-pointer"
+        : "py-4 text-xs sm:text-sm font-extrabold text-slate-400 hover:text-slate-200 border-b-2 border-transparent transition flex items-center justify-center gap-2 cursor-pointer";
 
       document.getElementById("tab-register").className = !isLogin
-        ? "flex-1 py-2.5 text-xs sm:text-sm font-extrabold rounded-lg bg-amber-500 text-slate-950 transition cursor-pointer"
-        : "flex-1 py-2.5 text-xs sm:text-sm font-extrabold rounded-lg text-slate-400 hover:text-white transition cursor-pointer";
+        ? "py-4 text-xs sm:text-sm font-extrabold text-emerald-400 border-b-2 border-emerald-400 bg-slate-900 transition flex items-center justify-center gap-2 cursor-pointer"
+        : "py-4 text-xs sm:text-sm font-extrabold text-slate-400 hover:text-slate-200 border-b-2 border-transparent transition flex items-center justify-center gap-2 cursor-pointer";
     }
 
     document.getElementById("tab-login").addEventListener("click", () => switchAuthTab("login"));
@@ -1084,6 +1188,10 @@
         };
 
         await saveStudentRecord(newStudent);
+        if (useLocalFallback) {
+          allStudentsCache = Object.values(JSON.parse(localStorage.getItem("bm_users") || "{}"));
+          renderHouses();
+        }
 
         currentUser = newStudent;
         localStorage.setItem("bm_session", generatedUsername);
