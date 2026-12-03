@@ -947,25 +947,6 @@
         else if (lowerTxt.includes("asignó")) actionIcon = "fa-gift";
         else if (lowerTxt.includes("automáticamente") || lowerTxt.includes("completó")) actionIcon = "fa-circle-check";
 
-        if (isCompactSidebarActivity) {
-          // Modo legible en columna derecha (panel del alumno): texto completo sin recortes y sin fecha/hora para ahorrar espacio
-          const cleanTxt = txt.replace(/\s*\([A-Z]+\)\s*$/i, "");
-          return `
-            <div class="bg-slate-950/90 hover:bg-slate-950 border border-slate-800/90 hover:border-slate-700 rounded-xl px-3 py-2.5 flex items-start gap-2.5 transition shadow-sm">
-              <div class="w-7 h-7 rounded-lg ${meta.bg} border ${meta.border} flex items-center justify-center ${meta.text} text-xs shrink-0 mt-0.5">
-                <i class="fa-solid ${actionIcon}"></i>
-              </div>
-              <div class="min-w-0 flex-1">
-                <p class="text-xs text-slate-100 font-medium leading-snug break-words">${escapeHtml(cleanTxt)}</p>
-                <span class="inline-flex items-center gap-1 mt-1 px-1.5 py-0.5 rounded text-[9px] font-extrabold uppercase tracking-wider ${meta.bg} ${meta.text} border ${meta.border}">
-                  <i class="fa-solid ${meta.icon} text-[8px]"></i>
-                  ${meta.name}
-                </span>
-              </div>
-            </div>
-          `;
-        }
-
         let dateLabel = "";
         if (item.timestamp) {
           try {
@@ -980,6 +961,29 @@
             }
           } catch (e) {}
         }
+
+        if (isCompactSidebarActivity) {
+          // Modo legible en columna derecha (panel del alumno): texto completo arriba y Casa + Día/Hora abajo
+          const cleanTxt = txt.replace(/\s*\([A-Z]+\)\s*$/i, "");
+          return `
+            <div class="bg-slate-950/90 hover:bg-slate-950 border border-slate-800/90 hover:border-slate-700 rounded-xl px-3 py-2.5 flex items-start gap-2.5 transition shadow-sm">
+              <div class="w-7 h-7 rounded-lg ${meta.bg} border ${meta.border} flex items-center justify-center ${meta.text} text-xs shrink-0 mt-0.5">
+                <i class="fa-solid ${actionIcon}"></i>
+              </div>
+              <div class="min-w-0 flex-1">
+                <p class="text-xs text-slate-100 font-medium leading-snug break-words">${escapeHtml(cleanTxt)}</p>
+                <div class="flex items-center justify-between gap-2 mt-1.5">
+                  <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-extrabold uppercase tracking-wider ${meta.bg} ${meta.text} border ${meta.border}">
+                    <i class="fa-solid ${meta.icon} text-[8px]"></i>
+                    ${meta.name}
+                  </span>
+                  ${dateLabel ? `<span class="text-[10px] font-mono text-slate-400 shrink-0">${escapeHtml(dateLabel)}</span>` : ""}
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
         return `
           <div class="group bg-slate-950/90 hover:bg-slate-950 border border-slate-800/90 hover:border-slate-700 rounded-xl px-3 py-2 flex items-center justify-between gap-3 transition shadow-sm">
             <div class="flex items-center gap-2.5 min-w-0">
