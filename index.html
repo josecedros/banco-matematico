@@ -23,7 +23,7 @@
 
   <!-- Barra de Navegación -->
   <nav class="bg-slate-900/90 backdrop-blur-md border-b border-slate-800 sticky top-0 z-40">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 text-xl shrink-0">
           <i class="fa-solid fa-coins"></i>
@@ -47,284 +47,290 @@
     </div>
   </nav>
 
-  <!-- Contenido Principal -->
-  <main class="max-w-6xl mx-auto px-4 py-6 flex-1 w-full space-y-8">
+  <!-- Contenido Principal (Columna Izquierda Principal + Barra Lateral Derecha Pegada a la Pantalla) -->
+  <main class="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:pr-0 py-6 flex-1">
+    <div class="flex flex-col lg:flex-row items-start gap-6">
 
-    <!-- Marcador en Vivo de las 4 Casas -->
-    <section class="bg-slate-900/60 border border-slate-800/90 rounded-3xl p-5 sm:p-6 shadow-2xl">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
-        <h2 class="text-base sm:text-lg font-extrabold flex items-center gap-2.5 text-white tracking-tight">
-          <i class="fa-solid fa-trophy text-amber-400"></i>
-          <span>MARCADOR OFICIAL DE LA COPA DE CASAS</span>
-        </h2>
-        <span id="connection-badge" class="text-xs font-semibold text-emerald-400 bg-emerald-950/60 px-3 py-1 rounded-full border border-emerald-500/30 flex items-center gap-1.5">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span>Sincronizado en vivo</span>
-        </span>
-      </div>
-
-      <div id="houses-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <!-- Tarjetas generadas dinámicamente -->
-      </div>
-    </section>
-
-    <!-- Sección de Acceso / Registro del Alumno -->
-    <section id="auth-section" class="max-w-xl mx-auto bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl">
-      <div class="grid grid-cols-2 border-b border-slate-800 bg-slate-950/60">
-        <button type="button" id="tab-login" class="py-4 text-xs sm:text-sm font-extrabold text-amber-400 border-b-2 border-amber-400 bg-slate-900 transition flex items-center justify-center gap-2 cursor-pointer">
-          <i class="fa-solid fa-key"></i>
-          <span>Iniciar Sesión</span>
-        </button>
-        <button type="button" id="tab-register" class="py-4 text-xs sm:text-sm font-extrabold text-slate-400 hover:text-slate-200 border-b-2 border-transparent transition flex items-center justify-center gap-2 cursor-pointer">
-          <i class="fa-solid fa-user-plus"></i>
-          <span>Crear Cuenta Nueva</span>
-        </button>
-      </div>
-
-      <!-- Formulario Iniciar Sesión -->
-      <form id="form-login" class="p-6 sm:p-8 space-y-4">
-        <div>
-          <label for="login-username" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Tu Usuario Generado</label>
-          <input type="text" id="login-username" required autocomplete="username" placeholder="ej. lopez.sofia482" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-amber-500 focus:outline-none">
-        </div>
-        <div>
-          <label for="login-pass" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Contraseña</label>
-          <input type="password" id="login-pass" required autocomplete="current-password" placeholder="Ingresa tu contraseña" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-amber-500 focus:outline-none">
-        </div>
-        <button type="submit" id="btn-submit-login" class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-amber-500/20 cursor-pointer">
-          Entrar a mi Bóveda
-        </button>
-      </form>
-
-      <!-- Formulario Registro Nuevo -->
-      <form id="form-register" class="hidden p-6 sm:p-8 space-y-4">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label for="reg-apellido" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Primer Apellido</label>
-            <input type="text" id="reg-apellido" required placeholder="Ej. López" class="w-full px-3.5 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-amber-500 focus:outline-none">
+      <!-- Columna Principal: Marcador de Casas y Acceso / Bóveda del Alumno -->
+      <div class="flex-1 min-w-0 w-full space-y-8">
+        <!-- Marcador en Vivo de las 4 Casas -->
+        <section class="bg-slate-900/60 border border-slate-800/90 rounded-3xl p-5 sm:p-6 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <h2 class="text-base sm:text-lg font-extrabold flex items-center gap-2.5 text-white tracking-tight">
+              <i class="fa-solid fa-trophy text-amber-400"></i>
+              <span>MARCADOR OFICIAL DE LA COPA DE CASAS</span>
+            </h2>
+            <span id="connection-badge" class="text-xs font-semibold text-emerald-400 bg-emerald-950/60 px-3 py-1 rounded-full border border-emerald-500/30 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span>Sincronizado en vivo</span>
+            </span>
           </div>
-          <div>
-            <label for="reg-nombre" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Primer Nombre</label>
-            <input type="text" id="reg-nombre" required placeholder="Ej. Sofía" class="w-full px-3.5 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-amber-500 focus:outline-none">
+
+          <div id="houses-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Tarjetas generadas dinámicamente -->
           </div>
-        </div>
+        </section>
 
-        <div>
-          <span class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Selecciona tu Grupo</span>
-          <div class="grid grid-cols-3 gap-2.5">
-            <label class="cursor-pointer">
-              <input type="radio" name="reg-group" value="A" required class="peer sr-only">
-              <div class="py-2.5 rounded-xl border border-slate-800 bg-slate-950 peer-checked:border-amber-500 peer-checked:bg-amber-500/20 text-center font-extrabold text-xs sm:text-sm text-slate-300 peer-checked:text-amber-300 transition">
-                Grupo A
-              </div>
-            </label>
-            <label class="cursor-pointer">
-              <input type="radio" name="reg-group" value="B" required class="peer sr-only">
-              <div class="py-2.5 rounded-xl border border-slate-800 bg-slate-950 peer-checked:border-amber-500 peer-checked:bg-amber-500/20 text-center font-extrabold text-xs sm:text-sm text-slate-300 peer-checked:text-amber-300 transition">
-                Grupo B
-              </div>
-            </label>
-            <label class="cursor-pointer">
-              <input type="radio" name="reg-group" value="C" required class="peer sr-only">
-              <div class="py-2.5 rounded-xl border border-slate-800 bg-slate-950 peer-checked:border-amber-500 peer-checked:bg-amber-500/20 text-center font-extrabold text-xs sm:text-sm text-slate-300 peer-checked:text-amber-300 transition">
-                Grupo C
-              </div>
-            </label>
+        <!-- Sección de Acceso / Registro del Alumno -->
+        <section id="auth-section" class="max-w-xl mx-auto bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl">
+          <div class="grid grid-cols-2 border-b border-slate-800 bg-slate-950/60">
+            <button type="button" id="tab-login" class="py-4 text-xs sm:text-sm font-extrabold text-amber-400 border-b-2 border-amber-400 bg-slate-900 transition flex items-center justify-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-key"></i>
+              <span>Iniciar Sesión</span>
+            </button>
+            <button type="button" id="tab-register" class="py-4 text-xs sm:text-sm font-extrabold text-slate-400 hover:text-slate-200 border-b-2 border-transparent transition flex items-center justify-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-user-plus"></i>
+              <span>Crear Cuenta Nueva</span>
+            </button>
           </div>
-        </div>
 
-        <div>
-          <span class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Elige tu Casa</span>
-          <div class="grid grid-cols-2 gap-2.5">
-            <label class="cursor-pointer">
-              <input type="radio" name="reg-house" value="pardo" required class="peer sr-only">
-              <div class="p-3 rounded-xl border border-slate-800 bg-slate-950 peer-checked:border-amber-600 peer-checked:bg-amber-950/60 flex items-center gap-2.5 transition">
-                <span class="w-3.5 h-3.5 rounded-full bg-amber-700 shrink-0"></span>
-                <span class="text-xs sm:text-sm font-extrabold text-white">PARDO</span>
-              </div>
-            </label>
-            <label class="cursor-pointer">
-              <input type="radio" name="reg-house" value="polar" required class="peer sr-only">
-              <div class="p-3 rounded-xl border border-slate-800 bg-slate-950 peer-checked:border-sky-500 peer-checked:bg-sky-950/60 flex items-center gap-2.5 transition">
-                <span class="w-3.5 h-3.5 rounded-full bg-sky-500 shrink-0"></span>
-                <span class="text-xs sm:text-sm font-extrabold text-white">POLAR</span>
-              </div>
-            </label>
-            <label class="cursor-pointer">
-              <input type="radio" name="reg-house" value="kodiak" required class="peer sr-only">
-              <div class="p-3 rounded-xl border border-slate-800 bg-slate-950 peer-checked:border-red-500 peer-checked:bg-red-950/60 flex items-center gap-2.5 transition">
-                <span class="w-3.5 h-3.5 rounded-full bg-red-600 shrink-0"></span>
-                <span class="text-xs sm:text-sm font-extrabold text-white">KODIAK</span>
-              </div>
-            </label>
-            <label class="cursor-pointer">
-              <input type="radio" name="reg-house" value="grizzlie" required class="peer sr-only">
-              <div class="p-3 rounded-xl border border-slate-800 bg-slate-950 peer-checked:border-emerald-500 peer-checked:bg-emerald-950/60 flex items-center gap-2.5 transition">
-                <span class="w-3.5 h-3.5 rounded-full bg-emerald-600 shrink-0"></span>
-                <span class="text-xs sm:text-sm font-extrabold text-white">GRIZZLIE</span>
-              </div>
-            </label>
-          </div>
-        </div>
-
-        <div>
-          <label for="reg-pass" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Crea una Contraseña</label>
-          <input type="password" id="reg-pass" required minlength="4" autocomplete="new-password" placeholder="Mínimo 4 caracteres" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-amber-500 focus:outline-none">
-        </div>
-
-        <button type="submit" id="btn-submit-register" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-60 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-emerald-500/20 cursor-pointer">
-          Crear Cuenta y Generar Usuario
-        </button>
-      </form>
-    </section>
-
-    <!-- Panel del Alumno (Sesión Iniciada) -->
-    <section id="student-dashboard" class="hidden space-y-6">
-      <!-- Encabezado de Perfil y Saldo -->
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
-        <div class="flex items-center gap-4 w-full md:w-auto">
-          <div id="student-house-badge" class="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl text-white shadow-lg shrink-0">
-            <i class="fa-solid fa-paw"></i>
-          </div>
-          <div>
-            <div class="flex flex-wrap items-center gap-2">
-              <h3 id="student-fullname" class="text-xl sm:text-2xl font-black text-white"></h3>
-              <span id="student-group-pill" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-slate-800 text-amber-300 border border-slate-700"></span>
-              <span id="student-house-pill" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold uppercase tracking-wider"></span>
+          <!-- Formulario Iniciar Sesión -->
+          <form id="form-login" class="p-6 sm:p-8 space-y-4">
+            <div>
+              <label for="login-username" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Tu Usuario Generado</label>
+              <input type="text" id="login-username" required autocomplete="username" placeholder="ej. lopez.sofia482" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-amber-500 focus:outline-none">
             </div>
-            <p class="text-xs sm:text-sm text-slate-400 font-mono mt-1">Usuario: <span id="student-username" class="text-amber-300 font-bold"></span></p>
-          </div>
-        </div>
-
-        <div class="w-full md:w-auto flex items-center justify-between md:justify-end gap-4 bg-slate-950 px-6 py-4 rounded-2xl border border-amber-500/30">
-          <div class="text-left md:text-right">
-            <p class="text-xs uppercase font-bold text-slate-400 tracking-wider">Saldo Disponible</p>
-            <p class="text-3xl font-black text-amber-400"><span id="student-balance">0</span> <span class="text-sm font-bold text-amber-300">monedas</span></p>
-          </div>
-          <i class="fa-solid fa-coins text-3xl sm:text-4xl text-amber-400"></i>
-        </div>
-      </div>
-
-      <!-- Acciones del Alumno: Cobrar Código y Comprar Monedas Oficiales -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Cobrar Código de Tarea -->
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4 shadow-xl">
-          <h3 class="text-lg font-extrabold flex items-center gap-2 text-white">
-            <i class="fa-solid fa-ticket text-emerald-400"></i>
-            <span>Cobrar Monedas de Tarea</span>
-          </h3>
-          <p class="text-sm text-slate-400">Pega aquí el Código Único de Victoria que recibiste al terminar tu tarea matemática.</p>
-
-          <form id="form-claim-code" class="flex flex-col sm:flex-row gap-2.5">
-            <input type="text" id="reward-code-input" required placeholder="Ej. MAT-OPCOMBIV-3-K9P4X2-8F3A9C" class="flex-1 px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white font-mono text-sm uppercase focus:border-emerald-500 focus:outline-none">
-            <button type="submit" id="btn-claim-submit" class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition cursor-pointer shrink-0">
-              Cobrar
+            <div>
+              <label for="login-pass" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Contraseña</label>
+              <input type="password" id="login-pass" required autocomplete="current-password" placeholder="Ingresa tu contraseña" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-amber-500 focus:outline-none">
+            </div>
+            <button type="submit" id="btn-submit-login" class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-amber-500/20 cursor-pointer">
+              Entrar a mi Bóveda
             </button>
           </form>
 
-          <div class="pt-2 border-t border-slate-800/80">
-            <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Tareas Cobradas (<span id="claimed-count">0</span>)</p>
-            <div id="claimed-tasks-list" class="flex flex-wrap gap-2">
-              <span class="text-xs text-slate-500 italic">Aún no has cobrado tareas.</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tienda de Monedas Oficiales del Colegio -->
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4 shadow-xl">
-          <h3 class="text-lg font-extrabold flex items-center gap-2 text-white">
-            <i class="fa-solid fa-store text-amber-400"></i>
-            <span>Monedas Oficiales del Colegio</span>
-          </h3>
-          <p class="text-sm text-slate-400">Canjea tus monedas de matemáticas por monedas oficiales para <strong id="shop-house-name" class="text-white">tu casa</strong>.</p>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <!-- Semilla Cedros -->
-            <div class="bg-emerald-950/35 border border-emerald-600/40 rounded-2xl p-4 flex flex-col justify-between items-center text-center space-y-3">
-              <div class="flex flex-col items-center">
-                <svg class="w-16 h-16 drop-shadow-md" viewBox="0 0 100 100" aria-hidden="true">
-                  <circle cx="50" cy="50" r="46" fill="#065f46" stroke="#d97706" stroke-width="5"/>
-                  <circle cx="50" cy="50" r="39" fill="none" stroke="#fbbf24" stroke-width="1.5"/>
-                  <text x="50" y="23" text-anchor="middle" fill="#fbbf24" font-size="9" font-weight="800" font-family="Inter, sans-serif">SEMILLA</text>
-                  <path d="M50 66 C50 48, 34 40, 32 48 C30 55, 45 58, 50 66 Z" fill="#f59e0b"/>
-                  <path d="M50 62 C50 44, 66 36, 68 44 C70 51, 55 54, 50 62 Z" fill="#fbbf24"/>
-                  <circle cx="50" cy="68" r="7" fill="#d97706"/>
-                  <text x="80" y="54" text-anchor="middle" fill="#fbbf24" font-size="14" font-weight="900" font-family="Inter, sans-serif">1</text>
-                  <text x="50" y="85" text-anchor="middle" fill="#fbbf24" font-size="7.5" font-weight="800" font-family="Inter, sans-serif">CEDROS</text>
-                </svg>
-                <span class="text-xs font-extrabold text-emerald-300 mt-2">Semilla Cedros</span>
-                <p class="text-[11px] text-slate-300 mt-0.5">+1 pt &bull; <strong class="text-amber-400">10 monedas</strong></p>
+          <!-- Formulario Registro Nuevo -->
+          <form id="form-register" class="hidden p-6 sm:p-8 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="reg-apellido" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Primer Apellido</label>
+                <input type="text" id="reg-apellido" required placeholder="Ej. López" class="w-full px-3.5 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-amber-500 focus:outline-none">
               </div>
-              <button type="button" data-coin-type="semilla" class="btn-redeem w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs transition cursor-pointer shadow-md shadow-emerald-900/40">
-                Comprar Semilla
-              </button>
-            </div>
-
-            <!-- Virtud Cedros -->
-            <div class="bg-blue-950/35 border border-blue-600/40 rounded-2xl p-4 flex flex-col justify-between items-center text-center space-y-3">
-              <div class="flex flex-col items-center">
-                <svg class="w-16 h-16 drop-shadow-md" viewBox="0 0 100 100" aria-hidden="true">
-                  <circle cx="50" cy="50" r="46" fill="#1d4ed8" stroke="#d97706" stroke-width="5"/>
-                  <circle cx="50" cy="50" r="39" fill="none" stroke="#fbbf24" stroke-width="1.5"/>
-                  <text x="50" y="23" text-anchor="middle" fill="#fbbf24" font-size="9" font-weight="800" font-family="Inter, sans-serif">VIRTUD</text>
-                  <polygon points="50,30 37,48 44,48 34,60 43,60 31,72 69,72 57,60 66,60 56,48 63,48" fill="#f59e0b"/>
-                  <rect x="47" y="72" width="6" height="6" fill="#d97706"/>
-                  <text x="79" y="54" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="900" font-family="Inter, sans-serif">50</text>
-                  <text x="50" y="86" text-anchor="middle" fill="#fbbf24" font-size="7.5" font-weight="800" font-family="Inter, sans-serif">CEDROS</text>
-                </svg>
-                <span class="text-xs font-extrabold text-blue-300 mt-2">Virtud Cedros</span>
-                <p class="text-[11px] text-slate-300 mt-0.5">+50 pts &bull; <strong class="text-amber-400">500 monedas</strong></p>
+              <div>
+                <label for="reg-nombre" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Primer Nombre</label>
+                <input type="text" id="reg-nombre" required placeholder="Ej. Sofía" class="w-full px-3.5 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-amber-500 focus:outline-none">
               </div>
-              <button type="button" data-coin-type="virtud" class="btn-redeem w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-xs transition cursor-pointer shadow-md shadow-blue-900/40">
-                Comprar Virtud
-              </button>
             </div>
 
-            <!-- Caballero Cedros -->
-            <div class="bg-amber-950/35 border border-amber-500/40 rounded-2xl p-4 flex flex-col justify-between items-center text-center space-y-3">
-              <div class="flex flex-col items-center">
-                <svg class="w-16 h-16 drop-shadow-md" viewBox="0 0 100 100" aria-hidden="true">
-                  <circle cx="50" cy="50" r="46" fill="#b45309" stroke="#fde047" stroke-width="5"/>
-                  <circle cx="50" cy="50" r="39" fill="none" stroke="#fef08a" stroke-width="1.5"/>
-                  <text x="50" y="23" text-anchor="middle" fill="#fef08a" font-size="8" font-weight="800" font-family="Inter, sans-serif">CABALLERO</text>
-                  <path d="M40 34 C54 32, 62 42, 60 56 L42 56 L40 44 Z" fill="#fde047"/>
-                  <path d="M42 56 L58 56 L55 72 L45 72 Z" fill="#facc15"/>
-                  <line x1="44" y1="45" x2="58" y2="45" stroke="#92400e" stroke-width="2.5"/>
-                  <text x="77" y="54" text-anchor="middle" fill="#fef08a" font-size="10" font-weight="900" font-family="Inter, sans-serif">150</text>
-                  <text x="50" y="86" text-anchor="middle" fill="#fef08a" font-size="7.5" font-weight="800" font-family="Inter, sans-serif">CEDROS</text>
-                </svg>
-                <span class="text-xs font-extrabold text-amber-300 mt-2">Caballero Cedros</span>
-                <p class="text-[11px] text-slate-300 mt-0.5">+150 pts &bull; <strong class="text-amber-400">1,500 monedas</strong></p>
+            <div>
+              <span class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Selecciona tu Grupo</span>
+              <div class="grid grid-cols-3 gap-2.5">
+                <label class="cursor-pointer">
+                  <input type="radio" name="reg-group" value="A" required class="peer sr-only">
+                  <div class="py-2.5 rounded-xl border border-slate-800 bg-slate-950 peer-checked:border-amber-500 peer-checked:bg-amber-500/20 text-center font-extrabold text-xs sm:text-sm text-slate-300 peer-checked:text-amber-300 transition">
+                    Grupo A
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="reg-group" value="B" required class="peer sr-only">
+                  <div class="py-2.5 rounded-xl border border-slate-800 bg-slate-950 peer-checked:border-amber-500 peer-checked:bg-amber-500/20 text-center font-extrabold text-xs sm:text-sm text-slate-300 peer-checked:text-amber-300 transition">
+                    Grupo B
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="reg-group" value="C" required class="peer sr-only">
+                  <div class="py-2.5 rounded-xl border border-slate-800 bg-slate-950 peer-checked:border-amber-500 peer-checked:bg-amber-500/20 text-center font-extrabold text-xs sm:text-sm text-slate-300 peer-checked:text-amber-300 transition">
+                    Grupo C
+                  </div>
+                </label>
               </div>
-              <button type="button" data-coin-type="caballero" class="btn-redeem w-full py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-extrabold text-xs transition cursor-pointer shadow-md shadow-amber-900/40">
-                Comprar Caballero
-              </button>
+            </div>
+
+            <div>
+              <span class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Elige tu Casa</span>
+              <div class="grid grid-cols-2 gap-2.5">
+                <label class="cursor-pointer">
+                  <input type="radio" name="reg-house" value="pardo" required class="peer sr-only">
+                  <div class="p-3 rounded-xl border border-slate-800 bg-slate-950 peer-checked:border-amber-600 peer-checked:bg-amber-950/60 flex items-center gap-2.5 transition">
+                    <span class="w-3.5 h-3.5 rounded-full bg-amber-700 shrink-0"></span>
+                    <span class="text-xs sm:text-sm font-extrabold text-white">PARDO</span>
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="reg-house" value="polar" required class="peer sr-only">
+                  <div class="p-3 rounded-xl border border-slate-800 bg-slate-950 peer-checked:border-sky-500 peer-checked:bg-sky-950/60 flex items-center gap-2.5 transition">
+                    <span class="w-3.5 h-3.5 rounded-full bg-sky-500 shrink-0"></span>
+                    <span class="text-xs sm:text-sm font-extrabold text-white">POLAR</span>
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="reg-house" value="kodiak" required class="peer sr-only">
+                  <div class="p-3 rounded-xl border border-slate-800 bg-slate-950 peer-checked:border-red-500 peer-checked:bg-red-950/60 flex items-center gap-2.5 transition">
+                    <span class="w-3.5 h-3.5 rounded-full bg-red-600 shrink-0"></span>
+                    <span class="text-xs sm:text-sm font-extrabold text-white">KODIAK</span>
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="reg-house" value="grizzlie" required class="peer sr-only">
+                  <div class="p-3 rounded-xl border border-slate-800 bg-slate-950 peer-checked:border-emerald-500 peer-checked:bg-emerald-950/60 flex items-center gap-2.5 transition">
+                    <span class="w-3.5 h-3.5 rounded-full bg-emerald-600 shrink-0"></span>
+                    <span class="text-xs sm:text-sm font-extrabold text-white">GRIZZLIE</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label for="reg-pass" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Crea una Contraseña</label>
+              <input type="password" id="reg-pass" required minlength="4" autocomplete="new-password" placeholder="Mínimo 4 caracteres" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-amber-500 focus:outline-none">
+            </div>
+
+            <button type="submit" id="btn-submit-register" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-60 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-emerald-500/20 cursor-pointer">
+              Crear Cuenta y Generar Usuario
+            </button>
+          </form>
+        </section>
+
+        <!-- Panel del Alumno (Sesión Iniciada) -->
+        <section id="student-dashboard" class="hidden space-y-6">
+          <!-- Encabezado de Perfil y Saldo -->
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+            <div class="flex items-center gap-4 w-full md:w-auto">
+              <div id="student-house-badge" class="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl text-white shadow-lg shrink-0">
+                <i class="fa-solid fa-paw"></i>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 id="student-fullname" class="text-xl sm:text-2xl font-black text-white"></h3>
+                  <span id="student-group-pill" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-slate-800 text-amber-300 border border-slate-700"></span>
+                  <span id="student-house-pill" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold uppercase tracking-wider"></span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-400 font-mono mt-1">Usuario: <span id="student-username" class="text-amber-300 font-bold"></span></p>
+              </div>
+            </div>
+
+            <div class="w-full md:w-auto flex items-center justify-between md:justify-end gap-4 bg-slate-950 px-6 py-4 rounded-2xl border border-amber-500/30">
+              <div class="text-left md:text-right">
+                <p class="text-xs uppercase font-bold text-slate-400 tracking-wider">Saldo Disponible</p>
+                <p class="text-3xl font-black text-amber-400"><span id="student-balance">0</span> <span class="text-sm font-bold text-amber-300">monedas</span></p>
+              </div>
+              <i class="fa-solid fa-coins text-3xl sm:text-4xl text-amber-400"></i>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- Actividad Reciente del Banco (Siempre visible hasta abajo, con o sin sesión iniciada) -->
-    <section id="recent-activity-section" class="bg-slate-900/75 border border-slate-800/90 rounded-3xl p-5 sm:p-6 shadow-2xl">
-      <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-800/80">
-        <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
-            <i class="fa-solid fa-clock-rotate-left"></i>
+          <!-- Acciones del Alumno: Cobrar Código y Comprar Monedas Oficiales -->
+          <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+            <!-- Cobrar Código de Tarea -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4 shadow-xl">
+              <h3 class="text-lg font-extrabold flex items-center gap-2 text-white">
+                <i class="fa-solid fa-ticket text-emerald-400"></i>
+                <span>Cobrar Monedas de Tarea</span>
+              </h3>
+              <p class="text-sm text-slate-400">Pega aquí el Código Único de Victoria que recibiste al terminar tu tarea matemática.</p>
+
+              <form id="form-claim-code" class="flex flex-col sm:flex-row gap-2.5">
+                <input type="text" id="reward-code-input" required placeholder="Ej. MAT-OPCOMBIV-3-K9P4X2-8F3A9C" class="flex-1 px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white font-mono text-sm uppercase focus:border-emerald-500 focus:outline-none">
+                <button type="submit" id="btn-claim-submit" class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition cursor-pointer shrink-0">
+                  Cobrar
+                </button>
+              </form>
+
+              <div class="pt-2 border-t border-slate-800/80">
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Tareas Cobradas (<span id="claimed-count">0</span>)</p>
+                <div id="claimed-tasks-list" class="flex flex-wrap gap-2">
+                  <span class="text-xs text-slate-500 italic">Aún no has cobrado tareas.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tienda de Monedas Oficiales del Colegio -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4 shadow-xl">
+              <h3 class="text-lg font-extrabold flex items-center gap-2 text-white">
+                <i class="fa-solid fa-store text-amber-400"></i>
+                <span>Monedas Oficiales del Colegio</span>
+              </h3>
+              <p class="text-sm text-slate-400">Canjea tus monedas de matemáticas por monedas oficiales para <strong id="shop-house-name" class="text-white">tu casa</strong>.</p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <!-- Semilla Cedros -->
+                <div class="bg-emerald-950/35 border border-emerald-600/40 rounded-2xl p-4 flex flex-col justify-between items-center text-center space-y-3">
+                  <div class="flex flex-col items-center">
+                    <svg class="w-16 h-16 drop-shadow-md" viewBox="0 0 100 100" aria-hidden="true">
+                      <circle cx="50" cy="50" r="46" fill="#065f46" stroke="#d97706" stroke-width="5"/>
+                      <circle cx="50" cy="50" r="39" fill="none" stroke="#fbbf24" stroke-width="1.5"/>
+                      <text x="50" y="23" text-anchor="middle" fill="#fbbf24" font-size="9" font-weight="800" font-family="Inter, sans-serif">SEMILLA</text>
+                      <path d="M50 66 C50 48, 34 40, 32 48 C30 55, 45 58, 50 66 Z" fill="#f59e0b"/>
+                      <path d="M50 62 C50 44, 66 36, 68 44 C70 51, 55 54, 50 62 Z" fill="#fbbf24"/>
+                      <circle cx="50" cy="68" r="7" fill="#d97706"/>
+                      <text x="80" y="54" text-anchor="middle" fill="#fbbf24" font-size="14" font-weight="900" font-family="Inter, sans-serif">1</text>
+                      <text x="50" y="85" text-anchor="middle" fill="#fbbf24" font-size="7.5" font-weight="800" font-family="Inter, sans-serif">CEDROS</text>
+                    </svg>
+                    <span class="text-xs font-extrabold text-emerald-300 mt-2">Semilla Cedros</span>
+                    <p class="text-[11px] text-slate-300 mt-0.5">+1 pt &bull; <strong class="text-amber-400">10 monedas</strong></p>
+                  </div>
+                  <button type="button" data-coin-type="semilla" class="btn-redeem w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs transition cursor-pointer shadow-md shadow-emerald-900/40">
+                    Comprar Semilla
+                  </button>
+                </div>
+
+                <!-- Virtud Cedros -->
+                <div class="bg-blue-950/35 border border-blue-600/40 rounded-2xl p-4 flex flex-col justify-between items-center text-center space-y-3">
+                  <div class="flex flex-col items-center">
+                    <svg class="w-16 h-16 drop-shadow-md" viewBox="0 0 100 100" aria-hidden="true">
+                      <circle cx="50" cy="50" r="46" fill="#1d4ed8" stroke="#d97706" stroke-width="5"/>
+                      <circle cx="50" cy="50" r="39" fill="none" stroke="#fbbf24" stroke-width="1.5"/>
+                      <text x="50" y="23" text-anchor="middle" fill="#fbbf24" font-size="9" font-weight="800" font-family="Inter, sans-serif">VIRTUD</text>
+                      <polygon points="50,30 37,48 44,48 34,60 43,60 31,72 69,72 57,60 66,60 56,48 63,48" fill="#f59e0b"/>
+                      <rect x="47" y="72" width="6" height="6" fill="#d97706"/>
+                      <text x="79" y="54" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="900" font-family="Inter, sans-serif">50</text>
+                      <text x="50" y="86" text-anchor="middle" fill="#fbbf24" font-size="7.5" font-weight="800" font-family="Inter, sans-serif">CEDROS</text>
+                    </svg>
+                    <span class="text-xs font-extrabold text-blue-300 mt-2">Virtud Cedros</span>
+                    <p class="text-[11px] text-slate-300 mt-0.5">+50 pts &bull; <strong class="text-amber-400">500 monedas</strong></p>
+                  </div>
+                  <button type="button" data-coin-type="virtud" class="btn-redeem w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-xs transition cursor-pointer shadow-md shadow-blue-900/40">
+                    Comprar Virtud
+                  </button>
+                </div>
+
+                <!-- Caballero Cedros -->
+                <div class="bg-amber-950/35 border border-amber-500/40 rounded-2xl p-4 flex flex-col justify-between items-center text-center space-y-3">
+                  <div class="flex flex-col items-center">
+                    <svg class="w-16 h-16 drop-shadow-md" viewBox="0 0 100 100" aria-hidden="true">
+                      <circle cx="50" cy="50" r="46" fill="#b45309" stroke="#fde047" stroke-width="5"/>
+                      <circle cx="50" cy="50" r="39" fill="none" stroke="#fef08a" stroke-width="1.5"/>
+                      <text x="50" y="23" text-anchor="middle" fill="#fef08a" font-size="8" font-weight="800" font-family="Inter, sans-serif">CABALLERO</text>
+                      <path d="M40 34 C54 32, 62 42, 60 56 L42 56 L40 44 Z" fill="#fde047"/>
+                      <path d="M42 56 L58 56 L55 72 L45 72 Z" fill="#facc15"/>
+                      <line x1="44" y1="45" x2="58" y2="45" stroke="#92400e" stroke-width="2.5"/>
+                      <text x="77" y="54" text-anchor="middle" fill="#fef08a" font-size="10" font-weight="900" font-family="Inter, sans-serif">150</text>
+                      <text x="50" y="86" text-anchor="middle" fill="#fef08a" font-size="7.5" font-weight="800" font-family="Inter, sans-serif">CEDROS</text>
+                    </svg>
+                    <span class="text-xs font-extrabold text-amber-300 mt-2">Caballero Cedros</span>
+                    <p class="text-[11px] text-slate-300 mt-0.5">+150 pts &bull; <strong class="text-amber-400">1,500 monedas</strong></p>
+                  </div>
+                  <button type="button" data-coin-type="caballero" class="btn-redeem w-full py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-extrabold text-xs transition cursor-pointer shadow-md shadow-amber-900/40">
+                    Comprar Caballero
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
-          <div>
-            <h3 class="text-sm sm:text-base font-extrabold uppercase tracking-tight text-white">
-              Actividad Reciente del Banco
-            </h3>
-            <p class="text-[11px] text-slate-400">Historial cronológico en tiempo real de movimientos y canjes</p>
+        </section>
+      </div>
+
+      <!-- Barra Lateral Derecha: Actividad Reciente del Banco en 1 Columna Pegada a la Derecha -->
+      <aside id="recent-activity-section" class="w-full lg:w-[360px] xl:w-[400px] shrink-0 lg:sticky lg:top-20 bg-slate-900/85 border border-slate-800/90 lg:border-r-0 rounded-3xl lg:rounded-r-none p-5 shadow-2xl">
+        <div class="flex items-center justify-between gap-2 pb-3.5 mb-3.5 border-b border-slate-800/80">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 text-sm shrink-0">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+            </div>
+            <div class="min-w-0">
+              <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-tight text-white truncate">
+                Actividad Reciente
+              </h3>
+              <p class="text-[11px] text-slate-400 truncate">Historial cronológico en vivo</p>
+            </div>
           </div>
+          <span id="recent-activity-count" class="text-[11px] text-amber-300 bg-amber-500/10 border border-amber-500/25 px-2.5 py-0.5 rounded-full font-bold shrink-0">0</span>
         </div>
-        <span id="recent-activity-count" class="text-xs text-amber-300 bg-amber-500/10 border border-amber-500/25 px-3 py-1 rounded-full font-bold">0 movimientos</span>
-      </div>
-      <div id="recent-activity-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[28rem] overflow-y-auto pr-1">
-        <div class="col-span-full py-8 text-center text-slate-500 italic text-xs">Sin movimientos recientes.</div>
-      </div>
-    </section>
+        <div id="recent-activity-list" class="grid grid-cols-1 gap-2.5 max-h-[calc(100vh-11rem)] overflow-y-auto pr-1">
+          <div class="py-8 text-center text-slate-500 italic text-xs">Sin movimientos recientes.</div>
+        </div>
+      </aside>
+
+    </div>
   </main>
 
   <!-- Modal de Bienvenida con Usuario Generado -->
@@ -887,12 +893,12 @@
       const items = rawItems.sort((a, b) => (Number(b.timestamp) || 0) - (Number(a.timestamp) || 0));
 
       if (!items || items.length === 0) {
-        if (countEl) countEl.textContent = "0 movimientos";
-        container.innerHTML = '<div class="col-span-full py-8 text-center text-slate-500 italic text-xs">Sin movimientos recientes.</div>';
+        if (countEl) countEl.textContent = "0";
+        container.innerHTML = '<div class="py-8 text-center text-slate-500 italic text-xs">Sin movimientos recientes.</div>';
         return;
       }
       if (countEl) {
-        countEl.textContent = `${items.length} ${items.length === 1 ? "movimiento" : "movimientos"}`;
+        countEl.textContent = `${items.length}`;
       }
       container.innerHTML = items.map((item) => {
         const meta = HOUSES_META[item.house] || HOUSES_META.pardo;
@@ -923,20 +929,18 @@
           } catch (e) {}
         }
         return `
-          <div class="group bg-slate-950/90 hover:bg-slate-950 border border-slate-800/90 hover:border-slate-700 rounded-2xl p-3.5 flex items-start justify-between gap-3 transition shadow-sm">
-            <div class="flex items-start gap-3 min-w-0">
-              <div class="w-9 h-9 rounded-xl ${meta.bg} border ${meta.border} flex items-center justify-center ${meta.text} text-sm shrink-0 mt-0.5">
-                <i class="fa-solid ${actionIcon}"></i>
-              </div>
-              <div class="min-w-0 space-y-1">
-                <p class="text-xs text-slate-200 font-medium leading-relaxed break-words">${escapeHtml(txt)}</p>
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider ${meta.bg} ${meta.text} border ${meta.border}">
-                    <i class="fa-solid ${meta.icon} text-[9px]"></i>
-                    ${meta.name}
-                  </span>
-                  ${dateLabel ? `<span class="text-[11px] font-mono text-slate-500"><i class="fa-regular fa-clock mr-1"></i>${escapeHtml(dateLabel)}</span>` : ""}
-                </div>
+          <div class="group bg-slate-950/90 hover:bg-slate-950 border border-slate-800/90 hover:border-slate-700 rounded-2xl p-3 flex items-start gap-2.5 transition shadow-sm">
+            <div class="w-8 h-8 rounded-xl ${meta.bg} border ${meta.border} flex items-center justify-center ${meta.text} text-xs shrink-0 mt-0.5">
+              <i class="fa-solid ${actionIcon}"></i>
+            </div>
+            <div class="min-w-0 flex-1 space-y-1">
+              <p class="text-xs text-slate-200 font-medium leading-snug break-words">${escapeHtml(txt)}</p>
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider ${meta.bg} ${meta.text} border ${meta.border}">
+                  <i class="fa-solid ${meta.icon} text-[9px]"></i>
+                  ${meta.name}
+                </span>
+                ${dateLabel ? `<span class="text-[10px] font-mono text-slate-500"><i class="fa-regular fa-clock mr-1"></i>${escapeHtml(dateLabel)}</span>` : ""}
               </div>
             </div>
           </div>
