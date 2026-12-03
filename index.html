@@ -332,8 +332,8 @@
           </div>
           <span id="recent-activity-count" class="text-xs text-amber-300 bg-amber-500/10 border border-amber-500/25 px-3 py-1 rounded-full font-bold shrink-0">0</span>
         </div>
-        <div id="recent-activity-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 overflow-y-auto max-h-[340px] pr-1">
-          <div class="py-8 text-center text-slate-500 italic text-sm col-span-full">Sin movimientos recientes.</div>
+        <div id="recent-activity-list" class="flex flex-col gap-3 overflow-y-auto max-h-[340px] pr-1">
+          <div class="py-8 text-center text-slate-500 italic text-sm">Sin movimientos recientes.</div>
         </div>
       </div>
 
@@ -734,9 +734,9 @@
         activityList.className = "flex flex-col gap-3 overflow-y-auto max-h-[340px] pr-1";
         rightSidebar.appendChild(activitySection);
       } else {
-        // En la pantalla inicial: ancha abajo abarcando todo el rectángulo
+        // En la pantalla inicial: ancha abajo abarcando todo el rectángulo en una sola columna
         activitySection.className = "xl:col-span-12 w-full flex flex-col bg-slate-900/85 border border-slate-800/90 rounded-3xl p-5 sm:p-6 shadow-2xl";
-        activityList.className = "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 overflow-y-auto max-h-[340px] pr-1";
+        activityList.className = "flex flex-col gap-3 overflow-y-auto max-h-[340px] pr-1";
         mainGrid.appendChild(activitySection);
       }
     }
