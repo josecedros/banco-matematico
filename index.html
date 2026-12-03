@@ -317,7 +317,7 @@
       </aside>
 
       <!-- Actividad Reciente del Banco (Ancha en la parte inferior en pantalla inicial; en barra derecha al iniciar sesión) -->
-      <div id="recent-activity-section" class="xl:col-span-12 w-full flex-1 flex flex-col bg-slate-900/85 border border-slate-800/90 rounded-3xl p-4 sm:p-5 shadow-2xl">
+      <div id="recent-activity-section" class="xl:col-span-12 w-full flex flex-col bg-slate-900/85 border border-slate-800/90 rounded-3xl p-4 sm:p-5 shadow-2xl">
         <div class="flex items-center gap-3 pb-2.5 mb-2.5 border-b border-slate-800/80 shrink-0">
           <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 text-sm shrink-0">
             <i class="fa-solid fa-clock-rotate-left"></i>
@@ -329,7 +329,7 @@
             <p class="text-[11px] text-slate-400 leading-tight mt-0.5">Historial cronológico en vivo</p>
           </div>
         </div>
-        <div id="recent-activity-list" class="flex flex-col gap-2 overflow-y-auto flex-1 min-h-[160px] max-h-[260px] pr-1">
+        <div id="recent-activity-list" class="flex flex-col gap-2 overflow-y-auto min-h-[120px] max-h-[175px] pr-1">
           <div class="py-4 text-center text-slate-500 italic text-xs my-auto">Sin movimientos recientes.</div>
         </div>
       </div>
@@ -739,9 +739,9 @@
           rightSidebar.appendChild(activitySection);
         }
       } else {
-        // En la pantalla inicial: ancha abajo aprovechando el espacio vertical disponible
-        activitySection.className = "xl:col-span-12 w-full flex-1 flex flex-col bg-slate-900/85 border border-slate-800/90 rounded-3xl p-4 sm:p-5 shadow-2xl";
-        activityList.className = "flex flex-col gap-2 overflow-y-auto flex-1 min-h-[160px] max-h-[260px] pr-1";
+        // En la pantalla inicial: ancha abajo aprovechando el espacio vertical sin desbordar la ventana
+        activitySection.className = "xl:col-span-12 w-full flex flex-col bg-slate-900/85 border border-slate-800/90 rounded-3xl p-4 sm:p-5 shadow-2xl";
+        activityList.className = "flex flex-col gap-2 overflow-y-auto min-h-[120px] max-h-[175px] pr-1";
         mainGrid.appendChild(activitySection);
       }
 
