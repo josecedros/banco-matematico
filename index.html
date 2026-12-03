@@ -49,7 +49,7 @@
 
   <!-- Contenido Principal con Proporciones Amplias y Legibles -->
   <main class="w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 flex-1">
-    <div class="grid grid-cols-1 xl:grid-cols-12 items-start gap-6 lg:gap-8">
+    <div id="main-layout-grid" class="grid grid-cols-1 xl:grid-cols-12 items-start gap-6 lg:gap-8">
 
       <!-- Columna Principal (8 de 12 columnas en pantallas grandes): Marcador y Bóveda/Acceso -->
       <div class="xl:col-span-8 min-w-0 w-full flex flex-col gap-6 sm:gap-8">
@@ -178,8 +178,8 @@
         </section>
       </div>
 
-      <!-- Barra Lateral Derecha (4 de 12 columnas): Perfil del Alumno, Actividad Reciente y Acceso / Registro -->
-      <aside class="xl:col-span-4 w-full flex flex-col gap-6 xl:sticky xl:top-24">
+      <!-- Barra Lateral Derecha (4 de 12 columnas): Perfil del Alumno, Actividad Reciente (al iniciar sesión) y Acceso / Registro -->
+      <aside id="right-sidebar" class="xl:col-span-4 w-full flex flex-col gap-6 xl:sticky xl:top-24">
         <!-- Encabezado de Perfil y Saldo del Alumno (Visible al iniciar sesión, arriba de Actividad Reciente) -->
         <div id="student-profile-card" class="hidden bg-slate-900 border border-slate-800 rounded-3xl p-5 sm:p-6 flex flex-col gap-4 shadow-2xl">
           <div class="flex items-center gap-3.5">
@@ -205,28 +205,7 @@
           </div>
         </div>
 
-        <!-- Actividad Reciente del Banco -->
-        <div id="recent-activity-section" class="w-full flex flex-col bg-slate-900/85 border border-slate-800/90 rounded-3xl p-5 sm:p-6 shadow-2xl">
-          <div class="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-800/80">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 text-base shrink-0">
-                <i class="fa-solid fa-clock-rotate-left"></i>
-              </div>
-              <div class="min-w-0">
-                <h3 class="text-sm sm:text-base font-extrabold uppercase tracking-tight text-white truncate">
-                  Actividad Reciente
-                </h3>
-                <p class="text-xs text-slate-400 truncate">Historial cronológico en vivo</p>
-              </div>
-            </div>
-            <span id="recent-activity-count" class="text-xs text-amber-300 bg-amber-500/10 border border-amber-500/25 px-3 py-1 rounded-full font-bold shrink-0">0</span>
-          </div>
-          <div id="recent-activity-list" class="flex flex-col gap-3 overflow-y-auto max-h-[340px] pr-1">
-            <div class="py-8 text-center text-slate-500 italic text-sm">Sin movimientos recientes.</div>
-          </div>
-        </div>
-
-        <!-- Sección de Acceso / Registro del Alumno (Debajo de Actividad Reciente) -->
+        <!-- Sección de Acceso / Registro del Alumno (Visible en pantalla inicial a la derecha) -->
         <section id="auth-section" class="w-full bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl">
           <div class="grid grid-cols-2 border-b border-slate-800 bg-slate-950/60">
             <button type="button" id="tab-login" class="py-3.5 text-xs sm:text-sm font-extrabold text-amber-400 border-b-2 border-amber-400 bg-slate-900 transition flex items-center justify-center gap-2 cursor-pointer">
@@ -336,6 +315,27 @@
           </form>
         </section>
       </aside>
+
+      <!-- Actividad Reciente del Banco (Ancha en la parte inferior en pantalla inicial; en barra derecha al iniciar sesión) -->
+      <div id="recent-activity-section" class="xl:col-span-12 w-full flex flex-col bg-slate-900/85 border border-slate-800/90 rounded-3xl p-5 sm:p-6 shadow-2xl">
+        <div class="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-800/80">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 text-base shrink-0">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+            </div>
+            <div class="min-w-0">
+              <h3 class="text-sm sm:text-base font-extrabold uppercase tracking-tight text-white truncate">
+                Actividad Reciente
+              </h3>
+              <p class="text-xs text-slate-400 truncate">Historial cronológico en vivo</p>
+            </div>
+          </div>
+          <span id="recent-activity-count" class="text-xs text-amber-300 bg-amber-500/10 border border-amber-500/25 px-3 py-1 rounded-full font-bold shrink-0">0</span>
+        </div>
+        <div id="recent-activity-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 overflow-y-auto max-h-[340px] pr-1">
+          <div class="py-8 text-center text-slate-500 italic text-sm col-span-full">Sin movimientos recientes.</div>
+        </div>
+      </div>
 
     </div>
   </main>
@@ -720,6 +720,27 @@
     let unsubscribeCurrentStudentListener = null;
     const revealedPasswords = new Set();
 
+    function syncActivityLayout(isLoggedIn) {
+      const activitySection = document.getElementById("recent-activity-section");
+      const activityList = document.getElementById("recent-activity-list");
+      const rightSidebar = document.getElementById("right-sidebar");
+      const mainGrid = document.getElementById("main-layout-grid");
+
+      if (!activitySection || !activityList || !rightSidebar || !mainGrid) return;
+
+      if (isLoggedIn) {
+        // Dentro de la barra lateral derecha, debajo del perfil del alumno
+        activitySection.className = "w-full flex flex-col bg-slate-900/85 border border-slate-800/90 rounded-3xl p-5 sm:p-6 shadow-2xl";
+        activityList.className = "flex flex-col gap-3 overflow-y-auto max-h-[340px] pr-1";
+        rightSidebar.appendChild(activitySection);
+      } else {
+        // En la pantalla inicial: ancha abajo abarcando todo el rectángulo
+        activitySection.className = "xl:col-span-12 w-full flex flex-col bg-slate-900/85 border border-slate-800/90 rounded-3xl p-5 sm:p-6 shadow-2xl";
+        activityList.className = "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 overflow-y-auto max-h-[340px] pr-1";
+        mainGrid.appendChild(activitySection);
+      }
+    }
+
     // ==========================================
     // UTILIDADES DE INTERFAZ Y SEGURIDAD
     // ==========================================
@@ -901,7 +922,7 @@
 
       if (!items || items.length === 0) {
         if (countEl) countEl.textContent = "0";
-        container.innerHTML = '<div class="py-8 text-center text-slate-500 italic text-xs">Sin movimientos recientes.</div>';
+        container.innerHTML = '<div class="py-8 text-center text-slate-500 italic text-xs col-span-full">Sin movimientos recientes.</div>';
         return;
       }
       if (countEl) {
@@ -1327,6 +1348,7 @@
               document.getElementById("student-profile-card").classList.add("hidden");
               document.getElementById("student-dashboard").classList.add("hidden");
               document.getElementById("btn-logout").classList.add("hidden");
+              syncActivityLayout(false);
               showToast("Tu cuenta fue eliminada por el profesor.", "error");
             }
             return;
@@ -1352,6 +1374,7 @@
       document.getElementById("student-profile-card").classList.remove("hidden");
       document.getElementById("student-dashboard").classList.remove("hidden");
       document.getElementById("btn-logout").classList.remove("hidden");
+      syncActivityLayout(true);
 
       const meta = HOUSES_META[currentUser.house] || HOUSES_META.pardo;
       document.getElementById("student-fullname").textContent = `${currentUser.nombre} ${currentUser.apellido}`;
@@ -1405,6 +1428,7 @@
       document.getElementById("student-profile-card").classList.add("hidden");
       document.getElementById("student-dashboard").classList.add("hidden");
       document.getElementById("btn-logout").classList.add("hidden");
+      syncActivityLayout(false);
       showToast("Sesión cerrada correctamente", "success");
     });
 
@@ -1871,6 +1895,7 @@
         document.getElementById("student-profile-card").classList.add("hidden");
         document.getElementById("student-dashboard").classList.add("hidden");
         document.getElementById("btn-logout").classList.add("hidden");
+        syncActivityLayout(false);
       }
 
       allStudentsCache = allStudentsCache.filter((s) => s.username !== username);
