@@ -23,23 +23,23 @@
 
   <!-- Barra de Navegación -->
   <nav class="bg-slate-900/90 backdrop-blur-md border-b border-slate-800 sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 text-xl shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 text-lg shrink-0">
           <i class="fa-solid fa-coins"></i>
         </div>
         <div>
-          <h1 class="font-extrabold text-lg sm:text-xl tracking-tight text-white leading-tight">Banco Matemático</h1>
-          <p class="text-xs sm:text-sm text-slate-400">Copa de Casas &bull; Pardo, Polar, Kodiak y Grizzlie</p>
+          <h1 class="font-extrabold text-base sm:text-lg tracking-tight text-white leading-tight">Banco Matemático</h1>
+          <p class="text-xs text-slate-400">Copa de Casas &bull; Pardo, Polar, Kodiak y Grizzlie</p>
         </div>
       </div>
 
       <div class="flex items-center gap-2.5">
-        <button type="button" id="btn-profesor" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs sm:text-sm font-bold text-slate-200 border border-slate-700 transition flex items-center gap-2 cursor-pointer">
+        <button type="button" id="btn-profesor" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs sm:text-sm font-bold text-slate-200 border border-slate-700 transition flex items-center gap-2 cursor-pointer">
           <i class="fa-solid fa-chalkboard-user text-amber-400"></i>
           <span>Profesor</span>
         </button>
-        <button type="button" id="btn-logout" class="hidden px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-xs sm:text-sm font-bold text-rose-400 border border-rose-500/30 transition flex items-center gap-2 cursor-pointer">
+        <button type="button" id="btn-logout" class="hidden px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-xs sm:text-sm font-bold text-rose-400 border border-rose-500/30 transition flex items-center gap-2 cursor-pointer">
           <i class="fa-solid fa-right-from-bracket"></i>
           <span>Salir</span>
         </button>
@@ -47,26 +47,26 @@
     </div>
   </nav>
 
-  <!-- Contenido Principal con Proporciones Amplias y Legibles -->
-  <main class="w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 flex-1">
-    <div id="main-layout-grid" class="grid grid-cols-1 xl:grid-cols-12 items-start gap-6 lg:gap-8">
+  <!-- Contenido Principal Compacto para evitar scroll vertical en pantalla inicial -->
+  <main class="w-full max-w-7xl mx-auto px-4 sm:px-6 py-4 flex-1">
+    <div id="main-layout-grid" class="grid grid-cols-1 xl:grid-cols-12 items-stretch gap-4 lg:gap-5">
 
       <!-- Columna Principal (8 de 12 columnas en pantallas grandes): Marcador y Bóveda/Acceso -->
-      <div class="xl:col-span-8 min-w-0 w-full flex flex-col gap-6 sm:gap-8">
+      <div class="xl:col-span-8 min-w-0 w-full flex flex-col gap-4">
         <!-- Marcador en Vivo de las 4 Casas -->
-        <section class="bg-slate-900/70 border border-slate-800/90 rounded-3xl p-5 sm:p-6 shadow-2xl">
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-            <h2 class="text-base sm:text-lg font-extrabold flex items-center gap-2.5 text-white tracking-tight">
-              <i class="fa-solid fa-trophy text-amber-400 text-lg"></i>
+        <section class="bg-slate-900/70 border border-slate-800/90 rounded-3xl p-4 sm:p-5 shadow-2xl h-full flex flex-col justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+            <h2 class="text-sm sm:text-base font-extrabold flex items-center gap-2 text-white tracking-tight">
+              <i class="fa-solid fa-trophy text-amber-400 text-base"></i>
               <span>MARCADOR OFICIAL DE LA COPA DE CASAS</span>
             </h2>
-            <span id="connection-badge" class="text-xs font-semibold text-emerald-400 bg-emerald-950/60 px-3 py-1 rounded-full border border-emerald-500/30 flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="connection-badge" class="text-[11px] font-semibold text-emerald-400 bg-emerald-950/60 px-2.5 py-0.5 rounded-full border border-emerald-500/30 flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
               <span>Sincronizado en vivo</span>
             </span>
           </div>
 
-          <div id="houses-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div id="houses-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <!-- Tarjetas generadas dinámicamente -->
           </div>
         </section>
@@ -179,9 +179,9 @@
       </div>
 
       <!-- Barra Lateral Derecha (4 de 12 columnas): Perfil del Alumno, Actividad Reciente (al iniciar sesión) y Acceso / Registro -->
-      <aside id="right-sidebar" class="xl:col-span-4 w-full flex flex-col gap-6 xl:sticky xl:top-24">
+      <aside id="right-sidebar" class="xl:col-span-4 w-full flex flex-col gap-4 xl:sticky xl:top-20">
         <!-- Encabezado de Perfil y Saldo del Alumno (Visible al iniciar sesión, arriba de Actividad Reciente) -->
-        <div id="student-profile-card" class="hidden bg-slate-900 border border-slate-800 rounded-3xl p-5 sm:p-6 flex flex-col gap-4 shadow-2xl">
+        <div id="student-profile-card" class="hidden bg-slate-900 border border-slate-800 rounded-3xl p-4 sm:p-5 flex flex-col gap-3.5 shadow-2xl">
           <div class="flex items-center gap-3.5">
             <div id="student-house-badge" class="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl text-white shadow-lg shrink-0">
               <i class="fa-solid fa-paw"></i>
@@ -206,35 +206,35 @@
         </div>
 
         <!-- Sección de Acceso / Registro del Alumno (Visible en pantalla inicial a la derecha) -->
-        <section id="auth-section" class="w-full bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl">
+        <section id="auth-section" class="w-full h-full bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl flex flex-col justify-between">
           <div class="grid grid-cols-2 border-b border-slate-800 bg-slate-950/60">
-            <button type="button" id="tab-login" class="py-3.5 text-xs sm:text-sm font-extrabold text-amber-400 border-b-2 border-amber-400 bg-slate-900 transition flex items-center justify-center gap-2 cursor-pointer">
+            <button type="button" id="tab-login" class="py-3 text-xs sm:text-sm font-extrabold text-amber-400 border-b-2 border-amber-400 bg-slate-900 transition flex items-center justify-center gap-2 cursor-pointer">
               <i class="fa-solid fa-key"></i>
               <span>Iniciar Sesión</span>
             </button>
-            <button type="button" id="tab-register" class="py-3.5 text-xs sm:text-sm font-extrabold text-slate-400 hover:text-slate-200 border-b-2 border-transparent transition flex items-center justify-center gap-2 cursor-pointer">
+            <button type="button" id="tab-register" class="py-3 text-xs sm:text-sm font-extrabold text-slate-400 hover:text-slate-200 border-b-2 border-transparent transition flex items-center justify-center gap-2 cursor-pointer">
               <i class="fa-solid fa-user-plus"></i>
               <span>Crear Cuenta</span>
             </button>
           </div>
 
           <!-- Formulario Iniciar Sesión -->
-          <form id="form-login" class="p-5 sm:p-6 space-y-4">
+          <form id="form-login" class="p-4 sm:p-5 space-y-3.5 my-auto">
             <div>
-              <label for="login-username" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Tu Usuario Generado</label>
-              <input type="text" id="login-username" required autocomplete="username" placeholder="ej. lopez.sofia482" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-amber-500 focus:outline-none">
+              <label for="login-username" class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">Tu Usuario Generado</label>
+              <input type="text" id="login-username" required autocomplete="username" placeholder="ej. lopez.sofia482" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-amber-500 focus:outline-none">
             </div>
             <div>
-              <label for="login-pass" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Contraseña</label>
-              <input type="password" id="login-pass" required autocomplete="current-password" placeholder="Ingresa tu contraseña" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-amber-500 focus:outline-none">
+              <label for="login-pass" class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">Contraseña</label>
+              <input type="password" id="login-pass" required autocomplete="current-password" placeholder="Ingresa tu contraseña" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-amber-500 focus:outline-none">
             </div>
-            <button type="submit" id="btn-submit-login" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-amber-500/20 cursor-pointer">
+            <button type="submit" id="btn-submit-login" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-amber-500/20 cursor-pointer">
               Entrar a mi Bóveda
             </button>
           </form>
 
           <!-- Formulario Registro Nuevo -->
-          <form id="form-register" class="hidden p-5 sm:p-6 space-y-4">
+          <form id="form-register" class="hidden p-4 sm:p-5 space-y-3">
             <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 2xl:grid-cols-2 gap-3">
               <div>
                 <label for="reg-apellido" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Primer Apellido</label>
@@ -317,23 +317,23 @@
       </aside>
 
       <!-- Actividad Reciente del Banco (Ancha en la parte inferior en pantalla inicial; en barra derecha al iniciar sesión) -->
-      <div id="recent-activity-section" class="xl:col-span-12 w-full flex flex-col bg-slate-900/85 border border-slate-800/90 rounded-3xl p-5 sm:p-6 shadow-2xl">
-        <div class="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-800/80">
-          <div class="flex items-center gap-3 min-w-0">
-            <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 text-base shrink-0">
+      <div id="recent-activity-section" class="xl:col-span-12 w-full flex flex-col bg-slate-900/85 border border-slate-800/90 rounded-3xl p-4 sm:p-5 shadow-2xl">
+        <div class="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-slate-800/80">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 text-sm shrink-0">
               <i class="fa-solid fa-clock-rotate-left"></i>
             </div>
-            <div class="min-w-0">
-              <h3 class="text-sm sm:text-base font-extrabold uppercase tracking-tight text-white truncate">
+            <div class="min-w-0 flex items-center gap-2">
+              <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-tight text-white truncate">
                 Actividad Reciente
               </h3>
-              <p class="text-xs text-slate-400 truncate">Historial cronológico en vivo</p>
+              <span class="hidden sm:inline text-xs text-slate-400">&bull; Historial cronológico en vivo</span>
             </div>
           </div>
-          <span id="recent-activity-count" class="text-xs text-amber-300 bg-amber-500/10 border border-amber-500/25 px-3 py-1 rounded-full font-bold shrink-0">0</span>
+          <span id="recent-activity-count" class="text-xs text-amber-300 bg-amber-500/10 border border-amber-500/25 px-2.5 py-0.5 rounded-full font-bold shrink-0">0</span>
         </div>
-        <div id="recent-activity-list" class="flex flex-col gap-3 overflow-y-auto max-h-[340px] pr-1">
-          <div class="py-8 text-center text-slate-500 italic text-sm">Sin movimientos recientes.</div>
+        <div id="recent-activity-list" class="flex flex-col gap-2 overflow-y-auto max-h-[155px] pr-1">
+          <div class="py-4 text-center text-slate-500 italic text-xs">Sin movimientos recientes.</div>
         </div>
       </div>
 
@@ -730,13 +730,13 @@
 
       if (isLoggedIn) {
         // Dentro de la barra lateral derecha, debajo del perfil del alumno
-        activitySection.className = "w-full flex flex-col bg-slate-900/85 border border-slate-800/90 rounded-3xl p-5 sm:p-6 shadow-2xl";
-        activityList.className = "flex flex-col gap-3 overflow-y-auto max-h-[340px] pr-1";
+        activitySection.className = "w-full flex flex-col bg-slate-900/85 border border-slate-800/90 rounded-3xl p-4 sm:p-5 shadow-2xl";
+        activityList.className = "flex flex-col gap-2 overflow-y-auto max-h-[260px] pr-1";
         rightSidebar.appendChild(activitySection);
       } else {
-        // En la pantalla inicial: ancha abajo abarcando todo el rectángulo en una sola columna
-        activitySection.className = "xl:col-span-12 w-full flex flex-col bg-slate-900/85 border border-slate-800/90 rounded-3xl p-5 sm:p-6 shadow-2xl";
-        activityList.className = "flex flex-col gap-3 overflow-y-auto max-h-[340px] pr-1";
+        // En la pantalla inicial: ancha abajo y compacta para no generar scroll de página
+        activitySection.className = "xl:col-span-12 w-full flex flex-col bg-slate-900/85 border border-slate-800/90 rounded-3xl p-4 sm:p-5 shadow-2xl";
+        activityList.className = "flex flex-col gap-2 overflow-y-auto max-h-[155px] pr-1";
         mainGrid.appendChild(activitySection);
       }
     }
@@ -866,43 +866,43 @@
         const isLeader = h.points > 0 && h.points === leaderPoints;
         const membersLabel = `${h.members} ${h.members === 1 ? "integrante" : "integrantes"}`;
         return `
-          <div class="house-card bg-slate-950/90 border ${isLeader ? "border-amber-400 shadow-lg shadow-amber-500/10" : h.border} rounded-2xl p-4 sm:p-5 relative overflow-hidden flex flex-col justify-between gap-3.5">
-            ${isLeader ? '<div class="absolute top-3 right-3 text-amber-400 text-sm" title="Casa Líder"><i class="fa-solid fa-crown"></i></div>' : ""}
+          <div class="house-card bg-slate-950/90 border ${isLeader ? "border-amber-400 shadow-lg shadow-amber-500/10" : h.border} rounded-2xl p-3.5 sm:p-4 relative overflow-hidden flex flex-col justify-between gap-2.5">
+            ${isLeader ? '<div class="absolute top-2.5 right-2.5 text-amber-400 text-xs" title="Casa Líder"><i class="fa-solid fa-crown"></i></div>' : ""}
             <div>
-              <div class="flex items-center justify-between gap-3">
-                <div class="flex items-center gap-3 min-w-0">
-                  <div class="w-11 h-11 rounded-xl ${h.bg} border ${h.border} flex items-center justify-center ${h.text} text-lg shrink-0">
+              <div class="flex items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="w-10 h-10 rounded-xl ${h.bg} border ${h.border} flex items-center justify-center ${h.text} text-base shrink-0">
                     <i class="fa-solid ${h.icon}"></i>
                   </div>
                   <div class="min-w-0">
-                    <h3 class="font-extrabold text-sm sm:text-base tracking-wide ${h.text} truncate">${h.name}</h3>
-                    <p class="text-xs text-slate-400">${membersLabel}</p>
+                    <h3 class="font-extrabold text-sm tracking-wide ${h.text} truncate">${h.name}</h3>
+                    <p class="text-[11px] text-slate-400">${membersLabel}</p>
                   </div>
                 </div>
                 <div class="text-right shrink-0">
-                  <span class="text-2xl sm:text-3xl font-black text-white leading-none block">${h.points}</span>
-                  <span class="block text-[10px] uppercase tracking-wider ${h.subText} font-extrabold mt-1">PUNTOS</span>
+                  <span class="text-xl sm:text-2xl font-black text-white leading-none block">${h.points}</span>
+                  <span class="block text-[9px] uppercase tracking-wider ${h.subText} font-extrabold mt-0.5">PUNTOS</span>
                 </div>
               </div>
 
-              <div class="w-full h-2.5 bg-slate-800/90 rounded-full overflow-hidden mt-3.5">
+              <div class="w-full h-2 bg-slate-800/90 rounded-full overflow-hidden mt-2.5">
                 <div class="h-full ${h.bar} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
               </div>
             </div>
 
             <!-- Desglose de Monedas Oficiales Compradas -->
-            <div class="grid grid-cols-3 gap-2 pt-3 border-t border-slate-800/80 text-center">
-              <div class="bg-emerald-950/40 border border-emerald-700/40 rounded-xl py-1.5 px-2" title="Monedas Semilla Cedros (1 pt c/u)">
-                <p class="text-[10px] font-bold text-emerald-400 uppercase tracking-wide">Semilla</p>
-                <p class="text-sm font-black text-white mt-0.5">${h.semilla}</p>
+            <div class="grid grid-cols-3 gap-1.5 pt-2.5 border-t border-slate-800/80 text-center">
+              <div class="bg-emerald-950/40 border border-emerald-700/40 rounded-xl py-1 px-1.5" title="Monedas Semilla Cedros (1 pt c/u)">
+                <p class="text-[9px] font-bold text-emerald-400 uppercase tracking-wide">Semilla</p>
+                <p class="text-xs sm:text-sm font-black text-white">${h.semilla}</p>
               </div>
-              <div class="bg-blue-950/40 border border-blue-700/40 rounded-xl py-1.5 px-2" title="Monedas Virtud Cedros (50 pts c/u)">
-                <p class="text-[10px] font-bold text-blue-400 uppercase tracking-wide">Virtud</p>
-                <p class="text-sm font-black text-white mt-0.5">${h.virtud}</p>
+              <div class="bg-blue-950/40 border border-blue-700/40 rounded-xl py-1 px-1.5" title="Monedas Virtud Cedros (50 pts c/u)">
+                <p class="text-[9px] font-bold text-blue-400 uppercase tracking-wide">Virtud</p>
+                <p class="text-xs sm:text-sm font-black text-white">${h.virtud}</p>
               </div>
-              <div class="bg-amber-950/40 border border-amber-600/40 rounded-xl py-1.5 px-2" title="Monedas Caballero Cedros (150 pts c/u)">
-                <p class="text-[10px] font-bold text-amber-400 uppercase tracking-wide">Caballero</p>
-                <p class="text-sm font-black text-white mt-0.5">${h.caballero}</p>
+              <div class="bg-amber-950/40 border border-amber-600/40 rounded-xl py-1 px-1.5" title="Monedas Caballero Cedros (150 pts c/u)">
+                <p class="text-[9px] font-bold text-amber-400 uppercase tracking-wide">Caballero</p>
+                <p class="text-xs sm:text-sm font-black text-white">${h.caballero}</p>
               </div>
             </div>
           </div>
@@ -957,19 +957,19 @@
           } catch (e) {}
         }
         return `
-          <div class="group bg-slate-950/90 hover:bg-slate-950 border border-slate-800/90 hover:border-slate-700 rounded-2xl p-3.5 flex items-start gap-3 transition shadow-sm">
-            <div class="w-9 h-9 rounded-xl ${meta.bg} border ${meta.border} flex items-center justify-center ${meta.text} text-sm shrink-0 mt-0.5">
-              <i class="fa-solid ${actionIcon}"></i>
-            </div>
-            <div class="min-w-0 flex-1 space-y-1.5">
-              <p class="text-xs sm:text-sm text-slate-200 font-medium leading-snug break-words">${escapeHtml(txt)}</p>
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-extrabold uppercase tracking-wider ${meta.bg} ${meta.text} border ${meta.border}">
-                  <i class="fa-solid ${meta.icon} text-[10px]"></i>
-                  ${meta.name}
-                </span>
-                ${dateLabel ? `<span class="text-[11px] font-mono text-slate-500"><i class="fa-regular fa-clock mr-1"></i>${escapeHtml(dateLabel)}</span>` : ""}
+          <div class="group bg-slate-950/90 hover:bg-slate-950 border border-slate-800/90 hover:border-slate-700 rounded-xl px-3 py-2 flex items-center justify-between gap-3 transition shadow-sm">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-7 h-7 rounded-lg ${meta.bg} border ${meta.border} flex items-center justify-center ${meta.text} text-xs shrink-0">
+                <i class="fa-solid ${actionIcon}"></i>
               </div>
+              <p class="text-xs text-slate-200 font-medium truncate">${escapeHtml(txt)}</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider ${meta.bg} ${meta.text} border ${meta.border}">
+                <i class="fa-solid ${meta.icon} text-[9px]"></i>
+                ${meta.name}
+              </span>
+              ${dateLabel ? `<span class="hidden sm:inline text-[11px] font-mono text-slate-500">${escapeHtml(dateLabel)}</span>` : ""}
             </div>
           </div>
         `;
