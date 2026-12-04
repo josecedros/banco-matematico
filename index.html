@@ -20,7 +20,6 @@
   </style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col selection:bg-amber-500 selection:text-slate-950">
-
   <!-- Barra de Navegación -->
   <nav class="bg-slate-900/90 backdrop-blur-md border-b border-slate-800 sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
@@ -33,7 +32,6 @@
           <p class="text-xs text-slate-400">Copa de Casas &bull; Pardo, Polar, Kodiak y Grizzlie</p>
         </div>
       </div>
-
       <div class="flex items-center gap-2.5">
         <button type="button" id="btn-profesor" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs sm:text-sm font-bold text-slate-200 border border-slate-700 transition flex items-center gap-2 cursor-pointer">
           <i class="fa-solid fa-chalkboard-user text-amber-400"></i>
@@ -47,16 +45,15 @@
     </div>
   </nav>
 
-  <!-- Contenido Principal Compacto para evitar scroll vertical en pantalla inicial -->
+  <!-- Contenido Principal -->
   <main class="w-full max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-5 flex-1 flex flex-col justify-between">
     <div id="main-layout-grid" class="grid grid-cols-1 xl:grid-cols-12 items-stretch gap-5 flex-1">
-
-      <!-- Columna Principal (8 de 12 columnas en pantallas grandes): Marcador y Bóveda/Acceso -->
+      <!-- Columna Principal -->
       <div class="xl:col-span-8 min-w-0 w-full flex flex-col gap-5">
         <!-- Marcador en Vivo de las 4 Casas -->
         <section class="bg-slate-900/70 border border-slate-800/90 rounded-3xl p-5 sm:p-6 shadow-2xl flex flex-col justify-between flex-1">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <h2 class="text-sm sm:text-base font-extrabold flex items-center gap-2 text-white tracking-tight">
+            <h2 class="text-sm sm:text-base font-extrabold flex items-center gap-2 tracking-tight text-white">
               <i class="fa-solid fa-trophy text-amber-400 text-base"></i>
               <span>MARCADOR OFICIAL DE LA COPA DE CASAS</span>
             </h2>
@@ -65,7 +62,6 @@
               <span>Sincronizado en vivo</span>
             </span>
           </div>
-
           <div id="houses-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1">
             <!-- Tarjetas generadas dinámicamente -->
           </div>
@@ -73,9 +69,7 @@
 
         <!-- Panel del Alumno (Sesión Iniciada) -->
         <section id="student-dashboard" class="hidden space-y-6">
-          <!-- Acciones del Alumno: Comprar Monedas Oficiales -->
           <div class="grid grid-cols-1 gap-6">
-            <!-- Tienda de Monedas Oficiales del Colegio -->
             <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5 sm:p-6 space-y-4 shadow-xl">
               <div>
                 <h3 class="text-lg font-extrabold flex items-center gap-2 text-white">
@@ -84,7 +78,6 @@
                 </h3>
                 <p class="text-xs sm:text-sm text-slate-400 mt-1">Canjea tus monedas de matemáticas por monedas oficiales para <strong id="shop-house-name" class="text-white">tu casa</strong>.</p>
               </div>
-
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <!-- Semilla Cedros -->
                 <div class="bg-emerald-950/35 border border-emerald-600/40 rounded-2xl p-4 flex flex-col justify-between items-center text-center space-y-3">
@@ -153,16 +146,16 @@
         </section>
       </div>
 
-      <!-- Barra Lateral Derecha (4 de 12 columnas): Perfil del Alumno, Actividad Reciente (al iniciar sesión), Canje de Códigos y Acceso / Registro -->
+      <!-- Barra Lateral Derecha -->
       <aside id="right-sidebar" class="xl:col-span-4 w-full flex flex-col gap-4">
-        <!-- Encabezado de Perfil y Saldo del Alumno (Visible al iniciar sesión, arriba de Actividad Reciente) -->
+        <!-- Encabezado de Perfil y Saldo del Alumno -->
         <div id="student-profile-card" class="hidden bg-slate-900 border border-slate-800 rounded-3xl p-4 sm:p-5 flex flex-col gap-3.5 shadow-2xl">
           <div class="flex items-center gap-3.5">
             <div id="student-house-badge" class="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl text-white shadow-lg shrink-0">
               <i class="fa-solid fa-paw"></i>
             </div>
             <div class="min-w-0 flex-1">
-              <h3 id="student-fullname" class="text-lg sm:text-xl font-black text-white truncate"></h3>
+              <h3 id="student-fullname" class="text-lg sm:text-xl font-black truncate text-white"></h3>
               <div class="flex flex-wrap items-center gap-1.5 mt-1">
                 <span id="student-group-pill" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-slate-800 text-amber-300 border border-slate-700"></span>
                 <span id="student-house-pill" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider"></span>
@@ -170,7 +163,6 @@
               <p class="text-xs text-slate-400 font-mono mt-1.5 truncate">Usuario: <span id="student-username" class="text-amber-300 font-bold"></span></p>
             </div>
           </div>
-
           <div class="w-full flex items-center justify-between gap-4 bg-slate-950 px-5 py-3.5 rounded-2xl border border-amber-500/30">
             <div class="text-left">
               <p class="text-[11px] uppercase font-bold text-slate-400 tracking-wider">Saldo Disponible</p>
@@ -180,7 +172,7 @@
           </div>
         </div>
 
-        <!-- Sección de Acceso / Registro del Alumno (Visible en pantalla inicial a la derecha) -->
+        <!-- Sección de Acceso / Registro del Alumno -->
         <section id="auth-section" class="w-full flex-1 bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl flex flex-col">
           <div class="grid grid-cols-2 border-b border-slate-800 bg-slate-950/60 shrink-0">
             <button type="button" id="tab-login" class="py-3.5 text-xs sm:text-sm font-extrabold text-amber-400 border-b-2 border-amber-400 bg-slate-900 transition flex items-center justify-center gap-2 cursor-pointer">
@@ -220,31 +212,23 @@
                 <input type="text" id="reg-nombre" required placeholder="Ej. Sofía" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white text-xs sm:text-sm focus:border-amber-500 focus:outline-none">
               </div>
             </div>
-
             <div>
               <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Selecciona tu Grupo</span>
               <div class="grid grid-cols-3 gap-2">
                 <label class="cursor-pointer">
                   <input type="radio" name="reg-group" value="A" required class="peer sr-only">
-                  <div class="py-1.5 rounded-xl border border-slate-800 bg-slate-950 peer-checked:border-amber-500 peer-checked:bg-amber-500/20 text-center font-extrabold text-xs text-slate-300 peer-checked:text-amber-300 transition">
-                    Grupo A
-                  </div>
+                  <div class="py-1.5 rounded-xl border border-slate-800 bg-slate-950 peer-checked:border-amber-500 peer-checked:bg-amber-500/20 text-center font-extrabold text-xs text-slate-300 peer-checked:text-amber-300 transition">Grupo A</div>
                 </label>
                 <label class="cursor-pointer">
                   <input type="radio" name="reg-group" value="B" required class="peer sr-only">
-                  <div class="py-1.5 rounded-xl border border-slate-800 bg-slate-950 peer-checked:border-amber-500 peer-checked:bg-amber-500/20 text-center font-extrabold text-xs text-slate-300 peer-checked:text-amber-300 transition">
-                    Grupo B
-                  </div>
+                  <div class="py-1.5 rounded-xl border border-slate-800 bg-slate-950 peer-checked:border-amber-500 peer-checked:bg-amber-500/20 text-center font-extrabold text-xs text-slate-300 peer-checked:text-amber-300 transition">Grupo B</div>
                 </label>
                 <label class="cursor-pointer">
                   <input type="radio" name="reg-group" value="C" required class="peer sr-only">
-                  <div class="py-1.5 rounded-xl border border-slate-800 bg-slate-950 peer-checked:border-amber-500 peer-checked:bg-amber-500/20 text-center font-extrabold text-xs text-slate-300 peer-checked:text-amber-300 transition">
-                    Grupo C
-                  </div>
+                  <div class="py-1.5 rounded-xl border border-slate-800 bg-slate-950 peer-checked:border-amber-500 peer-checked:bg-amber-500/20 text-center font-extrabold text-xs text-slate-300 peer-checked:text-amber-300 transition">Grupo C</div>
                 </label>
               </div>
             </div>
-
             <div>
               <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Elige tu Casa</span>
               <div class="grid grid-cols-2 gap-1.5">
@@ -278,19 +262,17 @@
                 </label>
               </div>
             </div>
-
             <div>
               <label for="reg-pass" class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Crea una Contraseña</label>
               <input type="password" id="reg-pass" required minlength="4" autocomplete="new-password" placeholder="Mínimo 4 caracteres" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white text-xs sm:text-sm focus:border-amber-500 focus:outline-none">
             </div>
-
             <button type="submit" id="btn-submit-register" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-60 text-slate-950 font-extrabold text-xs sm:text-sm transition shadow-lg shadow-emerald-500/20 cursor-pointer">
               Crear Cuenta y Generar Usuario
             </button>
           </form>
         </section>
 
-        <!-- Cobrar Código de Tarea (Visible al iniciar sesión, abajo de Actividad Reciente en la columna derecha) -->
+        <!-- Cobrar Código de Tarea -->
         <div id="claim-code-card" class="hidden bg-slate-900 border border-slate-800 rounded-3xl p-4 sm:p-5 space-y-3.5 shadow-xl">
           <div>
             <h3 class="text-sm sm:text-base font-extrabold flex items-center gap-2 text-white">
@@ -299,14 +281,12 @@
             </h3>
             <p class="text-xs text-slate-400 mt-1">Pega aquí el Código Único de Victoria que recibiste al terminar tu tarea matemática.</p>
           </div>
-
           <form id="form-claim-code" class="flex flex-col sm:flex-row gap-2">
             <input type="text" id="reward-code-input" required placeholder="Ej. MAT-OPCOMBIV-3-K9P4X2-8F3A9C" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white font-mono text-xs sm:text-sm uppercase focus:border-emerald-500 focus:outline-none">
             <button type="submit" id="btn-claim-submit" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm transition cursor-pointer shrink-0">
               Cobrar
             </button>
           </form>
-
           <div class="pt-2.5 border-t border-slate-800/80">
             <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Tareas Cobradas (<span id="claimed-count">0</span>)</p>
             <div id="claimed-tasks-list" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto">
@@ -316,16 +296,14 @@
         </div>
       </aside>
 
-      <!-- Actividad Reciente del Banco (Ancha en la parte inferior en pantalla inicial; en barra derecha al iniciar sesión) -->
+      <!-- Actividad Reciente del Banco -->
       <div id="recent-activity-section" class="xl:col-span-12 w-full flex flex-col bg-slate-900/85 border border-slate-800/90 rounded-3xl p-4 sm:p-5 shadow-2xl">
         <div class="flex items-center gap-3 pb-2.5 mb-2.5 border-b border-slate-800/80 shrink-0">
           <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 text-sm shrink-0">
             <i class="fa-solid fa-clock-rotate-left"></i>
           </div>
           <div class="min-w-0">
-            <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-tight text-white leading-tight">
-              Actividad Reciente
-            </h3>
+            <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-tight text-white leading-tight">Actividad Reciente</h3>
             <p class="text-[11px] text-slate-400 leading-tight mt-0.5">Historial cronológico en vivo</p>
           </div>
         </div>
@@ -333,7 +311,6 @@
           <div class="py-4 text-center text-slate-500 italic text-xs my-auto">Sin movimientos recientes.</div>
         </div>
       </div>
-
     </div>
   </main>
 
@@ -375,7 +352,6 @@
         </button>
       </div>
 
-      <!-- Resumen de Saldo y Costo Unitario -->
       <div class="grid grid-cols-2 gap-3">
         <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3.5">
           <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Tu Saldo Actual</p>
@@ -387,7 +363,6 @@
         </div>
       </div>
 
-      <!-- Selector de Cantidad -->
       <div class="space-y-2">
         <div class="flex items-center justify-between">
           <label for="buy-modal-qty" class="block text-xs font-bold uppercase tracking-wider text-slate-300">¿Cuántas deseas comprar?</label>
@@ -398,7 +373,6 @@
         <input type="number" id="buy-modal-qty" min="1" step="1" value="1" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono font-black text-lg text-center focus:border-amber-500 focus:outline-none">
       </div>
 
-      <!-- Desglose del Total -->
       <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 space-y-2 text-xs sm:text-sm">
         <div class="flex items-center justify-between">
           <span class="text-slate-400">Total a descontar de tu bóveda:</span>
@@ -414,27 +388,17 @@
         </div>
       </div>
 
-      <!-- Pregunta de Confirmación (Paso 2 dentro del panel) -->
       <div id="buy-modal-confirm-box" class="hidden bg-amber-950/50 border border-amber-500/50 rounded-2xl p-4 space-y-3">
         <p id="buy-modal-confirm-question" class="text-xs sm:text-sm text-amber-100 font-bold leading-snug"></p>
         <div class="flex gap-2.5">
-          <button type="button" id="btn-cancel-buy-confirm" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs cursor-pointer">
-            Volver
-          </button>
-          <button type="button" id="btn-execute-buy-confirm" class="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs cursor-pointer shadow-lg shadow-emerald-500/20">
-            Sí, confirmar compra
-          </button>
+          <button type="button" id="btn-cancel-buy-confirm" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs cursor-pointer">Volver</button>
+          <button type="button" id="btn-execute-buy-confirm" class="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs cursor-pointer shadow-lg shadow-emerald-500/20">Sí, confirmar compra</button>
         </div>
       </div>
 
-      <!-- Botón Inicial Comprar -->
       <div id="buy-modal-actions" class="flex gap-3">
-        <button type="button" id="btn-cancel-buy-modal" class="flex-1 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs sm:text-sm transition cursor-pointer">
-          Cancelar
-        </button>
-        <button type="button" id="btn-trigger-buy-confirm" class="flex-1 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-50 disabled:cursor-not-allowed text-slate-950 font-black text-xs sm:text-sm transition shadow-lg shadow-amber-500/20 cursor-pointer">
-          Comprar
-        </button>
+        <button type="button" id="btn-cancel-buy-modal" class="flex-1 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs sm:text-sm transition cursor-pointer">Cancelar</button>
+        <button type="button" id="btn-trigger-buy-confirm" class="flex-1 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-50 disabled:cursor-not-allowed text-slate-950 font-black text-xs sm:text-sm transition shadow-lg shadow-amber-500/20 cursor-pointer">Comprar</button>
       </div>
     </div>
   </div>
@@ -452,11 +416,12 @@
         </button>
       </div>
 
-      <!-- Acceso Docente -->
+      <!-- Acceso Docente Seguro con Firebase Auth -->
       <form id="prof-login-box" class="max-w-xs mx-auto py-6 space-y-4">
-        <p class="text-sm text-slate-400 text-center">Ingresa la contraseña de administrador para gestionar alumnos, contraseñas y respaldos.</p>
-        <input type="password" id="prof-password-input" required placeholder="Contraseña de administrador" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-amber-500 focus:outline-none">
-        <button type="submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm cursor-pointer">
+        <p class="text-sm text-slate-400 text-center">Inicia sesión con tu cuenta de administrador para gestionar alumnos, contraseñas y respaldos.</p>
+        <input type="email" id="prof-email-input" required autocomplete="email" placeholder="Correo de administrador" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-amber-500 focus:outline-none">
+        <input type="password" id="prof-password-input" required autocomplete="current-password" placeholder="Contraseña de administrador" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-amber-500 focus:outline-none">
+        <button type="submit" id="btn-prof-submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm cursor-pointer">
           Desbloquear Panel
         </button>
       </form>
@@ -486,36 +451,33 @@
             </h4>
             <span class="text-[11px] text-slate-400">Suma o resta al marcador en vivo</span>
           </div>
-
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <!-- Casa Pardo -->
             <div class="bg-amber-950/30 border border-amber-700/50 rounded-xl p-3 space-y-2">
               <div class="flex items-center justify-between">
-                <span class="font-extrabold text-xs text-amber-400 flex items-center gap-1.5">
-                  <i class="fa-solid fa-paw"></i> PARDO
-                </span>
+                <span class="font-extrabold text-xs text-amber-400 flex items-center gap-1.5"><i class="fa-solid fa-paw"></i> PARDO</span>
                 <span id="prof-house-pts-pardo" class="text-xs font-black text-white">0 pts</span>
               </div>
               <div class="space-y-1.5 text-[11px]">
                 <div class="flex items-center justify-between bg-emerald-950/40 border border-emerald-500/30 rounded-lg px-2 py-1">
                   <span class="font-bold text-emerald-300">Semilla <span id="prof-house-pardo-semilla" class="text-white">(0)</span></span>
                   <div class="flex items-center gap-1">
-                    <button type="button" data-house-key="pardo" data-coin-type="semilla" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer" title="Quitar 1 Semilla (-1 pt)">-1</button>
-                    <button type="button" data-house-key="pardo" data-coin-type="semilla" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-emerald-500/25 hover:bg-emerald-500/45 text-emerald-300 font-black cursor-pointer" title="Dar 1 Semilla (+1 pt)">+1</button>
+                    <button type="button" data-house-key="pardo" data-coin-type="semilla" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer">-1</button>
+                    <button type="button" data-house-key="pardo" data-coin-type="semilla" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-emerald-500/25 hover:bg-emerald-500/45 text-emerald-300 font-black cursor-pointer">+1</button>
                   </div>
                 </div>
                 <div class="flex items-center justify-between bg-blue-950/40 border border-blue-500/30 rounded-lg px-2 py-1">
                   <span class="font-bold text-blue-300">Virtud <span id="prof-house-pardo-virtud" class="text-white">(0)</span></span>
                   <div class="flex items-center gap-1">
-                    <button type="button" data-house-key="pardo" data-coin-type="virtud" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer" title="Quitar 1 Virtud (-50 pts)">-1</button>
-                    <button type="button" data-house-key="pardo" data-coin-type="virtud" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-blue-500/25 hover:bg-blue-500/45 text-blue-300 font-black cursor-pointer" title="Dar 1 Virtud (+50 pts)">+1</button>
+                    <button type="button" data-house-key="pardo" data-coin-type="virtud" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer">-1</button>
+                    <button type="button" data-house-key="pardo" data-coin-type="virtud" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-blue-500/25 hover:bg-blue-500/45 text-blue-300 font-black cursor-pointer">+1</button>
                   </div>
                 </div>
                 <div class="flex items-center justify-between bg-amber-950/40 border border-amber-500/30 rounded-lg px-2 py-1">
                   <span class="font-bold text-amber-300">Caballero <span id="prof-house-pardo-caballero" class="text-white">(0)</span></span>
                   <div class="flex items-center gap-1">
-                    <button type="button" data-house-key="pardo" data-coin-type="caballero" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer" title="Quitar 1 Caballero (-150 pts)">-1</button>
-                    <button type="button" data-house-key="pardo" data-coin-type="caballero" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-amber-500/25 hover:bg-amber-500/45 text-amber-300 font-black cursor-pointer" title="Dar 1 Caballero (+150 pts)">+1</button>
+                    <button type="button" data-house-key="pardo" data-coin-type="caballero" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer">-1</button>
+                    <button type="button" data-house-key="pardo" data-coin-type="caballero" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-amber-500/25 hover:bg-amber-500/45 text-amber-300 font-black cursor-pointer">+1</button>
                   </div>
                 </div>
               </div>
@@ -524,31 +486,29 @@
             <!-- Casa Polar -->
             <div class="bg-sky-950/30 border border-sky-700/50 rounded-xl p-3 space-y-2">
               <div class="flex items-center justify-between">
-                <span class="font-extrabold text-xs text-sky-400 flex items-center gap-1.5">
-                  <i class="fa-solid fa-snowflake"></i> POLAR
-                </span>
+                <span class="font-extrabold text-xs text-sky-400 flex items-center gap-1.5"><i class="fa-solid fa-snowflake"></i> POLAR</span>
                 <span id="prof-house-pts-polar" class="text-xs font-black text-white">0 pts</span>
               </div>
               <div class="space-y-1.5 text-[11px]">
                 <div class="flex items-center justify-between bg-emerald-950/40 border border-emerald-500/30 rounded-lg px-2 py-1">
                   <span class="font-bold text-emerald-300">Semilla <span id="prof-house-polar-semilla" class="text-white">(0)</span></span>
                   <div class="flex items-center gap-1">
-                    <button type="button" data-house-key="polar" data-coin-type="semilla" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer" title="Quitar 1 Semilla (-1 pt)">-1</button>
-                    <button type="button" data-house-key="polar" data-coin-type="semilla" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-emerald-500/25 hover:bg-emerald-500/45 text-emerald-300 font-black cursor-pointer" title="Dar 1 Semilla (+1 pt)">+1</button>
+                    <button type="button" data-house-key="polar" data-coin-type="semilla" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer">-1</button>
+                    <button type="button" data-house-key="polar" data-coin-type="semilla" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-emerald-500/25 hover:bg-emerald-500/45 text-emerald-300 font-black cursor-pointer">+1</button>
                   </div>
                 </div>
                 <div class="flex items-center justify-between bg-blue-950/40 border border-blue-500/30 rounded-lg px-2 py-1">
                   <span class="font-bold text-blue-300">Virtud <span id="prof-house-polar-virtud" class="text-white">(0)</span></span>
                   <div class="flex items-center gap-1">
-                    <button type="button" data-house-key="polar" data-coin-type="virtud" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer" title="Quitar 1 Virtud (-50 pts)">-1</button>
-                    <button type="button" data-house-key="polar" data-coin-type="virtud" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-blue-500/25 hover:bg-blue-500/45 text-blue-300 font-black cursor-pointer" title="Dar 1 Virtud (+50 pts)">+1</button>
+                    <button type="button" data-house-key="polar" data-coin-type="virtud" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer">-1</button>
+                    <button type="button" data-house-key="polar" data-coin-type="virtud" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-blue-500/25 hover:bg-blue-500/45 text-blue-300 font-black cursor-pointer">+1</button>
                   </div>
                 </div>
                 <div class="flex items-center justify-between bg-amber-950/40 border border-amber-500/30 rounded-lg px-2 py-1">
                   <span class="font-bold text-amber-300">Caballero <span id="prof-house-polar-caballero" class="text-white">(0)</span></span>
                   <div class="flex items-center gap-1">
-                    <button type="button" data-house-key="polar" data-coin-type="caballero" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer" title="Quitar 1 Caballero (-150 pts)">-1</button>
-                    <button type="button" data-house-key="polar" data-coin-type="caballero" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-amber-500/25 hover:bg-amber-500/45 text-amber-300 font-black cursor-pointer" title="Dar 1 Caballero (+150 pts)">+1</button>
+                    <button type="button" data-house-key="polar" data-coin-type="caballero" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer">-1</button>
+                    <button type="button" data-house-key="polar" data-coin-type="caballero" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-amber-500/25 hover:bg-amber-500/45 text-amber-300 font-black cursor-pointer">+1</button>
                   </div>
                 </div>
               </div>
@@ -557,31 +517,29 @@
             <!-- Casa Kodiak -->
             <div class="bg-red-950/30 border border-red-700/50 rounded-xl p-3 space-y-2">
               <div class="flex items-center justify-between">
-                <span class="font-extrabold text-xs text-red-400 flex items-center gap-1.5">
-                  <i class="fa-solid fa-fire"></i> KODIAK
-                </span>
+                <span class="font-extrabold text-xs text-red-400 flex items-center gap-1.5"><i class="fa-solid fa-fire"></i> KODIAK</span>
                 <span id="prof-house-pts-kodiak" class="text-xs font-black text-white">0 pts</span>
               </div>
               <div class="space-y-1.5 text-[11px]">
                 <div class="flex items-center justify-between bg-emerald-950/40 border border-emerald-500/30 rounded-lg px-2 py-1">
                   <span class="font-bold text-emerald-300">Semilla <span id="prof-house-kodiak-semilla" class="text-white">(0)</span></span>
                   <div class="flex items-center gap-1">
-                    <button type="button" data-house-key="kodiak" data-coin-type="semilla" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer" title="Quitar 1 Semilla (-1 pt)">-1</button>
-                    <button type="button" data-house-key="kodiak" data-coin-type="semilla" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-emerald-500/25 hover:bg-emerald-500/45 text-emerald-300 font-black cursor-pointer" title="Dar 1 Semilla (+1 pt)">+1</button>
+                    <button type="button" data-house-key="kodiak" data-coin-type="semilla" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer">-1</button>
+                    <button type="button" data-house-key="kodiak" data-coin-type="semilla" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-emerald-500/25 hover:bg-emerald-500/45 text-emerald-300 font-black cursor-pointer">+1</button>
                   </div>
                 </div>
                 <div class="flex items-center justify-between bg-blue-950/40 border border-blue-500/30 rounded-lg px-2 py-1">
                   <span class="font-bold text-blue-300">Virtud <span id="prof-house-kodiak-virtud" class="text-white">(0)</span></span>
                   <div class="flex items-center gap-1">
-                    <button type="button" data-house-key="kodiak" data-coin-type="virtud" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer" title="Quitar 1 Virtud (-50 pts)">-1</button>
-                    <button type="button" data-house-key="kodiak" data-coin-type="virtud" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-blue-500/25 hover:bg-blue-500/45 text-blue-300 font-black cursor-pointer" title="Dar 1 Virtud (+50 pts)">+1</button>
+                    <button type="button" data-house-key="kodiak" data-coin-type="virtud" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer">-1</button>
+                    <button type="button" data-house-key="kodiak" data-coin-type="virtud" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-blue-500/25 hover:bg-blue-500/45 text-blue-300 font-black cursor-pointer">+1</button>
                   </div>
                 </div>
                 <div class="flex items-center justify-between bg-amber-950/40 border border-amber-500/30 rounded-lg px-2 py-1">
                   <span class="font-bold text-amber-300">Caballero <span id="prof-house-kodiak-caballero" class="text-white">(0)</span></span>
                   <div class="flex items-center gap-1">
-                    <button type="button" data-house-key="kodiak" data-coin-type="caballero" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer" title="Quitar 1 Caballero (-150 pts)">-1</button>
-                    <button type="button" data-house-key="kodiak" data-coin-type="caballero" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-amber-500/25 hover:bg-amber-500/45 text-amber-300 font-black cursor-pointer" title="Dar 1 Caballero (+150 pts)">+1</button>
+                    <button type="button" data-house-key="kodiak" data-coin-type="caballero" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer">-1</button>
+                    <button type="button" data-house-key="kodiak" data-coin-type="caballero" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-amber-500/25 hover:bg-amber-500/45 text-amber-300 font-black cursor-pointer">+1</button>
                   </div>
                 </div>
               </div>
@@ -590,31 +548,29 @@
             <!-- Casa Grizzlie -->
             <div class="bg-emerald-950/30 border border-emerald-700/50 rounded-xl p-3 space-y-2">
               <div class="flex items-center justify-between">
-                <span class="font-extrabold text-xs text-emerald-400 flex items-center gap-1.5">
-                  <i class="fa-solid fa-tree"></i> GRIZZLIE
-                </span>
+                <span class="font-extrabold text-xs text-emerald-400 flex items-center gap-1.5"><i class="fa-solid fa-tree"></i> GRIZZLIE</span>
                 <span id="prof-house-pts-grizzlie" class="text-xs font-black text-white">0 pts</span>
               </div>
               <div class="space-y-1.5 text-[11px]">
                 <div class="flex items-center justify-between bg-emerald-950/40 border border-emerald-500/30 rounded-lg px-2 py-1">
                   <span class="font-bold text-emerald-300">Semilla <span id="prof-house-grizzlie-semilla" class="text-white">(0)</span></span>
                   <div class="flex items-center gap-1">
-                    <button type="button" data-house-key="grizzlie" data-coin-type="semilla" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer" title="Quitar 1 Semilla (-1 pt)">-1</button>
-                    <button type="button" data-house-key="grizzlie" data-coin-type="semilla" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-emerald-500/25 hover:bg-emerald-500/45 text-emerald-300 font-black cursor-pointer" title="Dar 1 Semilla (+1 pt)">+1</button>
+                    <button type="button" data-house-key="grizzlie" data-coin-type="semilla" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer">-1</button>
+                    <button type="button" data-house-key="grizzlie" data-coin-type="semilla" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-emerald-500/25 hover:bg-emerald-500/45 text-emerald-300 font-black cursor-pointer">+1</button>
                   </div>
                 </div>
                 <div class="flex items-center justify-between bg-blue-950/40 border border-blue-500/30 rounded-lg px-2 py-1">
                   <span class="font-bold text-blue-300">Virtud <span id="prof-house-grizzlie-virtud" class="text-white">(0)</span></span>
                   <div class="flex items-center gap-1">
-                    <button type="button" data-house-key="grizzlie" data-coin-type="virtud" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer" title="Quitar 1 Virtud (-50 pts)">-1</button>
-                    <button type="button" data-house-key="grizzlie" data-coin-type="virtud" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-blue-500/25 hover:bg-blue-500/45 text-blue-300 font-black cursor-pointer" title="Dar 1 Virtud (+50 pts)">+1</button>
+                    <button type="button" data-house-key="grizzlie" data-coin-type="virtud" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer">-1</button>
+                    <button type="button" data-house-key="grizzlie" data-coin-type="virtud" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-blue-500/25 hover:bg-blue-500/45 text-blue-300 font-black cursor-pointer">+1</button>
                   </div>
                 </div>
                 <div class="flex items-center justify-between bg-amber-950/40 border border-amber-500/30 rounded-lg px-2 py-1">
                   <span class="font-bold text-amber-300">Caballero <span id="prof-house-grizzlie-caballero" class="text-white">(0)</span></span>
                   <div class="flex items-center gap-1">
-                    <button type="button" data-house-key="grizzlie" data-coin-type="caballero" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer" title="Quitar 1 Caballero (-150 pts)">-1</button>
-                    <button type="button" data-house-key="grizzlie" data-coin-type="caballero" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-amber-500/25 hover:bg-amber-500/45 text-amber-300 font-black cursor-pointer" title="Dar 1 Caballero (+150 pts)">+1</button>
+                    <button type="button" data-house-key="grizzlie" data-coin-type="caballero" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer">-1</button>
+                    <button type="button" data-house-key="grizzlie" data-coin-type="caballero" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-amber-500/25 hover:bg-amber-500/45 text-amber-300 font-black cursor-pointer">+1</button>
                   </div>
                 </div>
               </div>
@@ -645,7 +601,6 @@
             </div>
           </div>
 
-          <!-- Confirmación en línea para limpiar historial de actividad -->
           <div id="confirm-clear-activity-banner" class="hidden bg-amber-950/60 border border-amber-500/40 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
             <p class="text-xs sm:text-sm text-amber-200 font-semibold">¿Confirmas que deseas borrar todo el registro de actividad reciente del banco?</p>
             <div class="flex gap-2">
@@ -654,7 +609,6 @@
             </div>
           </div>
 
-          <!-- Confirmación en línea para reiniciar puntos -->
           <div id="confirm-reset-banner" class="hidden bg-rose-950/60 border border-rose-500/40 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
             <p class="text-xs sm:text-sm text-rose-200 font-semibold">¿Confirmas que deseas poner en 0 los puntos y monedas oficiales de las 4 casas?</p>
             <div class="flex gap-2">
@@ -663,7 +617,6 @@
             </div>
           </div>
 
-          <!-- Confirmación en línea para eliminar alumno -->
           <div id="confirm-delete-user-banner" class="hidden bg-rose-950/60 border border-rose-500/40 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
             <p id="confirm-delete-user-text" class="text-xs sm:text-sm text-rose-200 font-semibold"></p>
             <div class="flex gap-2">
@@ -672,7 +625,6 @@
             </div>
           </div>
 
-          <!-- Buscador por Apellido y Filtro por Grupo -->
           <div class="flex flex-wrap items-center justify-between gap-2.5 bg-slate-950/70 border border-slate-800 rounded-xl p-3">
             <div class="relative flex-1 min-w-[200px]">
               <i class="fa-solid fa-magnifying-glass text-slate-500 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
@@ -685,13 +637,10 @@
                 <option value="B">Grupo B</option>
                 <option value="C">Grupo C</option>
               </select>
-              <button type="button" id="prof-clear-filters" class="hidden px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300 cursor-pointer" title="Limpiar búsqueda">
-                Limpiar
-              </button>
+              <button type="button" id="prof-clear-filters" class="hidden px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300 cursor-pointer">Limpiar</button>
             </div>
           </div>
 
-          <!-- Tabla de Alumnos -->
           <div class="overflow-x-auto max-h-80 border border-slate-800 rounded-xl bg-slate-950">
             <table class="w-full text-left text-xs sm:text-sm">
               <thead class="bg-slate-900 text-slate-400 text-xs uppercase sticky top-0 z-10">
@@ -725,7 +674,13 @@
   <!-- Firebase Modular v11.6.1 y Lógica Completa -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getAuth,
+      signInAnonymously,
+      signInWithCustomToken,
+      signInWithEmailAndPassword,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import {
       getFirestore,
       doc,
@@ -753,7 +708,6 @@
     };
 
     const SECRET_KEY = "GAUSS2026";
-    const PROF_PASS = "profe123";
     const appId = "banco-matematico";
 
     const HOUSES_META = {
@@ -858,11 +812,9 @@
       const rightSidebar = document.getElementById("right-sidebar");
       const mainGrid = document.getElementById("main-layout-grid");
       const claimCard = document.getElementById("claim-code-card");
-
       if (!activitySection || !activityList || !rightSidebar || !mainGrid) return;
 
       if (isLoggedIn) {
-        // Dentro de la barra lateral derecha, debajo del perfil del alumno y arriba de Cobrar Código
         activitySection.className = "w-full flex flex-col bg-slate-900/85 border border-slate-800/90 rounded-3xl p-4 sm:p-5 shadow-2xl";
         activityList.className = "flex flex-col gap-2 overflow-y-auto max-h-[230px] pr-1";
         if (claimCard) {
@@ -871,18 +823,13 @@
           rightSidebar.appendChild(activitySection);
         }
       } else {
-        // En la pantalla inicial: ancha abajo aprovechando el espacio vertical sin desbordar la ventana
         activitySection.className = "xl:col-span-12 w-full flex flex-col bg-slate-900/85 border border-slate-800/90 rounded-3xl p-4 sm:p-5 shadow-2xl";
         activityList.className = "flex flex-col gap-2 overflow-y-auto min-h-[120px] max-h-[175px] pr-1";
         mainGrid.appendChild(activitySection);
       }
-
       renderRecentActivity(latestActivityCache);
     }
 
-    // ==========================================
-    // UTILIDADES DE INTERFAZ Y SEGURIDAD
-    // ==========================================
     function showToast(msg, type = "success") {
       const toast = document.getElementById("toast");
       toast.textContent = msg;
@@ -931,6 +878,7 @@
       const raw = cleanNonce
         ? `${taskId.toUpperCase()}-${coins}-${cleanNonce}-${SECRET_KEY}`
         : `${taskId.toUpperCase()}-${coins}-${SECRET_KEY}`;
+
       if (window.crypto && window.crypto.subtle) {
         const encoder = new TextEncoder();
         const data = encoder.encode(raw);
@@ -961,9 +909,6 @@
       document.body.removeChild(tempInput);
     }
 
-    // ==========================================
-    // RENDERIZADO DE MARCADOR Y ACTIVIDAD
-    // ==========================================
     function renderHouses() {
       const grid = document.getElementById("houses-grid");
       const memberCounts = { pardo: 0, polar: 0, kodiak: 0, grizzlie: 0 };
@@ -1029,13 +974,10 @@
                   <span class="block text-[9px] uppercase tracking-wider ${h.subText} font-extrabold mt-0.5">PUNTOS</span>
                 </div>
               </div>
-
               <div class="w-full h-2 bg-slate-800/90 rounded-full overflow-hidden mt-3">
                 <div class="h-full ${h.bar} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
               </div>
             </div>
-
-            <!-- Desglose de Monedas Oficiales Compradas -->
             <div class="grid grid-cols-3 gap-2 pt-3 border-t border-slate-800/80 text-center">
               <div class="bg-emerald-950/40 border border-emerald-700/40 rounded-xl py-1.5 px-2" title="Monedas Semilla Cedros (1 pt c/u)">
                 <p class="text-[9px] font-bold text-emerald-400 uppercase tracking-wide">Semilla</p>
@@ -1064,19 +1006,18 @@
         ? [...latestActivityCache]
         : JSON.parse(localStorage.getItem("bm_activity") || "[]");
 
-      // Ordenar cronológicamente del más reciente al más antiguo
       const items = rawItems.sort((a, b) => (Number(b.timestamp) || 0) - (Number(a.timestamp) || 0));
 
       if (!items || items.length === 0) {
         container.innerHTML = '<div class="py-8 text-center text-slate-500 italic text-xs col-span-full">Sin movimientos recientes.</div>';
         return;
       }
+
       container.innerHTML = items.map((item) => {
         const meta = HOUSES_META[item.house] || HOUSES_META.pardo;
         const txt = String(item.text || "");
         const lowerTxt = txt.toLowerCase();
 
-        // Elegir ícono contextual según el tipo de movimiento
         let actionIcon = "fa-coins";
         if (lowerTxt.includes("semilla")) actionIcon = "fa-seedling";
         else if (lowerTxt.includes("virtud")) actionIcon = "fa-tree";
@@ -1101,7 +1042,6 @@
         }
 
         if (isCompactSidebarActivity) {
-          // Modo legible en columna derecha (panel del alumno): texto completo arriba y Casa + Día/Hora abajo
           const cleanTxt = txt.replace(/\s*\([A-Z]+\)\s*$/i, "");
           return `
             <div class="bg-slate-950/90 hover:bg-slate-950 border border-slate-800/90 hover:border-slate-700 rounded-xl px-3 py-2.5 flex items-start gap-2.5 transition shadow-sm">
@@ -1149,7 +1089,6 @@
         text: activityText,
         timestamp: Date.now()
       };
-
       const actList = JSON.parse(localStorage.getItem("bm_activity") || "[]");
       actList.unshift(entry);
       localStorage.setItem("bm_activity", JSON.stringify(actList));
@@ -1159,7 +1098,6 @@
         renderRecentActivity();
         return;
       }
-
       try {
         await addDoc(collection(db, "artifacts", appId, "public", "data", "activity"), entry);
       } catch (err) {
@@ -1168,9 +1106,6 @@
       }
     }
 
-    // ==========================================
-    // COMPRA Y AJUSTE DE MONEDAS OFICIALES PARA LAS CASAS
-    // ==========================================
     async function adjustOfficialCoinInHouse(houseKey, coinType, delta, logText) {
       const coinMeta = OFFICIAL_COINS_META[coinType];
       if (!coinMeta || !HOUSES_META[houseKey]) return false;
@@ -1181,7 +1116,6 @@
       const currentCoinCount = Number(housesData.coins[houseKey][coinType]) || 0;
       const nextCoinCount = Math.max(0, currentCoinCount + delta);
       const actualDelta = nextCoinCount - currentCoinCount;
-
       if (actualDelta === 0) return false;
 
       const pointsDelta = actualDelta * coinMeta.points;
@@ -1214,10 +1148,6 @@
         await logBankActivity(houseKey, logText);
       }
       return true;
-    }
-
-    async function awardOfficialCoinToHouse(houseKey, coinType, logText) {
-      return adjustOfficialCoinInHouse(houseKey, coinType, 1, logText);
     }
 
     function enableLocalFallbackMode(reason = "") {
@@ -1267,14 +1197,12 @@
 
     async function initApp() {
       renderHouses();
-
       try {
         const activeConfig = getActiveFirebaseConfig();
         if (activeConfig) {
           const app = initializeApp(activeConfig);
           db = getFirestore(app);
           auth = getAuth(app);
-
           authReadyPromise = (async () => {
             if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
               await signInWithCustomToken(auth, __initial_auth_token);
@@ -1282,7 +1210,6 @@
               await signInAnonymously(auth);
             }
           })();
-
           await authReadyPromise;
         } else {
           enableLocalFallbackMode("sin config");
@@ -1301,7 +1228,6 @@
               housesData = normalizeHousesState(snap.data());
               localStorage.setItem("bm_houses", JSON.stringify(housesData));
             } else if (!snap.metadata.fromCache) {
-              // Solo inicializar en 0 si el servidor confirma que el documento jamás se ha creado
               try {
                 const serverCheck = await getDoc(housesRef);
                 if (!serverCheck.exists()) {
@@ -1399,21 +1325,17 @@
       }
     }
 
-    // ==========================================
     // AUTENTICACIÓN Y REGISTRO DE ALUMNOS
-    // ==========================================
     function switchAuthTab(tab) {
       const isLogin = tab === "login";
       document.getElementById("form-login").classList.toggle("hidden", !isLogin);
       document.getElementById("form-register").classList.toggle("hidden", isLogin);
-
       document.getElementById("tab-login").className = isLogin
-        ? "py-3 text-xs sm:text-sm font-extrabold text-amber-400 border-b-2 border-amber-400 bg-slate-900 transition flex items-center justify-center gap-2 cursor-pointer"
-        : "py-3 text-xs sm:text-sm font-extrabold text-slate-400 hover:text-slate-200 border-b-2 border-transparent transition flex items-center justify-center gap-2 cursor-pointer";
-
+        ? "py-3.5 text-xs sm:text-sm font-extrabold text-amber-400 border-b-2 border-amber-400 bg-slate-900 transition flex items-center justify-center gap-2 cursor-pointer"
+        : "py-3.5 text-xs sm:text-sm font-extrabold text-slate-400 hover:text-slate-200 border-b-2 border-transparent transition flex items-center justify-center gap-2 cursor-pointer";
       document.getElementById("tab-register").className = !isLogin
-        ? "py-3 text-xs sm:text-sm font-extrabold text-emerald-400 border-b-2 border-emerald-400 bg-slate-900 transition flex items-center justify-center gap-2 cursor-pointer"
-        : "py-3 text-xs sm:text-sm font-extrabold text-slate-400 hover:text-slate-200 border-b-2 border-transparent transition flex items-center justify-center gap-2 cursor-pointer";
+        ? "py-3.5 text-xs sm:text-sm font-extrabold text-emerald-400 border-b-2 border-emerald-400 bg-slate-900 transition flex items-center justify-center gap-2 cursor-pointer"
+        : "py-3.5 text-xs sm:text-sm font-extrabold text-slate-400 hover:text-slate-200 border-b-2 border-transparent transition flex items-center justify-center gap-2 cursor-pointer";
     }
 
     document.getElementById("tab-login").addEventListener("click", () => switchAuthTab("login"));
@@ -1474,9 +1396,8 @@
         await saveStudentRecord(newStudent);
         if (useLocalFallback) {
           allStudentsCache = Object.values(JSON.parse(localStorage.getItem("bm_users") || "{}"));
-          renderHouses();
         }
-
+        renderHouses();
         currentUser = newStudent;
         localStorage.setItem("bm_session", generatedUsername);
         await subscribeToCurrentStudent(generatedUsername);
@@ -1518,7 +1439,6 @@
           showToast("Usuario o contraseña incorrectos", "error");
           return;
         }
-
         currentUser = userObj;
         localStorage.setItem("bm_session", username);
         await subscribeToCurrentStudent(username);
@@ -1550,7 +1470,6 @@
         unsubscribeCurrentStudentListener = null;
       }
       if (!username) return;
-
       const cloudOk = await ensureCloudReady();
       if (!cloudOk || !db) return;
 
@@ -1603,6 +1522,7 @@
 
       const meta = HOUSES_META[currentUser.house] || HOUSES_META.pardo;
       document.getElementById("student-fullname").textContent = `${currentUser.nombre} ${currentUser.apellido}`;
+
       const groupPill = document.getElementById("student-group-pill");
       if (currentUser.group) {
         groupPill.textContent = `Grupo ${currentUser.group}`;
@@ -1610,6 +1530,7 @@
       } else {
         groupPill.classList.add("hidden");
       }
+
       document.getElementById("student-username").textContent = currentUser.username;
       document.getElementById("student-balance").textContent = currentUser.balance || 0;
       document.getElementById("shop-house-name").textContent = meta.name;
@@ -1658,9 +1579,7 @@
       showToast("Sesión cerrada correctamente", "success");
     });
 
-    // ==========================================
     // COBRO DE CÓDIGOS DE TAREAS
-    // ==========================================
     function checkUrlReward() {
       const params = new URLSearchParams(window.location.search);
       const codeParam = params.get("code");
@@ -1679,10 +1598,8 @@
     async function isCodeGloballyUsed(code) {
       const usedLocal = JSON.parse(localStorage.getItem("bm_used_codes") || "{}");
       if (usedLocal[code]) return true;
-
       const cloudOk = await ensureCloudReady();
       if (!cloudOk) return false;
-
       try {
         const snap = await getDoc(doc(db, "artifacts", appId, "public", "data", "used_codes", code));
         return snap.exists();
@@ -1695,10 +1612,8 @@
       const usedLocal = JSON.parse(localStorage.getItem("bm_used_codes") || "{}");
       usedLocal[code] = { username, taskId, coins, timestamp: Date.now() };
       localStorage.setItem("bm_used_codes", JSON.stringify(usedLocal));
-
       const cloudOk = await ensureCloudReady();
       if (!cloudOk) return;
-
       try {
         await setDoc(doc(db, "artifacts", appId, "public", "data", "used_codes", code), {
           code,
@@ -1722,7 +1637,6 @@
 
       const rawCode = document.getElementById("reward-code-input").value.trim().toUpperCase();
       const parts = rawCode.split("-");
-
       if (parts[0] !== "MAT" || (parts.length !== 4 && parts.length !== 5)) {
         showToast("Formato de código inválido. Debe empezar con MAT-...", "error");
         return;
@@ -1774,18 +1688,15 @@
           const usedCodeRef = doc(db, "artifacts", appId, "public", "data", "used_codes", rawCode);
           const studentRef = doc(db, "artifacts", appId, "public", "data", "students", currentUser.username);
 
-          // Transacción atómica en Firestore: impide cualquier cobro duplicado por doble clic o concurrencia
           await runTransaction(db, async (transaction) => {
             const codeSnap = await transaction.get(usedCodeRef);
             if (codeSnap.exists()) {
               throw new Error("CODE_ALREADY_USED");
             }
-
             const studentSnap = await transaction.get(studentRef);
             if (!studentSnap.exists()) {
               throw new Error("STUDENT_NOT_FOUND");
             }
-
             transaction.set(usedCodeRef, {
               code: rawCode,
               username: currentUser.username,
@@ -1793,7 +1704,6 @@
               coins,
               timestamp: Date.now()
             });
-
             transaction.update(studentRef, {
               balance: increment(coins),
               totalEarned: increment(coins),
@@ -1835,9 +1745,7 @@
       }
     });
 
-    // ==========================================
     // COMPRA DE MONEDAS OFICIALES PARA LAS CASAS
-    // ==========================================
     let selectedBuyCoinType = null;
     let isPurchasingCoin = false;
 
@@ -1851,7 +1759,6 @@
       const qtyInput = document.getElementById("buy-modal-qty");
       const rawQty = parseInt(qtyInput.value, 10);
       const qty = !isNaN(rawQty) && rawQty > 0 ? rawQty : 0;
-
       const totalCost = qty * coinMeta.cost;
       const totalPoints = qty * coinMeta.points;
       const remaining = balance - totalCost;
@@ -1872,10 +1779,7 @@
         remEl.className = "font-extrabold text-white";
       }
 
-      const buyBtn = document.getElementById("btn-trigger-buy-confirm");
-      buyBtn.disabled = !isValid;
-
-      // Ocultar confirmación previa si cambia la cantidad
+      document.getElementById("btn-trigger-buy-confirm").disabled = !isValid;
       document.getElementById("buy-modal-confirm-box").classList.add("hidden");
       document.getElementById("buy-modal-actions").classList.remove("hidden");
     }
@@ -1887,8 +1791,8 @@
 
       selectedBuyCoinType = coinType;
       const houseName = HOUSES_META[currentUser.house]?.name || currentUser.house.toUpperCase();
-
       const iconBox = document.getElementById("buy-modal-icon");
+
       if (coinType === "semilla") {
         iconBox.className = "w-11 h-11 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-xl shrink-0";
         iconBox.innerHTML = '<i class="fa-solid fa-seedling"></i>';
@@ -1906,7 +1810,6 @@
       const qtyInput = document.getElementById("buy-modal-qty");
       qtyInput.value = "1";
       updateBuyModalPreview();
-
       document.getElementById("buy-coin-modal").classList.remove("hidden");
       setTimeout(() => qtyInput.focus(), 50);
     }
@@ -1926,7 +1829,6 @@
     });
 
     document.getElementById("buy-modal-qty").addEventListener("input", updateBuyModalPreview);
-
     document.getElementById("btn-buy-max-qty").addEventListener("click", () => {
       if (!currentUser || !selectedBuyCoinType) return;
       const coinMeta = OFFICIAL_COINS_META[selectedBuyCoinType];
@@ -1948,7 +1850,6 @@
         showToast("Escribe una cantidad válida de al menos 1 moneda", "error");
         return;
       }
-
       const totalCost = qty * coinMeta.cost;
       const totalPoints = qty * coinMeta.points;
       if (totalCost > balance) {
@@ -1970,12 +1871,10 @@
 
     document.getElementById("btn-execute-buy-confirm").addEventListener("click", async () => {
       if (isPurchasingCoin || !currentUser || !selectedBuyCoinType) return;
-
       const coinType = selectedBuyCoinType;
       const coinMeta = OFFICIAL_COINS_META[coinType];
       const qty = parseInt(document.getElementById("buy-modal-qty").value, 10);
       const balance = Number(currentUser.balance) || 0;
-
       if (!coinMeta || isNaN(qty) || qty < 1) return;
 
       const totalCost = qty * coinMeta.cost;
@@ -1993,7 +1892,6 @@
       try {
         const houseKey = currentUser.house;
         const houseName = HOUSES_META[houseKey]?.name || houseKey.toUpperCase();
-
         currentUser.balance -= totalCost;
         if (!currentUser.purchasedCoins) currentUser.purchasedCoins = { semilla: 0, virtud: 0, caballero: 0 };
         currentUser.purchasedCoins[coinType] = (currentUser.purchasedCoins[coinType] || 0) + qty;
@@ -2030,18 +1928,27 @@
       }
     });
 
-    // ==========================================
-    // PANEL DE CONTROL DEL PROFESOR
-    // ==========================================
+    // PANEL DE CONTROL DEL PROFESOR (AUTENTICACIÓN SEGURA CON FIREBASE)
     document.getElementById("btn-profesor").addEventListener("click", () => {
       document.getElementById("professor-modal").classList.remove("hidden");
     });
 
-    document.getElementById("btn-close-prof").addEventListener("click", () => {
+    document.getElementById("btn-close-prof").addEventListener("click", async () => {
       if (unsubscribeStudentsListener) {
         unsubscribeStudentsListener();
         unsubscribeStudentsListener = null;
       }
+      if (auth && auth.currentUser && !auth.currentUser.isAnonymous) {
+        try {
+          await signOut(auth);
+          await signInAnonymously(auth);
+        } catch (e) {
+          console.warn("Error al restaurar sesión anónima:", e);
+        }
+      }
+      document.getElementById("prof-login-box").classList.remove("hidden");
+      document.getElementById("prof-content-box").classList.add("hidden");
+      document.getElementById("prof-password-input").value = "";
       document.getElementById("professor-modal").classList.add("hidden");
       document.getElementById("confirm-reset-banner").classList.add("hidden");
       document.getElementById("confirm-clear-activity-banner").classList.add("hidden");
@@ -2050,14 +1957,25 @@
 
     document.getElementById("prof-login-box").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const email = document.getElementById("prof-email-input").value.trim();
       const inputPass = document.getElementById("prof-password-input").value;
-      if (inputPass !== PROF_PASS) {
-        showToast("Contraseña de profesor incorrecta", "error");
-        return;
+      const submitBtn = document.getElementById("btn-prof-submit");
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Verificando...";
+
+      try {
+        await signInWithEmailAndPassword(auth, email, inputPass);
+        document.getElementById("prof-login-box").classList.add("hidden");
+        document.getElementById("prof-content-box").classList.remove("hidden");
+        startProfessorStudentsListener();
+        showToast("Acceso concedido al panel del profesor", "success");
+      } catch (err) {
+        showToast("Correo o contraseña de administrador incorrectos", "error");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Desbloquear Panel";
       }
-      document.getElementById("prof-login-box").classList.add("hidden");
-      document.getElementById("prof-content-box").classList.remove("hidden");
-      startProfessorStudentsListener();
     });
 
     document.getElementById("btn-gen-code").addEventListener("click", async () => {
@@ -2096,7 +2014,6 @@
             showToast(`${houseMeta.name} ya tiene 0 monedas ${coinMeta.label}`, "error");
             return;
           }
-
           showToast(
             isAdding
               ? `+1 ${coinMeta.label} (+${coinMeta.points} pts) asignada a ${houseMeta.name}`
@@ -2116,7 +2033,6 @@
         unsubscribeStudentsListener();
         unsubscribeStudentsListener = null;
       }
-
       if (useLocalFallback || !db || !auth || !auth.currentUser) {
         const usersObj = JSON.parse(localStorage.getItem("bm_users") || "{}");
         allStudentsCache = Object.values(usersObj);
@@ -2190,6 +2106,7 @@
         const meta = HOUSES_META[st.house] || HOUSES_META.pardo;
         const isRevealed = revealedPasswords.has(st.username);
         const pc = st.purchasedCoins || { semilla: 0, virtud: 0, caballero: 0 };
+
         return `
           <tr class="hover:bg-slate-900/70">
             <td class="p-3 font-bold text-white whitespace-nowrap">${escapeHtml(st.apellido)} ${escapeHtml(st.nombre)}</td>
@@ -2213,16 +2130,12 @@
             <td class="p-3 text-slate-400 text-xs">${(st.claimedTasks || []).length}</td>
             <td class="p-3 text-right whitespace-nowrap">
               <div class="inline-flex items-center justify-end gap-1">
-                <button type="button" data-user="${escapeHtml(st.username)}" data-delta="-1" class="btn-adj-coins px-2 py-1 rounded bg-rose-500/20 hover:bg-rose-500/35 text-rose-400 font-bold text-xs cursor-pointer" title="Restar 1 moneda">-1</button>
-                <button type="button" data-user="${escapeHtml(st.username)}" data-delta="1" class="btn-adj-coins px-2 py-1 rounded bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-400 font-bold text-xs cursor-pointer" title="Dar 1 moneda">+1</button>
+                <button type="button" data-user="${escapeHtml(st.username)}" data-delta="-1" class="btn-adj-coins px-2 py-1 rounded bg-rose-500/20 hover:bg-rose-500/35 text-rose-400 font-bold text-xs cursor-pointer">-1</button>
+                <button type="button" data-user="${escapeHtml(st.username)}" data-delta="1" class="btn-adj-coins px-2 py-1 rounded bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-400 font-bold text-xs cursor-pointer">+1</button>
                 <div class="inline-flex items-center bg-slate-900 border border-slate-700 rounded-lg p-0.5 ml-1">
-                  <input type="number" min="1" placeholder="Cant." data-user-input="${escapeHtml(st.username)}" class="input-custom-coins w-14 px-1.5 py-0.5 bg-transparent text-white text-xs font-mono text-center focus:outline-none" title="Escribe cantidad exacta">
-                  <button type="button" data-user="${escapeHtml(st.username)}" data-mode="sub" class="btn-custom-coins px-1.5 py-0.5 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-extrabold text-[11px] cursor-pointer" title="Quitar cantidad escrita">
-                    -Quitar
-                  </button>
-                  <button type="button" data-user="${escapeHtml(st.username)}" data-mode="add" class="btn-custom-coins ml-0.5 px-1.5 py-0.5 rounded bg-emerald-500/25 hover:bg-emerald-500/45 text-emerald-300 font-extrabold text-[11px] cursor-pointer" title="Dar cantidad escrita">
-                    +Dar
-                  </button>
+                  <input type="number" min="1" placeholder="Cant." data-user-input="${escapeHtml(st.username)}" class="input-custom-coins w-14 px-1.5 py-0.5 bg-transparent text-white text-xs font-mono text-center focus:outline-none">
+                  <button type="button" data-user="${escapeHtml(st.username)}" data-mode="sub" class="btn-custom-coins px-1.5 py-0.5 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-extrabold text-[11px] cursor-pointer">-Quitar</button>
+                  <button type="button" data-user="${escapeHtml(st.username)}" data-mode="add" class="btn-custom-coins ml-0.5 px-1.5 py-0.5 rounded bg-emerald-500/25 hover:bg-emerald-500/45 text-emerald-300 font-extrabold text-[11px] cursor-pointer">+Dar</button>
                 </div>
                 <button type="button" data-user="${escapeHtml(st.username)}" class="btn-del-user ml-1 px-2 py-1 rounded bg-rose-600/25 hover:bg-rose-600/45 text-rose-300 font-bold text-xs cursor-pointer" title="Eliminar alumno">
                   <i class="fa-solid fa-trash-can"></i>
@@ -2275,7 +2188,8 @@
           userPendingDeletion = student;
           document.getElementById("confirm-reset-banner").classList.add("hidden");
           document.getElementById("confirm-clear-activity-banner").classList.add("hidden");
-          document.getElementById("confirm-delete-user-text").textContent = `¿Eliminar permanentemente a ${student.apellido} ${student.nombre} (${student.username})?`;
+          document.getElementById("confirm-delete-user-text").textContent =
+            `¿Eliminar permanentemente a ${student.apellido} ${student.nombre} (${student.username})?`;
           document.getElementById("confirm-delete-user-banner").classList.remove("hidden");
         });
       });
@@ -2370,7 +2284,6 @@
         currentUser.balance = newBal;
         loadStudentDashboard();
       }
-
       renderStudentsTable();
       showToast(`Saldo de ${username} actualizado (${delta > 0 ? "+" : ""}${delta})`, "success");
     }
@@ -2380,20 +2293,10 @@
         showToast("No hay alumnos registrados para exportar", "error");
         return;
       }
-
       const headers = [
-        "Apellido",
-        "Nombre",
-        "Grupo",
-        "Usuario",
-        "Contrasena",
-        "Casa",
-        "Saldo_Disponible",
-        "Total_Ganado",
-        "Semilla_Cedros",
-        "Virtud_Cedros",
-        "Caballero_Cedros",
-        "Tareas_Cobradas"
+        "Apellido", "Nombre", "Grupo", "Usuario", "Contrasena",
+        "Casa", "Saldo_Disponible", "Total_Ganado",
+        "Semilla_Cedros", "Virtud_Cedros", "Caballero_Cedros", "Tareas_Cobradas"
       ];
       const rows = allStudentsCache.map((st) => {
         const pc = st.purchasedCoins || { semilla: 0, virtud: 0, caballero: 0 };
@@ -2412,7 +2315,6 @@
           `"${(st.claimedTasks || []).join(", ")}"`
         ];
       });
-
       const csvContent = "\uFEFF" + [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
       const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
@@ -2441,7 +2343,6 @@
       try {
         localStorage.setItem("bm_activity", "[]");
         renderRecentActivity([]);
-
         const cloudOk = await ensureCloudReady();
         if (cloudOk && db) {
           const actSnap = await getDocs(collection(db, "artifacts", appId, "public", "data", "activity"));
@@ -2451,7 +2352,6 @@
           });
           await Promise.all(deletions);
         }
-
         showToast("Historial de actividad reciente limpiado por completo", "success");
       } catch (err) {
         console.error("Error limpiando historial:", err);
@@ -2473,15 +2373,12 @@
       housesData = createDefaultHousesState();
       localStorage.setItem("bm_houses", JSON.stringify(housesData));
       renderHouses();
-
       const cloudOk = await ensureCloudReady();
       if (cloudOk) {
         const housesRef = doc(db, "artifacts", appId, "public", "data", "houses", "scores");
         await setDoc(housesRef, housesData);
       }
-
       await logBankActivity("pardo", "El profesor reinició el marcador de las 4 casas a 0 puntos");
-
       document.getElementById("confirm-reset-banner").classList.add("hidden");
       showToast("Marcador de las 4 casas reiniciado a 0", "success");
     });
