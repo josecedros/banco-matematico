@@ -1840,20 +1840,12 @@
       document.getElementById("professor-modal").classList.remove("hidden");
     });
 
-    document.getElementById("btn-close-prof").addEventListener("click", async () => {
+   document.getElementById("btn-close-prof").addEventListener("click", async () => {
       if (unsubscribeStudentsListener) {
         unsubscribeStudentsListener();
         unsubscribeStudentsListener = null;
       }
       allStudentsCache = [];
-      if (auth && auth.currentUser && !auth.currentUser.isAnonymous) {
-        try {
-          await signOut(auth);
-          await signInAnonymously(auth);
-        } catch (e) {
-          console.warn("Error al restaurar sesión anónima:", e);
-        }
-      }
       document.getElementById("prof-login-box").classList.remove("hidden");
       document.getElementById("prof-content-box").classList.add("hidden");
       document.getElementById("prof-password-input").value = "";
@@ -1861,6 +1853,16 @@
       document.getElementById("confirm-reset-banner").classList.add("hidden");
       document.getElementById("confirm-clear-activity-banner").classList.add("hidden");
       document.getElementById("confirm-delete-user-banner").classList.add("hidden");
+
+      if (auth && auth.currentUser && !auth.currentUser.isAnonymous) {
+        try {
+          await signOut(auth);
+          await signInAnonymously(auth);
+          window.location.reload();
+        } catch (e) {
+          console.warn("Error al restaurar sesión anónima:", e);
+        }
+      }
     });
 
     document.getElementById("prof-login-box").addEventListener("submit", async (e) => {
