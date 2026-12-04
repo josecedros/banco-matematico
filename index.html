@@ -463,18 +463,51 @@
 
       <!-- Contenido del Panel Docente -->
       <div id="prof-content-box" class="hidden space-y-6">
-        <!-- Generador Manual de Códigos -->
+        <!-- Generador Manual de Códigos (Individual y por Lote Descargable) -->
         <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-3">
-          <h4 class="font-extrabold text-xs text-amber-400 uppercase tracking-wider">Generador Manual de Código de Recompensa</h4>
-          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
-            <input type="text" id="gen-task-id" placeholder="ID Tarea (ej. TAREA01)" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm uppercase text-white focus:border-amber-500 focus:outline-none">
-            <input type="number" id="gen-task-coins" min="1" placeholder="Monedas (ej. 50)" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm text-white focus:border-amber-500 focus:outline-none">
-            <button type="button" id="btn-gen-code" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm cursor-pointer">
-              Generar Código
-            </button>
-            <input type="text" id="gen-code-result" readonly placeholder="Código generado..." class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm font-mono text-amber-400">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-extrabold text-xs text-amber-400 uppercase tracking-wider">Generador Manual de Códigos de Recompensa</h4>
+            <span class="text-[11px] text-slate-400">Llave secreta activa: <code class="text-amber-300 font-mono">GAUSS2026</code></span>
           </div>
-          <p class="text-xs text-slate-400">Llave secreta activa: <code class="text-amber-300 font-mono">GAUSS2026</code></p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <input type="text" id="gen-task-id" placeholder="ID Tarea (ej. BONO)" class="sm:col-span-3 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm uppercase text-white focus:border-amber-500 focus:outline-none">
+            <input type="number" id="gen-task-coins" min="1" placeholder="Monedas (ej. 50)" class="sm:col-span-3 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm text-white focus:border-amber-500 focus:outline-none">
+            <input type="number" id="gen-task-qty" min="1" max="500" value="1" placeholder="Cantidad (ej. 30)" title="Cantidad de códigos únicos a generar" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm text-white text-center font-bold focus:border-amber-500 focus:outline-none">
+            <button type="button" id="btn-gen-code" class="sm:col-span-4 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm cursor-pointer transition">
+              Generar Códigos
+            </button>
+          </div>
+
+          <!-- Resultado Individual (cuando Cantidad = 1) -->
+          <div id="gen-single-box" class="flex flex-col sm:flex-row gap-2">
+            <input type="text" id="gen-code-result" readonly placeholder="Aquí aparecerá el código generado..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm font-mono text-amber-400">
+            <button type="button" id="btn-copy-single-code" class="hidden px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs cursor-pointer shrink-0">
+              <i class="fa-regular fa-copy mr-1"></i>Copiar Código
+            </button>
+          </div>
+
+          <!-- Resultado en Lote Descargable (cuando Cantidad > 1 o al generar lista) -->
+          <div id="gen-batch-box" class="hidden bg-slate-900/90 border border-emerald-500/30 rounded-xl p-3.5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <p id="gen-batch-summary" class="text-xs font-extrabold text-emerald-300"></p>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="btn-copy-batch-codes" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs cursor-pointer flex items-center gap-1.5">
+                  <i class="fa-regular fa-copy"></i>
+                  <span>Copiar Todos</span>
+                </button>
+                <button type="button" id="btn-download-batch-txt" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs cursor-pointer flex items-center gap-1.5">
+                  <i class="fa-solid fa-file-lines"></i>
+                  <span>Descargar TXT</span>
+                </button>
+                <button type="button" id="btn-download-batch-csv" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs cursor-pointer flex items-center gap-1.5">
+                  <i class="fa-solid fa-file-excel"></i>
+                  <span>Descargar Excel (CSV)</span>
+                </button>
+              </div>
+            </div>
+            <textarea id="gen-batch-textarea" readonly rows="5" class="w-full p-3 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-amber-300 focus:outline-none"></textarea>
+          </div>
         </div>
 
         <!-- Asignación Directa de Monedas Oficiales a Casas -->
@@ -2060,19 +2093,133 @@
       startProfessorStudentsListener();
     });
 
+    let generatedBatchCodesCache = [];
+
     document.getElementById("btn-gen-code").addEventListener("click", async () => {
       const taskId = document.getElementById("gen-task-id").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
       const coins = parseInt(document.getElementById("gen-task-coins").value, 10);
+      const qtyRaw = parseInt(document.getElementById("gen-task-qty").value, 10);
+      const qty = isNaN(qtyRaw) ? 1 : qtyRaw;
+
       if (!taskId || isNaN(coins) || coins <= 0) {
         showToast("Ingresa un ID de tarea válido y cantidad de monedas", "error");
         return;
       }
-      const nonce = generateUniqueNonce();
-      const sig = await computeSignature(taskId, coins, nonce);
-      const code = `MAT-${taskId}-${coins}-${nonce}-${sig}`;
-      document.getElementById("gen-code-result").value = code;
+      if (qty < 1 || qty > 500) {
+        showToast("La cantidad de códigos debe estar entre 1 y 500", "error");
+        return;
+      }
+
+      const btn = document.getElementById("btn-gen-code");
+      btn.disabled = true;
+      btn.textContent = qty > 1 ? `Generando ${qty} códigos...` : "Generando...";
+
+      try {
+        const usedNonces = new Set();
+        const codesList = [];
+
+        for (let i = 0; i < qty; i++) {
+          let nonce = generateUniqueNonce();
+          while (usedNonces.has(nonce)) {
+            nonce = generateUniqueNonce();
+          }
+          usedNonces.add(nonce);
+          const sig = await computeSignature(taskId, coins, nonce);
+          codesList.push({
+            num: i + 1,
+            taskId,
+            coins,
+            code: `MAT-${taskId}-${coins}-${nonce}-${sig}`
+          });
+        }
+
+        generatedBatchCodesCache = codesList;
+
+        if (qty === 1) {
+          const singleCode = codesList[0].code;
+          document.getElementById("gen-code-result").value = singleCode;
+          document.getElementById("btn-copy-single-code").classList.remove("hidden");
+          document.getElementById("gen-single-box").classList.remove("hidden");
+          document.getElementById("gen-batch-box").classList.add("hidden");
+          copyTextFallback(singleCode);
+          showToast("Código único irrepetible generado y copiado", "success");
+        } else {
+          document.getElementById("gen-single-box").classList.add("hidden");
+          document.getElementById("gen-batch-box").classList.remove("hidden");
+          document.getElementById("gen-batch-summary").textContent =
+            `${qty} códigos únicos generados (${taskId} • ${coins} monedas c/u)`;
+          document.getElementById("gen-batch-textarea").value = codesList
+            .map((item) => `${String(item.num).padStart(2, "0")}. ${item.code}`)
+            .join("\n");
+          showToast(`¡Se generaron ${qty} códigos únicos listos para descargar!`, "success");
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Generar Códigos";
+      }
+    });
+
+    document.getElementById("btn-copy-single-code").addEventListener("click", () => {
+      const code = document.getElementById("gen-code-result").value;
+      if (!code) return;
       copyTextFallback(code);
-      showToast("Código único irrepetible generado y copiado", "success");
+      showToast("Código copiado al portapapeles", "success");
+    });
+
+    document.getElementById("btn-copy-batch-codes").addEventListener("click", () => {
+      if (!generatedBatchCodesCache.length) return;
+      const plainList = generatedBatchCodesCache.map((item) => item.code).join("\n");
+      copyTextFallback(plainList);
+      showToast(`${generatedBatchCodesCache.length} códigos copiados al portapapeles`, "success");
+    });
+
+    document.getElementById("btn-download-batch-txt").addEventListener("click", () => {
+      if (!generatedBatchCodesCache.length) return;
+      const first = generatedBatchCodesCache[0];
+      const header = [
+        "==========================================================",
+        `BANCO MATEMÁTICO - CÓDIGOS ÚNICOS DE CANJE (1 SOLO USO)`,
+        `Tarea / Concepto: ${first.taskId} | Valor: ${first.coins} monedas c/u`,
+        `Total generados: ${generatedBatchCodesCache.length} | Fecha: ${new Date().toLocaleDateString("es-MX")}`,
+        "==========================================================",
+        ""
+      ].join("\n");
+
+      const body = generatedBatchCodesCache
+        .map((item) => `Cupón #${String(item.num).padStart(2, "0")}:   ${item.code}`)
+        .join("\n");
+
+      const blob = new Blob([header + body], { type: "text/plain;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Codigos_${first.taskId}_${first.coins}mon_${generatedBatchCodesCache.length}uds.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Documento TXT de códigos descargado", "success");
+    });
+
+    document.getElementById("btn-download-batch-csv").addEventListener("click", () => {
+      if (!generatedBatchCodesCache.length) return;
+      const first = generatedBatchCodesCache[0];
+      const headers = ["Numero", "ID_Tarea", "Monedas", "Codigo_Canje", "Estado"];
+      const rows = generatedBatchCodesCache.map((item) =>
+        [item.num, `"${item.taskId}"`, item.coins, `"${item.code}"`, `"Disponible (1 uso)"`].join(",")
+      );
+
+      const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Codigos_${first.taskId}_${first.coins}mon_${generatedBatchCodesCache.length}uds.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Archivo Excel (CSV) de códigos descargado", "success");
     });
 
     document.querySelectorAll(".btn-prof-house-coin").forEach((btn) => {
