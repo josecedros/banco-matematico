@@ -47,11 +47,11 @@
     </div>
   </nav>
 
-  <!-- Contenido Principal Compacto -->
+  <!-- Contenido Principal Compacto para evitar scroll vertical en pantalla inicial -->
   <main class="w-full max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-5 flex-1 flex flex-col justify-between">
     <div id="main-layout-grid" class="grid grid-cols-1 xl:grid-cols-12 items-stretch gap-5 flex-1">
 
-      <!-- Columna Principal (8 de 12 columnas): Marcador y Tienda del Alumno -->
+      <!-- Columna Principal (8 de 12 columnas en pantallas grandes): Marcador y Bóveda/Acceso -->
       <div class="xl:col-span-8 min-w-0 w-full flex flex-col gap-5">
         <!-- Marcador en Vivo de las 4 Casas -->
         <section class="bg-slate-900/70 border border-slate-800/90 rounded-3xl p-5 sm:p-6 shadow-2xl flex flex-col justify-between flex-1">
@@ -73,6 +73,7 @@
 
         <!-- Panel del Alumno (Sesión Iniciada) -->
         <section id="student-dashboard" class="hidden space-y-6">
+          <!-- Acciones del Alumno: Comprar Monedas Oficiales -->
           <div class="grid grid-cols-1 gap-6">
             <!-- Tienda de Monedas Oficiales del Colegio -->
             <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5 sm:p-6 space-y-4 shadow-xl">
@@ -152,9 +153,9 @@
         </section>
       </div>
 
-      <!-- Barra Lateral Derecha (4 de 12 columnas): Perfil, Canje de Códigos y Acceso / Registro -->
+      <!-- Barra Lateral Derecha (4 de 12 columnas): Perfil del Alumno, Actividad Reciente (al iniciar sesión), Canje de Códigos y Acceso / Registro -->
       <aside id="right-sidebar" class="xl:col-span-4 w-full flex flex-col gap-4">
-        <!-- Encabezado de Perfil y Saldo del Alumno -->
+        <!-- Encabezado de Perfil y Saldo del Alumno (Visible al iniciar sesión, arriba de Actividad Reciente) -->
         <div id="student-profile-card" class="hidden bg-slate-900 border border-slate-800 rounded-3xl p-4 sm:p-5 flex flex-col gap-3.5 shadow-2xl">
           <div class="flex items-center gap-3.5">
             <div id="student-house-badge" class="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl text-white shadow-lg shrink-0">
@@ -179,7 +180,7 @@
           </div>
         </div>
 
-        <!-- Sección de Acceso / Registro del Alumno -->
+        <!-- Sección de Acceso / Registro del Alumno (Visible en pantalla inicial a la derecha) -->
         <section id="auth-section" class="w-full flex-1 bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl flex flex-col">
           <div class="grid grid-cols-2 border-b border-slate-800 bg-slate-950/60 shrink-0">
             <button type="button" id="tab-login" class="py-3.5 text-xs sm:text-sm font-extrabold text-amber-400 border-b-2 border-amber-400 bg-slate-900 transition flex items-center justify-center gap-2 cursor-pointer">
@@ -289,7 +290,7 @@
           </form>
         </section>
 
-        <!-- Cobrar Código de Tarea -->
+        <!-- Cobrar Código de Tarea (Visible al iniciar sesión, abajo de Actividad Reciente en la columna derecha) -->
         <div id="claim-code-card" class="hidden bg-slate-900 border border-slate-800 rounded-3xl p-4 sm:p-5 space-y-3.5 shadow-xl">
           <div>
             <h3 class="text-sm sm:text-base font-extrabold flex items-center gap-2 text-white">
@@ -315,7 +316,7 @@
         </div>
       </aside>
 
-      <!-- Actividad Reciente del Banco -->
+      <!-- Actividad Reciente del Banco (Ancha en la parte inferior en pantalla inicial; en barra derecha al iniciar sesión) -->
       <div id="recent-activity-section" class="xl:col-span-12 w-full flex flex-col bg-slate-900/85 border border-slate-800/90 rounded-3xl p-4 sm:p-5 shadow-2xl">
         <div class="flex items-center gap-3 pb-2.5 mb-2.5 border-b border-slate-800/80 shrink-0">
           <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 text-sm shrink-0">
@@ -374,6 +375,7 @@
         </button>
       </div>
 
+      <!-- Resumen de Saldo y Costo Unitario -->
       <div class="grid grid-cols-2 gap-3">
         <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3.5">
           <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Tu Saldo Actual</p>
@@ -385,6 +387,7 @@
         </div>
       </div>
 
+      <!-- Selector de Cantidad -->
       <div class="space-y-2">
         <div class="flex items-center justify-between">
           <label for="buy-modal-qty" class="block text-xs font-bold uppercase tracking-wider text-slate-300">¿Cuántas deseas comprar?</label>
@@ -395,6 +398,7 @@
         <input type="number" id="buy-modal-qty" min="1" step="1" value="1" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono font-black text-lg text-center focus:border-amber-500 focus:outline-none">
       </div>
 
+      <!-- Desglose del Total -->
       <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 space-y-2 text-xs sm:text-sm">
         <div class="flex items-center justify-between">
           <span class="text-slate-400">Total a descontar de tu bóveda:</span>
@@ -410,6 +414,7 @@
         </div>
       </div>
 
+      <!-- Pregunta de Confirmación (Paso 2 dentro del panel) -->
       <div id="buy-modal-confirm-box" class="hidden bg-amber-950/50 border border-amber-500/50 rounded-2xl p-4 space-y-3">
         <p id="buy-modal-confirm-question" class="text-xs sm:text-sm text-amber-100 font-bold leading-snug"></p>
         <div class="flex gap-2.5">
@@ -422,6 +427,7 @@
         </div>
       </div>
 
+      <!-- Botón Inicial Comprar -->
       <div id="buy-modal-actions" class="flex gap-3">
         <button type="button" id="btn-cancel-buy-modal" class="flex-1 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs sm:text-sm transition cursor-pointer">
           Cancelar
@@ -446,80 +452,32 @@
         </button>
       </div>
 
-      <!-- Acceso Docente mediante Firebase Authentication -->
+      <!-- Acceso Docente -->
       <form id="prof-login-box" class="max-w-xs mx-auto py-6 space-y-4">
-        <p class="text-sm text-slate-400 text-center">Inicia sesión con tu cuenta oficial de administrador registrada en Firebase.</p>
-        <div>
-          <label for="prof-email-input" class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">Correo del Profesor</label>
-          <input type="email" id="prof-email-input" required autocomplete="email" placeholder="profesor@colegio.edu" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-amber-500 focus:outline-none">
-        </div>
-        <div>
-          <label for="prof-password-input" class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">Contraseña</label>
-          <input type="password" id="prof-password-input" required autocomplete="current-password" placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-amber-500 focus:outline-none">
-        </div>
-        <button type="submit" id="btn-prof-submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-60 text-slate-950 font-extrabold text-sm cursor-pointer transition">
-          Iniciar Sesión Docente
+        <p class="text-sm text-slate-400 text-center">Ingresa la contraseña de administrador para gestionar alumnos, contraseñas y respaldos.</p>
+        <input type="password" id="prof-password-input" required placeholder="Contraseña de administrador" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-amber-500 focus:outline-none">
+        <button type="submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm cursor-pointer">
+          Desbloquear Panel
         </button>
       </form>
 
       <!-- Contenido del Panel Docente -->
       <div id="prof-content-box" class="hidden space-y-6">
-        <div class="flex flex-wrap items-center justify-between gap-2 bg-emerald-950/35 border border-emerald-500/30 rounded-xl px-4 py-2.5 text-xs">
-          <span class="text-emerald-300 font-semibold flex items-center gap-2">
-            <i class="fa-solid fa-shield-check"></i>
-            <span>Sesión docente verificada: <strong id="prof-active-email" class="font-mono text-white"></strong></span>
-          </span>
-          <button type="button" id="btn-prof-signout" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold cursor-pointer">
-            Bloquear Panel
-          </button>
-        </div>
-
-        <!-- Generador Manual de Códigos (Individual y por Lote Descargable) -->
+        <!-- Generador Manual de Códigos -->
         <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h4 class="font-extrabold text-xs text-amber-400 uppercase tracking-wider">Generador Manual de Códigos de Recompensa</h4>
-            <span class="text-[11px] text-slate-400">Firma criptográfica SHA-256</span>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-            <input type="text" id="gen-task-id" placeholder="ID Tarea (ej. BONO)" class="sm:col-span-3 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm uppercase text-white focus:border-amber-500 focus:outline-none">
-            <input type="number" id="gen-task-coins" min="1" placeholder="Monedas (ej. 50)" class="sm:col-span-3 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm text-white focus:border-amber-500 focus:outline-none">
-            <input type="number" id="gen-task-qty" min="1" max="500" value="1" placeholder="Cantidad (ej. 30)" title="Cantidad de códigos únicos a generar" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm text-white text-center font-bold focus:border-amber-500 focus:outline-none">
-            <button type="button" id="btn-gen-code" class="sm:col-span-4 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm cursor-pointer transition">
-              Generar Códigos
+          <h4 class="font-extrabold text-xs text-amber-400 uppercase tracking-wider">Generador Manual de Código de Recompensa</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <input type="text" id="gen-task-id" placeholder="ID Tarea (ej. TAREA01)" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm uppercase text-white focus:border-amber-500 focus:outline-none">
+            <input type="number" id="gen-task-coins" min="1" placeholder="Monedas (ej. 50)" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm text-white focus:border-amber-500 focus:outline-none">
+            <button type="button" id="btn-gen-code" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm cursor-pointer">
+              Generar Código
             </button>
+            <input type="text" id="gen-code-result" readonly placeholder="Código generado..." class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm font-mono text-amber-400">
           </div>
-
-          <div id="gen-single-box" class="flex flex-col sm:flex-row gap-2">
-            <input type="text" id="gen-code-result" readonly placeholder="Aquí aparecerá el código generado..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm font-mono text-amber-400">
-            <button type="button" id="btn-copy-single-code" class="hidden px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs cursor-pointer shrink-0">
-              <i class="fa-regular fa-copy mr-1"></i>Copiar Código
-            </button>
-          </div>
-
-          <div id="gen-batch-box" class="hidden bg-slate-900/90 border border-emerald-500/30 rounded-xl p-3.5 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <p id="gen-batch-summary" class="text-xs font-extrabold text-emerald-300"></p>
-              <div class="flex flex-wrap items-center gap-2">
-                <button type="button" id="btn-copy-batch-codes" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs cursor-pointer flex items-center gap-1.5">
-                  <i class="fa-regular fa-copy"></i>
-                  <span>Copiar Todos</span>
-                </button>
-                <button type="button" id="btn-download-batch-txt" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs cursor-pointer flex items-center gap-1.5">
-                  <i class="fa-solid fa-file-lines"></i>
-                  <span>Descargar TXT</span>
-                </button>
-                <button type="button" id="btn-download-batch-csv" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs cursor-pointer flex items-center gap-1.5">
-                  <i class="fa-solid fa-file-excel"></i>
-                  <span>Descargar Excel (CSV)</span>
-                </button>
-              </div>
-            </div>
-            <textarea id="gen-batch-textarea" readonly rows="5" class="w-full p-3 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-amber-300 focus:outline-none"></textarea>
-          </div>
+          <p class="text-xs text-slate-400">Llave secreta activa: <code class="text-amber-300 font-mono">GAUSS2026</code></p>
         </div>
 
-        <!-- Ajuste Directo de Monedas Oficiales en Casas -->
+        <!-- Asignación Directa de Monedas Oficiales a Casas -->
         <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h4 class="font-extrabold text-xs text-amber-400 uppercase tracking-wider flex items-center gap-2">
@@ -542,22 +500,22 @@
                 <div class="flex items-center justify-between bg-emerald-950/40 border border-emerald-500/30 rounded-lg px-2 py-1">
                   <span class="font-bold text-emerald-300">Semilla <span id="prof-house-pardo-semilla" class="text-white">(0)</span></span>
                   <div class="flex items-center gap-1">
-                    <button type="button" data-house-key="pardo" data-coin-type="semilla" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer">-1</button>
-                    <button type="button" data-house-key="pardo" data-coin-type="semilla" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-emerald-500/25 hover:bg-emerald-500/45 text-emerald-300 font-black cursor-pointer">+1</button>
+                    <button type="button" data-house-key="pardo" data-coin-type="semilla" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer" title="Quitar 1 Semilla (-1 pt)">-1</button>
+                    <button type="button" data-house-key="pardo" data-coin-type="semilla" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-emerald-500/25 hover:bg-emerald-500/45 text-emerald-300 font-black cursor-pointer" title="Dar 1 Semilla (+1 pt)">+1</button>
                   </div>
                 </div>
                 <div class="flex items-center justify-between bg-blue-950/40 border border-blue-500/30 rounded-lg px-2 py-1">
                   <span class="font-bold text-blue-300">Virtud <span id="prof-house-pardo-virtud" class="text-white">(0)</span></span>
                   <div class="flex items-center gap-1">
-                    <button type="button" data-house-key="pardo" data-coin-type="virtud" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer">-1</button>
-                    <button type="button" data-house-key="pardo" data-coin-type="virtud" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-blue-500/25 hover:bg-blue-500/45 text-blue-300 font-black cursor-pointer">+1</button>
+                    <button type="button" data-house-key="pardo" data-coin-type="virtud" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer" title="Quitar 1 Virtud (-50 pts)">-1</button>
+                    <button type="button" data-house-key="pardo" data-coin-type="virtud" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-blue-500/25 hover:bg-blue-500/45 text-blue-300 font-black cursor-pointer" title="Dar 1 Virtud (+50 pts)">+1</button>
                   </div>
                 </div>
                 <div class="flex items-center justify-between bg-amber-950/40 border border-amber-500/30 rounded-lg px-2 py-1">
                   <span class="font-bold text-amber-300">Caballero <span id="prof-house-pardo-caballero" class="text-white">(0)</span></span>
                   <div class="flex items-center gap-1">
-                    <button type="button" data-house-key="pardo" data-coin-type="caballero" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer">-1</button>
-                    <button type="button" data-house-key="pardo" data-coin-type="caballero" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-amber-500/25 hover:bg-amber-500/45 text-amber-300 font-black cursor-pointer">+1</button>
+                    <button type="button" data-house-key="pardo" data-coin-type="caballero" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer" title="Quitar 1 Caballero (-150 pts)">-1</button>
+                    <button type="button" data-house-key="pardo" data-coin-type="caballero" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-amber-500/25 hover:bg-amber-500/45 text-amber-300 font-black cursor-pointer" title="Dar 1 Caballero (+150 pts)">+1</button>
                   </div>
                 </div>
               </div>
@@ -575,22 +533,22 @@
                 <div class="flex items-center justify-between bg-emerald-950/40 border border-emerald-500/30 rounded-lg px-2 py-1">
                   <span class="font-bold text-emerald-300">Semilla <span id="prof-house-polar-semilla" class="text-white">(0)</span></span>
                   <div class="flex items-center gap-1">
-                    <button type="button" data-house-key="polar" data-coin-type="semilla" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer">-1</button>
-                    <button type="button" data-house-key="polar" data-coin-type="semilla" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-emerald-500/25 hover:bg-emerald-500/45 text-emerald-300 font-black cursor-pointer">+1</button>
+                    <button type="button" data-house-key="polar" data-coin-type="semilla" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer" title="Quitar 1 Semilla (-1 pt)">-1</button>
+                    <button type="button" data-house-key="polar" data-coin-type="semilla" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-emerald-500/25 hover:bg-emerald-500/45 text-emerald-300 font-black cursor-pointer" title="Dar 1 Semilla (+1 pt)">+1</button>
                   </div>
                 </div>
                 <div class="flex items-center justify-between bg-blue-950/40 border border-blue-500/30 rounded-lg px-2 py-1">
                   <span class="font-bold text-blue-300">Virtud <span id="prof-house-polar-virtud" class="text-white">(0)</span></span>
                   <div class="flex items-center gap-1">
-                    <button type="button" data-house-key="polar" data-coin-type="virtud" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer">-1</button>
-                    <button type="button" data-house-key="polar" data-coin-type="virtud" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-blue-500/25 hover:bg-blue-500/45 text-blue-300 font-black cursor-pointer">+1</button>
+                    <button type="button" data-house-key="polar" data-coin-type="virtud" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer" title="Quitar 1 Virtud (-50 pts)">-1</button>
+                    <button type="button" data-house-key="polar" data-coin-type="virtud" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-blue-500/25 hover:bg-blue-500/45 text-blue-300 font-black cursor-pointer" title="Dar 1 Virtud (+50 pts)">+1</button>
                   </div>
                 </div>
                 <div class="flex items-center justify-between bg-amber-950/40 border border-amber-500/30 rounded-lg px-2 py-1">
                   <span class="font-bold text-amber-300">Caballero <span id="prof-house-polar-caballero" class="text-white">(0)</span></span>
                   <div class="flex items-center gap-1">
-                    <button type="button" data-house-key="polar" data-coin-type="caballero" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer">-1</button>
-                    <button type="button" data-house-key="polar" data-coin-type="caballero" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-amber-500/25 hover:bg-amber-500/45 text-amber-300 font-black cursor-pointer">+1</button>
+                    <button type="button" data-house-key="polar" data-coin-type="caballero" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer" title="Quitar 1 Caballero (-150 pts)">-1</button>
+                    <button type="button" data-house-key="polar" data-coin-type="caballero" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-amber-500/25 hover:bg-amber-500/45 text-amber-300 font-black cursor-pointer" title="Dar 1 Caballero (+150 pts)">+1</button>
                   </div>
                 </div>
               </div>
@@ -608,22 +566,22 @@
                 <div class="flex items-center justify-between bg-emerald-950/40 border border-emerald-500/30 rounded-lg px-2 py-1">
                   <span class="font-bold text-emerald-300">Semilla <span id="prof-house-kodiak-semilla" class="text-white">(0)</span></span>
                   <div class="flex items-center gap-1">
-                    <button type="button" data-house-key="kodiak" data-coin-type="semilla" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer">-1</button>
-                    <button type="button" data-house-key="kodiak" data-coin-type="semilla" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-emerald-500/25 hover:bg-emerald-500/45 text-emerald-300 font-black cursor-pointer">+1</button>
+                    <button type="button" data-house-key="kodiak" data-coin-type="semilla" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer" title="Quitar 1 Semilla (-1 pt)">-1</button>
+                    <button type="button" data-house-key="kodiak" data-coin-type="semilla" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-emerald-500/25 hover:bg-emerald-500/45 text-emerald-300 font-black cursor-pointer" title="Dar 1 Semilla (+1 pt)">+1</button>
                   </div>
                 </div>
                 <div class="flex items-center justify-between bg-blue-950/40 border border-blue-500/30 rounded-lg px-2 py-1">
                   <span class="font-bold text-blue-300">Virtud <span id="prof-house-kodiak-virtud" class="text-white">(0)</span></span>
                   <div class="flex items-center gap-1">
-                    <button type="button" data-house-key="kodiak" data-coin-type="virtud" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer">-1</button>
-                    <button type="button" data-house-key="kodiak" data-coin-type="virtud" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-blue-500/25 hover:bg-blue-500/45 text-blue-300 font-black cursor-pointer">+1</button>
+                    <button type="button" data-house-key="kodiak" data-coin-type="virtud" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer" title="Quitar 1 Virtud (-50 pts)">-1</button>
+                    <button type="button" data-house-key="kodiak" data-coin-type="virtud" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-blue-500/25 hover:bg-blue-500/45 text-blue-300 font-black cursor-pointer" title="Dar 1 Virtud (+50 pts)">+1</button>
                   </div>
                 </div>
                 <div class="flex items-center justify-between bg-amber-950/40 border border-amber-500/30 rounded-lg px-2 py-1">
                   <span class="font-bold text-amber-300">Caballero <span id="prof-house-kodiak-caballero" class="text-white">(0)</span></span>
                   <div class="flex items-center gap-1">
-                    <button type="button" data-house-key="kodiak" data-coin-type="caballero" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer">-1</button>
-                    <button type="button" data-house-key="kodiak" data-coin-type="caballero" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-amber-500/25 hover:bg-amber-500/45 text-amber-300 font-black cursor-pointer">+1</button>
+                    <button type="button" data-house-key="kodiak" data-coin-type="caballero" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer" title="Quitar 1 Caballero (-150 pts)">-1</button>
+                    <button type="button" data-house-key="kodiak" data-coin-type="caballero" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-amber-500/25 hover:bg-amber-500/45 text-amber-300 font-black cursor-pointer" title="Dar 1 Caballero (+150 pts)">+1</button>
                   </div>
                 </div>
               </div>
@@ -641,22 +599,22 @@
                 <div class="flex items-center justify-between bg-emerald-950/40 border border-emerald-500/30 rounded-lg px-2 py-1">
                   <span class="font-bold text-emerald-300">Semilla <span id="prof-house-grizzlie-semilla" class="text-white">(0)</span></span>
                   <div class="flex items-center gap-1">
-                    <button type="button" data-house-key="grizzlie" data-coin-type="semilla" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer">-1</button>
-                    <button type="button" data-house-key="grizzlie" data-coin-type="semilla" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-emerald-500/25 hover:bg-emerald-500/45 text-emerald-300 font-black cursor-pointer">+1</button>
+                    <button type="button" data-house-key="grizzlie" data-coin-type="semilla" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer" title="Quitar 1 Semilla (-1 pt)">-1</button>
+                    <button type="button" data-house-key="grizzlie" data-coin-type="semilla" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-emerald-500/25 hover:bg-emerald-500/45 text-emerald-300 font-black cursor-pointer" title="Dar 1 Semilla (+1 pt)">+1</button>
                   </div>
                 </div>
                 <div class="flex items-center justify-between bg-blue-950/40 border border-blue-500/30 rounded-lg px-2 py-1">
                   <span class="font-bold text-blue-300">Virtud <span id="prof-house-grizzlie-virtud" class="text-white">(0)</span></span>
                   <div class="flex items-center gap-1">
-                    <button type="button" data-house-key="grizzlie" data-coin-type="virtud" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer">-1</button>
-                    <button type="button" data-house-key="grizzlie" data-coin-type="virtud" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-blue-500/25 hover:bg-blue-500/45 text-blue-300 font-black cursor-pointer">+1</button>
+                    <button type="button" data-house-key="grizzlie" data-coin-type="virtud" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer" title="Quitar 1 Virtud (-50 pts)">-1</button>
+                    <button type="button" data-house-key="grizzlie" data-coin-type="virtud" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-blue-500/25 hover:bg-blue-500/45 text-blue-300 font-black cursor-pointer" title="Dar 1 Virtud (+50 pts)">+1</button>
                   </div>
                 </div>
                 <div class="flex items-center justify-between bg-amber-950/40 border border-amber-500/30 rounded-lg px-2 py-1">
                   <span class="font-bold text-amber-300">Caballero <span id="prof-house-grizzlie-caballero" class="text-white">(0)</span></span>
                   <div class="flex items-center gap-1">
-                    <button type="button" data-house-key="grizzlie" data-coin-type="caballero" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer">-1</button>
-                    <button type="button" data-house-key="grizzlie" data-coin-type="caballero" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-amber-500/25 hover:bg-amber-500/45 text-amber-300 font-black cursor-pointer">+1</button>
+                    <button type="button" data-house-key="grizzlie" data-coin-type="caballero" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer" title="Quitar 1 Caballero (-150 pts)">-1</button>
+                    <button type="button" data-house-key="grizzlie" data-coin-type="caballero" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-amber-500/25 hover:bg-amber-500/45 text-amber-300 font-black cursor-pointer" title="Dar 1 Caballero (+150 pts)">+1</button>
                   </div>
                 </div>
               </div>
@@ -687,6 +645,7 @@
             </div>
           </div>
 
+          <!-- Confirmación en línea para limpiar historial de actividad -->
           <div id="confirm-clear-activity-banner" class="hidden bg-amber-950/60 border border-amber-500/40 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
             <p class="text-xs sm:text-sm text-amber-200 font-semibold">¿Confirmas que deseas borrar todo el registro de actividad reciente del banco?</p>
             <div class="flex gap-2">
@@ -695,6 +654,7 @@
             </div>
           </div>
 
+          <!-- Confirmación en línea para reiniciar puntos -->
           <div id="confirm-reset-banner" class="hidden bg-rose-950/60 border border-rose-500/40 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
             <p class="text-xs sm:text-sm text-rose-200 font-semibold">¿Confirmas que deseas poner en 0 los puntos y monedas oficiales de las 4 casas?</p>
             <div class="flex gap-2">
@@ -703,6 +663,7 @@
             </div>
           </div>
 
+          <!-- Confirmación en línea para eliminar alumno -->
           <div id="confirm-delete-user-banner" class="hidden bg-rose-950/60 border border-rose-500/40 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
             <p id="confirm-delete-user-text" class="text-xs sm:text-sm text-rose-200 font-semibold"></p>
             <div class="flex gap-2">
@@ -711,6 +672,7 @@
             </div>
           </div>
 
+          <!-- Buscador por Apellido y Filtro por Grupo -->
           <div class="flex flex-wrap items-center justify-between gap-2.5 bg-slate-950/70 border border-slate-800 rounded-xl p-3">
             <div class="relative flex-1 min-w-[200px]">
               <i class="fa-solid fa-magnifying-glass text-slate-500 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
@@ -729,6 +691,7 @@
             </div>
           </div>
 
+          <!-- Tabla de Alumnos -->
           <div class="overflow-x-auto max-h-80 border border-slate-800 rounded-xl bg-slate-950">
             <table class="w-full text-left text-xs sm:text-sm">
               <thead class="bg-slate-900 text-slate-400 text-xs uppercase sticky top-0 z-10">
@@ -762,13 +725,7 @@
   <!-- Firebase Modular v11.6.1 y Lógica Completa -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import {
-      getAuth,
-      signInAnonymously,
-      signInWithCustomToken,
-      signInWithEmailAndPassword,
-      signOut
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import {
       getFirestore,
       doc,
@@ -776,23 +733,17 @@
       setDoc,
       updateDoc,
       deleteDoc,
+      collection,
+      onSnapshot,
+      increment,
+      arrayUnion,
       addDoc,
       getDocs,
-      onSnapshot,
-      collection,
-      runTransaction,
-      increment,
-      arrayUnion
+      runTransaction
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // ==========================================
-    // CONFIGURACIÓN Y CONSTANTES DEL SISTEMA
-    // ==========================================
-    const SECRET_KEY = "GAUSS2026";
-    const appId = "banco-matematico";
-
-    const defaultFirebaseConfig = {
-      apiKey: "AIzaSyDZHxFJmj67zZS8olmqxVYRdoo_wLRVVrc",
+    const MI_CONFIGURACION_FIREBASE = {
+      apiKey: "AIzaSyDZHxFJmj67zZS8olmqxVYRdoo_wlRVVrc",
       authDomain: "banco-matematicas.firebaseapp.com",
       projectId: "banco-matematicas",
       storageBucket: "banco-matematicas.firebasestorage.app",
@@ -800,88 +751,137 @@
       appId: "1:598216882584:web:99e8b28463c30e65f693ed",
       measurementId: "G-55QNX31R29"
     };
-    const firebaseConfig = typeof __firebase_config !== "undefined" ? JSON.parse(__firebase_config) : defaultFirebaseConfig;
 
-    const HOUSES = {
+    const SECRET_KEY = "GAUSS2026";
+    const PROF_PASS = "profe123";
+    const appId = "banco-matematico";
+
+    const HOUSES_META = {
       pardo: {
         name: "PARDO",
-        title: "Casa Pardo",
-        colorText: "text-amber-400",
-        bgBadge: "bg-amber-800",
-        pillClass: "bg-amber-950 text-amber-300 border border-amber-700/60",
-        cardBorder: "border-amber-700/50",
-        cardBg: "from-amber-950/50 to-slate-900",
-        barColor: "bg-amber-600",
+        colorName: "Café",
+        bg: "bg-amber-900/40",
+        border: "border-amber-600/50",
+        text: "text-amber-500",
+        subText: "text-amber-500/90",
+        bar: "bg-gradient-to-r from-amber-800 to-amber-500",
         icon: "fa-paw"
       },
       polar: {
         name: "POLAR",
-        title: "Casa Polar",
-        colorText: "text-sky-400",
-        bgBadge: "bg-sky-600",
-        pillClass: "bg-sky-950 text-sky-300 border border-sky-700/60",
-        cardBorder: "border-sky-700/50",
-        cardBg: "from-sky-950/50 to-slate-900",
-        barColor: "bg-sky-500",
+        colorName: "Azul",
+        bg: "bg-sky-900/40",
+        border: "border-sky-500/50",
+        text: "text-sky-400",
+        subText: "text-sky-400/90",
+        bar: "bg-gradient-to-r from-sky-700 to-sky-400",
         icon: "fa-snowflake"
       },
       kodiak: {
         name: "KODIAK",
-        title: "Casa Kodiak",
-        colorText: "text-red-400",
-        bgBadge: "bg-red-600",
-        pillClass: "bg-red-950 text-red-300 border border-red-700/60",
-        cardBorder: "border-red-700/50",
-        cardBg: "from-red-950/50 to-slate-900",
-        barColor: "bg-red-500",
-        icon: "fa-fire"
+        colorName: "Rojo",
+        bg: "bg-rose-900/40",
+        border: "border-rose-500/50",
+        text: "text-rose-400",
+        subText: "text-rose-400/90",
+        bar: "bg-gradient-to-r from-rose-700 to-rose-500",
+        icon: "fa-fire-flame-curved"
       },
       grizzlie: {
         name: "GRIZZLIE",
-        title: "Casa Grizzlie",
-        colorText: "text-emerald-400",
-        bgBadge: "bg-emerald-600",
-        pillClass: "bg-emerald-950 text-emerald-300 border border-emerald-700/60",
-        cardBorder: "border-emerald-700/50",
-        cardBg: "from-emerald-950/50 to-slate-900",
-        barColor: "bg-emerald-500",
+        colorName: "Verde",
+        bg: "bg-emerald-900/40",
+        border: "border-emerald-500/50",
+        text: "text-emerald-400",
+        subText: "text-emerald-400/90",
+        bar: "bg-gradient-to-r from-emerald-700 to-emerald-400",
         icon: "fa-tree"
       }
     };
 
-    const OFFICIAL_COINS = {
-      semilla: { name: "Semilla Cedros", cost: 10, points: 1, field: "semillaCount" },
-      virtud: { name: "Virtud Cedros", cost: 500, points: 50, field: "virtudCount" },
-      caballero: { name: "Caballero Cedros", cost: 1500, points: 150, field: "caballeroCount" }
+    const OFFICIAL_COINS_META = {
+      semilla: { label: "Semilla Cedros", cost: 10, points: 1 },
+      virtud: { label: "Virtud Cedros", cost: 500, points: 50 },
+      caballero: { label: "Caballero Cedros", cost: 1500, points: 150 }
     };
 
-    // ==========================================
-    // ESTADO DE LA APLICACIÓN
-    // ==========================================
-    let app = null;
-    let auth = null;
+    function createDefaultHousesState() {
+      return {
+        pardo: 0,
+        polar: 0,
+        kodiak: 0,
+        grizzlie: 0,
+        coins: {
+          pardo: { semilla: 0, virtud: 0, caballero: 0 },
+          polar: { semilla: 0, virtud: 0, caballero: 0 },
+          kodiak: { semilla: 0, virtud: 0, caballero: 0 },
+          grizzlie: { semilla: 0, virtud: 0, caballero: 0 }
+        }
+      };
+    }
+
+    function normalizeHousesState(raw) {
+      const base = createDefaultHousesState();
+      if (!raw || typeof raw !== "object") return base;
+      ["pardo", "polar", "kodiak", "grizzlie"].forEach((h) => {
+        base[h] = Number(raw[h]) || 0;
+        const c = (raw.coins && raw.coins[h]) || {};
+        base.coins[h] = {
+          semilla: Number(c.semilla) || 0,
+          virtud: Number(c.virtud) || 0,
+          caballero: Number(c.caballero) || 0
+        };
+      });
+      return base;
+    }
+
     let db = null;
+    let auth = null;
+    let authReadyPromise = null;
     let useLocalFallback = false;
-    let currentStudent = null;
-    let housesScores = {
-      pardo: 0, polar: 0, kodiak: 0, grizzlie: 0,
-      pardo_semilla: 0, pardo_virtud: 0, pardo_caballero: 0,
-      polar_semilla: 0, polar_virtud: 0, polar_caballero: 0,
-      kodiak_semilla: 0, kodiak_virtud: 0, kodiak_caballero: 0,
-      grizzlie_semilla: 0, grizzlie_virtud: 0, grizzlie_caballero: 0
-    };
+    let currentUser = null;
+    let housesData = createDefaultHousesState();
     let allStudentsCache = [];
-    let unsubscribeStudentDoc = null;
+    let pendingUrlCode = null;
+    let userPendingDeletion = null;
     let unsubscribeStudentsListener = null;
-    let pendingDeleteUsername = null;
-    let activeBuyCoinType = null;
+    let unsubscribeCurrentStudentListener = null;
+    let isCompactSidebarActivity = false;
+    let latestActivityCache = null;
     let isClaimingCode = false;
-    let isBuyingCoin = false;
-    let lastGeneratedBatch = [];
-    const revealedStudentPasswords = new Set();
+    const revealedPasswords = new Set();
+
+    function syncActivityLayout(isLoggedIn) {
+      isCompactSidebarActivity = Boolean(isLoggedIn);
+      const activitySection = document.getElementById("recent-activity-section");
+      const activityList = document.getElementById("recent-activity-list");
+      const rightSidebar = document.getElementById("right-sidebar");
+      const mainGrid = document.getElementById("main-layout-grid");
+      const claimCard = document.getElementById("claim-code-card");
+
+      if (!activitySection || !activityList || !rightSidebar || !mainGrid) return;
+
+      if (isLoggedIn) {
+        // Dentro de la barra lateral derecha, debajo del perfil del alumno y arriba de Cobrar Código
+        activitySection.className = "w-full flex flex-col bg-slate-900/85 border border-slate-800/90 rounded-3xl p-4 sm:p-5 shadow-2xl";
+        activityList.className = "flex flex-col gap-2 overflow-y-auto max-h-[230px] pr-1";
+        if (claimCard) {
+          rightSidebar.insertBefore(activitySection, claimCard);
+        } else {
+          rightSidebar.appendChild(activitySection);
+        }
+      } else {
+        // En la pantalla inicial: ancha abajo aprovechando el espacio vertical sin desbordar la ventana
+        activitySection.className = "xl:col-span-12 w-full flex flex-col bg-slate-900/85 border border-slate-800/90 rounded-3xl p-4 sm:p-5 shadow-2xl";
+        activityList.className = "flex flex-col gap-2 overflow-y-auto min-h-[120px] max-h-[175px] pr-1";
+        mainGrid.appendChild(activitySection);
+      }
+
+      renderRecentActivity(latestActivityCache);
+    }
 
     // ==========================================
-    // UTILIDADES GENERALES
+    // UTILIDADES DE INTERFAZ Y SEGURIDAD
     // ==========================================
     function showToast(msg, type = "success") {
       const toast = document.getElementById("toast");
@@ -893,41 +893,26 @@
       }`;
       toast.classList.remove("hidden");
       clearTimeout(toast._timer);
-      toast._timer = setTimeout(() => toast.classList.add("hidden"), 4200);
+      toast._timer = setTimeout(() => toast.classList.add("hidden"), 4000);
+    }
+
+    function normalizeText(str) {
+      return str
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z]/g, "");
+    }
+
+    function capitalizeFirst(str) {
+      if (!str) return "";
+      return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
     }
 
     function escapeHtml(text) {
       const div = document.createElement("div");
       div.textContent = String(text ?? "");
       return div.innerHTML;
-    }
-
-    function sanitizeText(str) {
-      return str
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .replace(/[^a-zA-Z0-9]/g, "")
-        .toLowerCase();
-    }
-
-    function capitalizeWord(str) {
-      if (!str) return "";
-      return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
-    }
-
-    function copyTextToClipboard(text) {
-      const el = document.createElement("textarea");
-      el.value = text;
-      el.style.position = "fixed";
-      el.style.opacity = "0";
-      document.body.appendChild(el);
-      el.select();
-      try {
-        document.execCommand("copy");
-      } catch (err) {
-        console.warn("No se pudo copiar:", err);
-      }
-      document.body.removeChild(el);
     }
 
     function generateUniqueNonce() {
@@ -941,461 +926,576 @@
       return Array.from(array).map((b) => chars[b % chars.length]).join("");
     }
 
-    async function computeSignature(taskId, coins, nonce, length = 6) {
-      const raw = `${taskId.toUpperCase()}-${coins}-${nonce.toUpperCase()}-${SECRET_KEY}`;
+    async function computeSignature(taskId, coins, nonce = "") {
+      const cleanNonce = (nonce || "").trim().toUpperCase();
+      const raw = cleanNonce
+        ? `${taskId.toUpperCase()}-${coins}-${cleanNonce}-${SECRET_KEY}`
+        : `${taskId.toUpperCase()}-${coins}-${SECRET_KEY}`;
       if (window.crypto && window.crypto.subtle) {
         const encoder = new TextEncoder();
         const data = encoder.encode(raw);
         const hashBuffer = await crypto.subtle.digest("SHA-256", data);
         const hashArray = Array.from(new Uint8Array(hashBuffer));
-        return hashArray.map((b) => b.toString(16).padStart(2, "0")).join("").substring(0, length).toUpperCase();
+        return hashArray.map((b) => b.toString(16).padStart(2, "0")).join("").substring(0, 6).toUpperCase();
       }
       let hash = 0;
       for (let i = 0; i < raw.length; i++) {
         hash = (hash << 5) - hash + raw.charCodeAt(i);
         hash |= 0;
       }
-      return Math.abs(hash).toString(16).padStart(length, "0").substring(0, length).toUpperCase();
+      return Math.abs(hash).toString(16).padStart(6, "0").substring(0, 6).toUpperCase();
+    }
+
+    function copyTextFallback(text) {
+      const tempInput = document.createElement("textarea");
+      tempInput.value = text;
+      tempInput.style.position = "fixed";
+      tempInput.style.opacity = "0";
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand("copy");
+      } catch (err) {
+        console.warn("No se pudo copiar automáticamente", err);
+      }
+      document.body.removeChild(tempInput);
     }
 
     // ==========================================
     // RENDERIZADO DE MARCADOR Y ACTIVIDAD
     // ==========================================
-    function renderHousesScoreboard() {
+    function renderHouses() {
       const grid = document.getElementById("houses-grid");
-      const values = ["pardo", "polar", "kodiak", "grizzlie"].map((k) => Number(housesScores[k]) || 0);
-      const maxPts = Math.max(...values, 10);
+      const memberCounts = { pardo: 0, polar: 0, kodiak: 0, grizzlie: 0 };
+      const studentsSource =
+        allStudentsCache && allStudentsCache.length > 0
+          ? allStudentsCache
+          : Object.values(JSON.parse(localStorage.getItem("bm_users") || "{}"));
 
-      const orderedKeys = ["pardo", "polar", "kodiak", "grizzlie"].sort(
-        (a, b) => (Number(housesScores[b]) || 0) - (Number(housesScores[a]) || 0)
-      );
+      studentsSource.forEach((st) => {
+        const hKey = String(st.house || "").toLowerCase();
+        if (Object.prototype.hasOwnProperty.call(memberCounts, hKey)) {
+          memberCounts[hKey] += 1;
+        }
+      });
 
-      grid.innerHTML = orderedKeys.map((key, index) => {
-        const h = HOUSES[key];
-        const pts = Number(housesScores[key]) || 0;
-        const pct = Math.min(100, Math.round((pts / maxPts) * 100));
-        const isLeader = index === 0 && pts > 0;
-        const sCount = Number(housesScores[`${key}_semilla`]) || 0;
-        const vCount = Number(housesScores[`${key}_virtud`]) || 0;
-        const cCount = Number(housesScores[`${key}_caballero`]) || 0;
+      const entries = Object.keys(HOUSES_META).map((key) => {
+        const c = (housesData.coins && housesData.coins[key]) || { semilla: 0, virtud: 0, caballero: 0 };
+        return {
+          key,
+          points: Number(housesData[key]) || 0,
+          members: memberCounts[key] || 0,
+          semilla: Number(c.semilla) || 0,
+          virtud: Number(c.virtud) || 0,
+          caballero: Number(c.caballero) || 0,
+          ...HOUSES_META[key]
+        };
+      });
 
+      const maxPoints = Math.max(...entries.map((e) => e.points), 10);
+      const leaderPoints = Math.max(...entries.map((e) => e.points));
+
+      entries.forEach((h) => {
+        const profPtsEl = document.getElementById(`prof-house-pts-${h.key}`);
+        if (profPtsEl) profPtsEl.textContent = `${h.points} pts`;
+        const profSemEl = document.getElementById(`prof-house-${h.key}-semilla`);
+        if (profSemEl) profSemEl.textContent = `(${h.semilla})`;
+        const profVirEl = document.getElementById(`prof-house-${h.key}-virtud`);
+        if (profVirEl) profVirEl.textContent = `(${h.virtud})`;
+        const profCabEl = document.getElementById(`prof-house-${h.key}-caballero`);
+        if (profCabEl) profCabEl.textContent = `(${h.caballero})`;
+      });
+
+      grid.innerHTML = entries.map((h) => {
+        const pct = Math.max(6, Math.min(100, Math.round((h.points / maxPoints) * 100)));
+        const isLeader = h.points > 0 && h.points === leaderPoints;
+        const membersLabel = `${h.members} ${h.members === 1 ? "integrante" : "integrantes"}`;
         return `
-          <div class="house-card bg-gradient-to-br ${h.cardBg} border ${h.cardBorder} rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3 relative overflow-hidden">
-            <div class="flex items-start justify-between gap-2">
-              <div class="flex items-center gap-3 min-w-0">
-                <div class="w-11 h-11 rounded-xl ${h.bgBadge} flex items-center justify-center text-white text-lg shadow-md shrink-0">
-                  <i class="fa-solid ${h.icon}"></i>
+          <div class="house-card bg-slate-950/90 border ${isLeader ? "border-amber-400 shadow-lg shadow-amber-500/10" : h.border} rounded-2xl p-4 sm:p-5 relative overflow-hidden flex flex-col justify-between gap-3">
+            ${isLeader ? '<div class="absolute top-2.5 right-2.5 text-amber-400 text-xs" title="Casa Líder"><i class="fa-solid fa-crown"></i></div>' : ""}
+            <div>
+              <div class="flex items-center justify-between gap-2.5">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-11 h-11 rounded-xl ${h.bg} border ${h.border} flex items-center justify-center ${h.text} text-lg shrink-0">
+                    <i class="fa-solid ${h.icon}"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <h3 class="font-extrabold text-sm sm:text-base tracking-wide ${h.text} truncate">${h.name}</h3>
+                    <p class="text-xs text-slate-400">${membersLabel}</p>
+                  </div>
                 </div>
-                <div class="min-w-0">
-                  <span class="text-[10px] uppercase font-bold tracking-wider text-slate-400">Casa</span>
-                  <h3 class="text-base sm:text-lg font-black ${h.colorText} leading-tight truncate">${h.name}</h3>
+                <div class="text-right shrink-0">
+                  <span class="text-2xl sm:text-3xl font-black text-white leading-none block">${h.points}</span>
+                  <span class="block text-[9px] uppercase tracking-wider ${h.subText} font-extrabold mt-0.5">PUNTOS</span>
                 </div>
               </div>
-              ${isLeader ? `<span class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-extrabold shrink-0"><i class="fa-solid fa-crown mr-1"></i>Líder</span>` : ""}
-            </div>
 
-            <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
-              <span class="px-2 py-0.5 rounded-lg bg-emerald-950/60 border border-emerald-500/30 text-emerald-300" title="Semillas Cedros">
-                🌱 ${sCount}
-              </span>
-              <span class="px-2 py-0.5 rounded-lg bg-blue-950/60 border border-blue-500/30 text-blue-300" title="Virtudes Cedros">
-                🌲 ${vCount}
-              </span>
-              <span class="px-2 py-0.5 rounded-lg bg-amber-950/60 border border-amber-500/30 text-amber-300" title="Caballeros Cedros">
-                🛡️ ${cCount}
-              </span>
-            </div>
-
-            <div class="space-y-1.5">
-              <div class="flex items-baseline justify-between">
-                <span class="text-2xl sm:text-3xl font-black text-white">${pts.toLocaleString("es-MX")}</span>
-                <span class="text-xs font-bold text-slate-400">puntos</span>
+              <div class="w-full h-2 bg-slate-800/90 rounded-full overflow-hidden mt-3">
+                <div class="h-full ${h.bar} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
               </div>
-              <div class="w-full h-2.5 bg-slate-950/80 rounded-full overflow-hidden border border-slate-800/80">
-                <div class="h-full ${h.barColor} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+            </div>
+
+            <!-- Desglose de Monedas Oficiales Compradas -->
+            <div class="grid grid-cols-3 gap-2 pt-3 border-t border-slate-800/80 text-center">
+              <div class="bg-emerald-950/40 border border-emerald-700/40 rounded-xl py-1.5 px-2" title="Monedas Semilla Cedros (1 pt c/u)">
+                <p class="text-[9px] font-bold text-emerald-400 uppercase tracking-wide">Semilla</p>
+                <p class="text-xs sm:text-sm font-black text-white">${h.semilla}</p>
+              </div>
+              <div class="bg-blue-950/40 border border-blue-700/40 rounded-xl py-1.5 px-2" title="Monedas Virtud Cedros (50 pts c/u)">
+                <p class="text-[9px] font-bold text-blue-400 uppercase tracking-wide">Virtud</p>
+                <p class="text-xs sm:text-sm font-black text-white">${h.virtud}</p>
+              </div>
+              <div class="bg-amber-950/40 border border-amber-600/40 rounded-xl py-1.5 px-2" title="Monedas Caballero Cedros (150 pts c/u)">
+                <p class="text-[9px] font-bold text-amber-400 uppercase tracking-wide">Caballero</p>
+                <p class="text-xs sm:text-sm font-black text-white">${h.caballero}</p>
               </div>
             </div>
           </div>
         `;
       }).join("");
-
-      updateProfessorHousesCounters();
     }
 
-    function updateProfessorHousesCounters() {
-      ["pardo", "polar", "kodiak", "grizzlie"].forEach((key) => {
-        const ptsEl = document.getElementById(`prof-house-pts-${key}`);
-        const sEl = document.getElementById(`prof-house-${key}-semilla`);
-        const vEl = document.getElementById(`prof-house-${key}-virtud`);
-        const cEl = document.getElementById(`prof-house-${key}-caballero`);
-        if (ptsEl) ptsEl.textContent = `${Number(housesScores[key]) || 0} pts`;
-        if (sEl) sEl.textContent = `(${Number(housesScores[`${key}_semilla`]) || 0})`;
-        if (vEl) vEl.textContent = `(${Number(housesScores[`${key}_virtud`]) || 0})`;
-        if (cEl) cEl.textContent = `(${Number(housesScores[`${key}_caballero`]) || 0})`;
-      });
-    }
+    function renderRecentActivity(listFromFirebase) {
+      if (Array.isArray(listFromFirebase)) {
+        latestActivityCache = listFromFirebase;
+      }
+      const container = document.getElementById("recent-activity-list");
+      const rawItems = Array.isArray(latestActivityCache)
+        ? [...latestActivityCache]
+        : JSON.parse(localStorage.getItem("bm_activity") || "[]");
 
-    function renderRecentActivity(items) {
-      const list = document.getElementById("recent-activity-list");
+      // Ordenar cronológicamente del más reciente al más antiguo
+      const items = rawItems.sort((a, b) => (Number(b.timestamp) || 0) - (Number(a.timestamp) || 0));
+
       if (!items || items.length === 0) {
-        list.innerHTML = `<div class="py-4 text-center text-slate-500 italic text-xs my-auto">Sin movimientos recientes.</div>`;
+        container.innerHTML = '<div class="py-8 text-center text-slate-500 italic text-xs col-span-full">Sin movimientos recientes.</div>';
+        return;
+      }
+      container.innerHTML = items.map((item) => {
+        const meta = HOUSES_META[item.house] || HOUSES_META.pardo;
+        const txt = String(item.text || "");
+        const lowerTxt = txt.toLowerCase();
+
+        // Elegir ícono contextual según el tipo de movimiento
+        let actionIcon = "fa-coins";
+        if (lowerTxt.includes("semilla")) actionIcon = "fa-seedling";
+        else if (lowerTxt.includes("virtud")) actionIcon = "fa-tree";
+        else if (lowerTxt.includes("caballero")) actionIcon = "fa-shield-halved";
+        else if (lowerTxt.includes("restó")) actionIcon = "fa-minus";
+        else if (lowerTxt.includes("asignó")) actionIcon = "fa-gift";
+        else if (lowerTxt.includes("automáticamente") || lowerTxt.includes("completó")) actionIcon = "fa-circle-check";
+
+        let dateLabel = "";
+        if (item.timestamp) {
+          try {
+            const d = new Date(Number(item.timestamp));
+            if (!isNaN(d.getTime())) {
+              dateLabel = d.toLocaleString("es-MX", {
+                day: "2-digit",
+                month: "short",
+                hour: "2-digit",
+                minute: "2-digit"
+              });
+            }
+          } catch (e) {}
+        }
+
+        if (isCompactSidebarActivity) {
+          // Modo legible en columna derecha (panel del alumno): texto completo arriba y Casa + Día/Hora abajo
+          const cleanTxt = txt.replace(/\s*\([A-Z]+\)\s*$/i, "");
+          return `
+            <div class="bg-slate-950/90 hover:bg-slate-950 border border-slate-800/90 hover:border-slate-700 rounded-xl px-3 py-2.5 flex items-start gap-2.5 transition shadow-sm">
+              <div class="w-7 h-7 rounded-lg ${meta.bg} border ${meta.border} flex items-center justify-center ${meta.text} text-xs shrink-0 mt-0.5">
+                <i class="fa-solid ${actionIcon}"></i>
+              </div>
+              <div class="min-w-0 flex-1">
+                <p class="text-xs text-slate-100 font-medium leading-snug break-words">${escapeHtml(cleanTxt)}</p>
+                <div class="flex items-center justify-between gap-2 mt-1.5">
+                  <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-extrabold uppercase tracking-wider ${meta.bg} ${meta.text} border ${meta.border}">
+                    <i class="fa-solid ${meta.icon} text-[8px]"></i>
+                    ${meta.name}
+                  </span>
+                  ${dateLabel ? `<span class="text-[10px] font-mono text-slate-400 shrink-0">${escapeHtml(dateLabel)}</span>` : ""}
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="group bg-slate-950/90 hover:bg-slate-950 border border-slate-800/90 hover:border-slate-700 rounded-xl px-3 py-2 flex items-center justify-between gap-3 transition shadow-sm">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-7 h-7 rounded-lg ${meta.bg} border ${meta.border} flex items-center justify-center ${meta.text} text-xs shrink-0">
+                <i class="fa-solid ${actionIcon}"></i>
+              </div>
+              <p class="text-xs text-slate-200 font-medium truncate">${escapeHtml(txt)}</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider ${meta.bg} ${meta.text} border ${meta.border}">
+                <i class="fa-solid ${meta.icon} text-[9px]"></i>
+                ${meta.name}
+              </span>
+              ${dateLabel ? `<span class="hidden sm:inline text-[11px] font-mono text-slate-500">${escapeHtml(dateLabel)}</span>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function logBankActivity(houseKey, activityText) {
+      const validHouse = HOUSES_META[houseKey] ? houseKey : "pardo";
+      const entry = {
+        house: validHouse,
+        text: activityText,
+        timestamp: Date.now()
+      };
+
+      const actList = JSON.parse(localStorage.getItem("bm_activity") || "[]");
+      actList.unshift(entry);
+      localStorage.setItem("bm_activity", JSON.stringify(actList));
+
+      const cloudOk = await ensureCloudReady();
+      if (!cloudOk) {
+        renderRecentActivity();
         return;
       }
 
-      list.innerHTML = items.slice(0, 20).map((item) => {
-        const h = HOUSES[item.house] || HOUSES.pardo;
-        const dateObj = item.timestamp ? new Date(item.timestamp) : null;
-        const timeStr = dateObj
-          ? dateObj.toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" })
-          : "";
-        return `
-          <div class="bg-slate-950/90 border border-slate-800/90 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-3 text-xs">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span class="w-2.5 h-2.5 rounded-full ${h.barColor} shrink-0"></span>
-              <span class="text-slate-200 font-medium truncate">${escapeHtml(item.text || "")}</span>
-            </div>
-            <span class="text-[11px] font-mono text-slate-500 shrink-0">${escapeHtml(timeStr)}</span>
-          </div>
-        `;
-      }).join("");
+      try {
+        await addDoc(collection(db, "artifacts", appId, "public", "data", "activity"), entry);
+      } catch (err) {
+        console.warn("No se pudo guardar movimiento en la nube:", err);
+        renderRecentActivity();
+      }
     }
 
     // ==========================================
-    // CAPA DE DATOS (FIRESTORE + RESPALDO LOCAL)
+    // COMPRA Y AJUSTE DE MONEDAS OFICIALES PARA LAS CASAS
     // ==========================================
-    function getLocalDB() {
-      try {
-        const raw = localStorage.getItem("bm_v2_local_db");
-        if (raw) return JSON.parse(raw);
-      } catch (e) {}
-      return {
-        houses: {
-          pardo: 0, polar: 0, kodiak: 0, grizzlie: 0,
-          pardo_semilla: 0, pardo_virtud: 0, pardo_caballero: 0,
-          polar_semilla: 0, polar_virtud: 0, polar_caballero: 0,
-          kodiak_semilla: 0, kodiak_virtud: 0, kodiak_caballero: 0,
-          grizzlie_semilla: 0, grizzlie_virtud: 0, grizzlie_caballero: 0
-        },
-        students: {},
-        redeemedCodes: {},
-        activity: []
-      };
+    async function adjustOfficialCoinInHouse(houseKey, coinType, delta, logText) {
+      const coinMeta = OFFICIAL_COINS_META[coinType];
+      if (!coinMeta || !HOUSES_META[houseKey]) return false;
+
+      if (!housesData.coins) housesData.coins = createDefaultHousesState().coins;
+      if (!housesData.coins[houseKey]) housesData.coins[houseKey] = { semilla: 0, virtud: 0, caballero: 0 };
+
+      const currentCoinCount = Number(housesData.coins[houseKey][coinType]) || 0;
+      const nextCoinCount = Math.max(0, currentCoinCount + delta);
+      const actualDelta = nextCoinCount - currentCoinCount;
+
+      if (actualDelta === 0) return false;
+
+      const pointsDelta = actualDelta * coinMeta.points;
+      const currentPoints = Number(housesData[houseKey]) || 0;
+      const nextPoints = Math.max(0, currentPoints + pointsDelta);
+
+      housesData[houseKey] = nextPoints;
+      housesData.coins[houseKey][coinType] = nextCoinCount;
+      localStorage.setItem("bm_houses", JSON.stringify(housesData));
+      renderHouses();
+
+      const cloudOk = await ensureCloudReady();
+      if (cloudOk) {
+        const housesRef = doc(db, "artifacts", appId, "public", "data", "houses", "scores");
+        await setDoc(
+          housesRef,
+          {
+            [houseKey]: nextPoints,
+            coins: {
+              [houseKey]: {
+                [coinType]: nextCoinCount
+              }
+            }
+          },
+          { merge: true }
+        );
+      }
+
+      if (logText) {
+        await logBankActivity(houseKey, logText);
+      }
+      return true;
     }
 
-    function saveLocalDB(data) {
-      try {
-        localStorage.setItem("bm_v2_local_db", JSON.stringify(data));
-      } catch (e) {}
+    async function awardOfficialCoinToHouse(houseKey, coinType, logText) {
+      return adjustOfficialCoinInHouse(houseKey, coinType, 1, logText);
     }
 
     function enableLocalFallbackMode(reason = "") {
       useLocalFallback = true;
       const badge = document.getElementById("connection-badge");
-      badge.className = "text-[11px] font-semibold text-amber-400 bg-amber-950/60 px-2.5 py-0.5 rounded-full border border-amber-500/30 flex items-center gap-1.5";
-      badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span>Modo Local${reason ? ` (${escapeHtml(reason)})` : ""}</span>`;
-      const localData = getLocalDB();
-      housesScores = { ...housesScores, ...(localData.houses || {}) };
-      renderHousesScoreboard();
-      renderRecentActivity(localData.activity || []);
+      if (badge) {
+        badge.className = "text-[11px] font-semibold text-amber-400 bg-amber-950/60 px-2.5 py-0.5 rounded-full border border-amber-500/30 flex items-center gap-1.5";
+        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span>Modo Local${reason ? ` (${escapeHtml(reason)})` : ""}</span>`;
+      }
+      const savedHouses = localStorage.getItem("bm_houses");
+      if (savedHouses) {
+        try {
+          housesData = normalizeHousesState(JSON.parse(savedHouses));
+          renderHouses();
+        } catch (e) {}
+      }
+      renderRecentActivity();
+    }
+
+    async function ensureCloudReady() {
+      if (useLocalFallback) return false;
+      if (!authReadyPromise) return false;
+      try {
+        await authReadyPromise;
+        return !useLocalFallback && Boolean(auth && auth.currentUser);
+      } catch (e) {
+        enableLocalFallbackMode();
+        return false;
+      }
+    }
+
+    function getActiveFirebaseConfig() {
+      if (
+        MI_CONFIGURACION_FIREBASE &&
+        MI_CONFIGURACION_FIREBASE.apiKey &&
+        MI_CONFIGURACION_FIREBASE.apiKey !== "TU_API_KEY"
+      ) {
+        return MI_CONFIGURACION_FIREBASE;
+      }
+      if (typeof __firebase_config !== "undefined" && __firebase_config) {
+        return typeof __firebase_config === "string"
+          ? JSON.parse(__firebase_config)
+          : __firebase_config;
+      }
+      return null;
     }
 
     async function initApp() {
-      renderHousesScoreboard();
+      renderHouses();
 
       try {
-        app = initializeApp(firebaseConfig);
-        auth = getAuth(app);
-        db = getFirestore(app);
+        const activeConfig = getActiveFirebaseConfig();
+        if (activeConfig) {
+          const app = initializeApp(activeConfig);
+          db = getFirestore(app);
+          auth = getAuth(app);
 
-        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
+          authReadyPromise = (async () => {
+            if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+              await signInWithCustomToken(auth, __initial_auth_token);
+            } else {
+              await signInAnonymously(auth);
+            }
+          })();
+
+          await authReadyPromise;
         } else {
-          await signInAnonymously(auth);
+          enableLocalFallbackMode("sin config");
         }
+      } catch (err) {
+        console.warn("Inicializando en modo respaldo local:", err);
+        enableLocalFallbackMode(err.code || "error auth");
+      }
 
-        if (!auth.currentUser) {
-          throw new Error("Sin sesión autenticada");
-        }
-
-        const housesRef = doc(db, "artifacts", appId, "public", "data", "houses", "scoreboard");
+      if (!useLocalFallback && db && auth && auth.currentUser) {
+        const housesRef = doc(db, "artifacts", appId, "public", "data", "houses", "scores");
         onSnapshot(
           housesRef,
           async (snap) => {
             if (snap.exists()) {
-              housesScores = { ...housesScores, ...snap.data() };
-              renderHousesScoreboard();
+              housesData = normalizeHousesState(snap.data());
+              localStorage.setItem("bm_houses", JSON.stringify(housesData));
             } else if (!snap.metadata.fromCache) {
-              const serverCheck = await getDoc(housesRef);
-              if (!serverCheck.exists()) {
-                await setDoc(housesRef, {
-                  pardo: 0, polar: 0, kodiak: 0, grizzlie: 0,
-                  pardo_semilla: 0, pardo_virtud: 0, pardo_caballero: 0,
-                  polar_semilla: 0, polar_virtud: 0, polar_caballero: 0,
-                  kodiak_semilla: 0, kodiak_virtud: 0, kodiak_caballero: 0,
-                  grizzlie_semilla: 0, grizzlie_virtud: 0, grizzlie_caballero: 0
-                });
+              // Solo inicializar en 0 si el servidor confirma que el documento jamás se ha creado
+              try {
+                const serverCheck = await getDoc(housesRef);
+                if (!serverCheck.exists()) {
+                  housesData = createDefaultHousesState();
+                  await setDoc(housesRef, housesData);
+                  localStorage.setItem("bm_houses", JSON.stringify(housesData));
+                } else {
+                  housesData = normalizeHousesState(serverCheck.data());
+                  localStorage.setItem("bm_houses", JSON.stringify(housesData));
+                }
+              } catch (err) {
+                console.warn("No se pudo verificar el estado inicial del marcador:", err);
               }
             }
+            renderHouses();
           },
           (err) => {
-            console.warn("Error escuchando casas:", err);
+            console.warn("Error en listener de casas:", err);
+            enableLocalFallbackMode();
           }
         );
 
-        const activityRef = collection(db, "artifacts", appId, "public", "data", "activity");
+        const actCollection = collection(db, "artifacts", appId, "public", "data", "activity");
         onSnapshot(
-          activityRef,
+          actCollection,
           (snap) => {
             const list = [];
-            snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+            snap.forEach((d) => list.push(d.data()));
             list.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
             renderRecentActivity(list);
           },
           (err) => {
-            console.warn("Error escuchando actividad:", err);
+            console.warn("Error en listener de actividad:", err);
           }
         );
 
-        await restoreSavedSession();
+        const studentsCollection = collection(db, "artifacts", appId, "public", "data", "students");
+        onSnapshot(
+          studentsCollection,
+          (snap) => {
+            const list = [];
+            const freshLocalObj = {};
+            snap.forEach((docSnap) => {
+              const data = docSnap.data();
+              list.push(data);
+              freshLocalObj[docSnap.id] = data;
+            });
+            allStudentsCache = list;
+            localStorage.setItem("bm_users", JSON.stringify(freshLocalObj));
+            renderHouses();
+          },
+          (err) => {
+            console.warn("Error en listener público de integrantes:", err);
+          }
+        );
+      }
+
+      await checkSavedSession();
+      checkUrlReward();
+    }
+
+    async function getStudentByUsername(username) {
+      const cleanUser = username.trim().toLowerCase();
+      const cloudOk = await ensureCloudReady();
+      if (!cloudOk) {
+        const users = JSON.parse(localStorage.getItem("bm_users") || "{}");
+        return users[cleanUser] || null;
+      }
+      try {
+        const snap = await getDoc(doc(db, "artifacts", appId, "public", "data", "students", cleanUser));
+        return snap.exists() ? snap.data() : null;
       } catch (err) {
-        console.warn("Activando modo local:", err);
         enableLocalFallbackMode();
-        await restoreSavedSession();
+        const users = JSON.parse(localStorage.getItem("bm_users") || "{}");
+        return users[cleanUser] || null;
       }
     }
 
-    async function publishActivity(houseKey, text) {
-      const entry = {
-        house: houseKey || "pardo",
-        text,
-        timestamp: Date.now()
-      };
+    async function saveStudentRecord(studentObj) {
+      const localUsers = JSON.parse(localStorage.getItem("bm_users") || "{}");
+      localUsers[studentObj.username] = studentObj;
+      localStorage.setItem("bm_users", JSON.stringify(localUsers));
 
-      if (useLocalFallback || !db || !auth?.currentUser) {
-        const localData = getLocalDB();
-        localData.activity.unshift(entry);
-        saveLocalDB(localData);
-        renderRecentActivity(localData.activity);
+      const cloudOk = await ensureCloudReady();
+      if (!cloudOk) {
+        showToast("Guardado solo localmente (sin conexión a Firebase)", "error");
         return;
       }
-
       try {
-        const activityRef = collection(db, "artifacts", appId, "public", "data", "activity");
-        await addDoc(activityRef, entry);
-      } catch (e) {
-        console.warn("No se pudo publicar actividad:", e);
+        await setDoc(doc(db, "artifacts", appId, "public", "data", "students", studentObj.username), studentObj);
+      } catch (err) {
+        console.error("Error guardando alumno en Firestore:", err);
+        showToast("Error de permisos en Firebase al guardar alumno. Revisa tus Reglas.", "error");
+        enableLocalFallbackMode();
       }
     }
 
     // ==========================================
-    // GESTIÓN DE CUENTAS DE ALUMNOS
+    // AUTENTICACIÓN Y REGISTRO DE ALUMNOS
     // ==========================================
-    async function restoreSavedSession() {
-      const params = new URLSearchParams(window.location.search);
-      const urlUser = (params.get("user") || "").trim().toLowerCase();
-      const urlCode = (params.get("code") || "").trim().toUpperCase();
+    function switchAuthTab(tab) {
+      const isLogin = tab === "login";
+      document.getElementById("form-login").classList.toggle("hidden", !isLogin);
+      document.getElementById("form-register").classList.toggle("hidden", isLogin);
 
-      if (urlCode) {
-        document.getElementById("reward-code-input").value = urlCode;
-      }
+      document.getElementById("tab-login").className = isLogin
+        ? "py-3 text-xs sm:text-sm font-extrabold text-amber-400 border-b-2 border-amber-400 bg-slate-900 transition flex items-center justify-center gap-2 cursor-pointer"
+        : "py-3 text-xs sm:text-sm font-extrabold text-slate-400 hover:text-slate-200 border-b-2 border-transparent transition flex items-center justify-center gap-2 cursor-pointer";
 
-      const savedUsername = urlUser || localStorage.getItem("bm_v2_session_user");
-      if (!savedUsername) return;
-
-      const student = await fetchStudentRecord(savedUsername);
-      if (student) {
-        loginStudentSession(student);
-      } else {
-        localStorage.removeItem("bm_v2_session_user");
-      }
+      document.getElementById("tab-register").className = !isLogin
+        ? "py-3 text-xs sm:text-sm font-extrabold text-emerald-400 border-b-2 border-emerald-400 bg-slate-900 transition flex items-center justify-center gap-2 cursor-pointer"
+        : "py-3 text-xs sm:text-sm font-extrabold text-slate-400 hover:text-slate-200 border-b-2 border-transparent transition flex items-center justify-center gap-2 cursor-pointer";
     }
 
-    async function fetchStudentRecord(username) {
-      const clean = username.trim().toLowerCase();
-      if (!clean) return null;
+    document.getElementById("tab-login").addEventListener("click", () => switchAuthTab("login"));
+    document.getElementById("tab-register").addEventListener("click", () => switchAuthTab("register"));
 
-      if (useLocalFallback || !db || !auth?.currentUser) {
-        const localData = getLocalDB();
-        return localData.students[clean] || null;
-      }
-
-      const sRef = doc(db, "artifacts", appId, "public", "data", "students", clean);
-      const snap = await getDoc(sRef);
-      return snap.exists() ? snap.data() : null;
-    }
-
-    function loginStudentSession(student) {
-      currentStudent = student;
-      localStorage.setItem("bm_v2_session_user", student.username);
-
-      document.getElementById("auth-section").classList.add("hidden");
-      document.getElementById("btn-logout").classList.remove("hidden");
-      document.getElementById("student-profile-card").classList.remove("hidden");
-      document.getElementById("claim-code-card").classList.remove("hidden");
-      document.getElementById("student-dashboard").classList.remove("hidden");
-
-      const recentSection = document.getElementById("recent-activity-section");
-      const rightSidebar = document.getElementById("right-sidebar");
-      const claimCard = document.getElementById("claim-code-card");
-      recentSection.classList.remove("xl:col-span-12");
-      rightSidebar.insertBefore(recentSection, claimCard);
-
-      updateStudentUI();
-      subscribeToStudentRealtime(student.username);
-    }
-
-    function logoutStudentSession() {
-      if (unsubscribeStudentDoc) {
-        unsubscribeStudentDoc();
-        unsubscribeStudentDoc = null;
-      }
-      currentStudent = null;
-      localStorage.removeItem("bm_v2_session_user");
-
-      document.getElementById("student-profile-card").classList.add("hidden");
-      document.getElementById("claim-code-card").classList.add("hidden");
-      document.getElementById("student-dashboard").classList.add("hidden");
-      document.getElementById("btn-logout").classList.add("hidden");
-      document.getElementById("auth-section").classList.remove("hidden");
-
-      const recentSection = document.getElementById("recent-activity-section");
-      const mainGrid = document.getElementById("main-layout-grid");
-      recentSection.classList.add("xl:col-span-12");
-      mainGrid.appendChild(recentSection);
-    }
-
-    function subscribeToStudentRealtime(username) {
-      if (unsubscribeStudentDoc) {
-        unsubscribeStudentDoc();
-        unsubscribeStudentDoc = null;
-      }
-      if (useLocalFallback || !db || !auth?.currentUser) return;
-
-      const sRef = doc(db, "artifacts", appId, "public", "data", "students", username);
-      unsubscribeStudentDoc = onSnapshot(
-        sRef,
-        (snap) => {
-          if (!snap.exists()) {
-            logoutStudentSession();
-            showToast("Tu cuenta fue eliminada por el profesor.", "error");
-            return;
-          }
-          currentStudent = snap.data();
-          updateStudentUI();
-        },
-        (err) => console.warn("Error sincronizando perfil:", err)
-      );
-    }
-
-    function updateStudentUI() {
-      if (!currentStudent) return;
-      const h = HOUSES[currentStudent.house] || HOUSES.pardo;
-
-      const badgeEl = document.getElementById("student-house-badge");
-      badgeEl.className = `w-14 h-14 rounded-2xl ${h.bgBadge} flex items-center justify-center text-2xl text-white shadow-lg shrink-0`;
-      badgeEl.innerHTML = `<i class="fa-solid ${h.icon}"></i>`;
-
-      document.getElementById("student-fullname").textContent = `${currentStudent.nombre} ${currentStudent.apellido}`;
-      document.getElementById("student-group-pill").textContent = `Grupo ${currentStudent.group || currentStudent.grupo || "-"}`;
-
-      const housePill = document.getElementById("student-house-pill");
-      housePill.className = `px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider ${h.pillClass}`;
-      housePill.textContent = `Casa ${h.name}`;
-
-      document.getElementById("student-username").textContent = currentStudent.username;
-      document.getElementById("student-balance").textContent = (Number(currentStudent.balance) || 0).toLocaleString("es-MX");
-      document.getElementById("shop-house-name").textContent = h.title;
-
-      const tasks = Array.isArray(currentStudent.claimedTasks) ? currentStudent.claimedTasks : [];
-      document.getElementById("claimed-count").textContent = tasks.length;
-      const listEl = document.getElementById("claimed-tasks-list");
-      if (tasks.length === 0) {
-        listEl.innerHTML = `<span class="text-xs text-slate-500 italic">Aún no has cobrado tareas.</span>`;
-      } else {
-        listEl.innerHTML = tasks.map((t) =>
-          `<span class="px-2 py-0.5 rounded-md bg-emerald-950/70 border border-emerald-500/30 text-emerald-300 font-mono text-[11px] font-bold">${escapeHtml(t)}</span>`
-        ).join("");
-      }
-    }
-
-    // Pestañas Iniciar Sesión / Crear Cuenta
-    document.getElementById("tab-login").addEventListener("click", () => {
-      document.getElementById("tab-login").className = "py-3.5 text-xs sm:text-sm font-extrabold text-amber-400 border-b-2 border-amber-400 bg-slate-900 transition flex items-center justify-center gap-2 cursor-pointer";
-      document.getElementById("tab-register").className = "py-3.5 text-xs sm:text-sm font-extrabold text-slate-400 hover:text-slate-200 border-b-2 border-transparent transition flex items-center justify-center gap-2 cursor-pointer";
-      document.getElementById("form-login").classList.remove("hidden");
-      document.getElementById("form-register").classList.add("hidden");
-    });
-
-    document.getElementById("tab-register").addEventListener("click", () => {
-      document.getElementById("tab-register").className = "py-3.5 text-xs sm:text-sm font-extrabold text-emerald-400 border-b-2 border-emerald-400 bg-slate-900 transition flex items-center justify-center gap-2 cursor-pointer";
-      document.getElementById("tab-login").className = "py-3.5 text-xs sm:text-sm font-extrabold text-slate-400 hover:text-slate-200 border-b-2 border-transparent transition flex items-center justify-center gap-2 cursor-pointer";
-      document.getElementById("form-register").classList.remove("hidden");
-      document.getElementById("form-login").classList.add("hidden");
-    });
-
-    // Registro Nuevo Alumno
     document.getElementById("form-register").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const rawApellido = document.getElementById("reg-apellido").value.trim().split(/\s+/)[0];
-      const rawNombre = document.getElementById("reg-nombre").value.trim().split(/\s+/)[0];
+      const submitBtn = document.getElementById("btn-submit-register");
+      const rawApellido = document.getElementById("reg-apellido").value.trim();
+      const rawNombre = document.getElementById("reg-nombre").value.trim();
       const groupRadio = document.querySelector('input[name="reg-group"]:checked');
       const houseRadio = document.querySelector('input[name="reg-house"]:checked');
-      const password = document.getElementById("reg-pass").value;
+      const pass = document.getElementById("reg-pass").value;
 
-      if (!rawApellido || !rawNombre || !groupRadio || !houseRadio || password.length < 4) {
-        showToast("Por favor completa todos los campos.", "error");
+      if (!rawApellido || !rawNombre || !groupRadio || !houseRadio || !pass) {
+        showToast("Completa todos los campos, selecciona tu grupo y elige tu Casa", "error");
         return;
       }
 
-      const cleanApellido = sanitizeText(rawApellido);
-      const cleanNombre = sanitizeText(rawNombre);
-      const randomNum = Math.floor(100 + Math.random() * 900);
-      const generatedUsername = `${cleanApellido}.${cleanNombre}${randomNum}`;
+      const cleanAp = normalizeText(rawApellido);
+      const cleanNom = normalizeText(rawNombre);
+      if (!cleanAp || !cleanNom) {
+        showToast("Ingresa letras válidas en nombre y apellido", "error");
+        return;
+      }
 
-      const btn = document.getElementById("btn-submit-register");
-      btn.disabled = true;
-
-      const newStudent = {
-        username: generatedUsername,
-        apellido: capitalizeWord(rawApellido),
-        nombre: capitalizeWord(rawNombre),
-        group: groupRadio.value,
-        house: houseRadio.value,
-        password,
-        balance: 0,
-        totalEarned: 0,
-        semillaCount: 0,
-        virtudCount: 0,
-        caballeroCount: 0,
-        claimedTasks: [],
-        createdAt: Date.now()
-      };
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Creando cuenta...";
 
       try {
-        if (useLocalFallback || !db || !auth?.currentUser) {
-          const localData = getLocalDB();
-          localData.students[generatedUsername] = newStudent;
-          saveLocalDB(localData);
-        } else {
-          const sRef = doc(db, "artifacts", appId, "public", "data", "students", generatedUsername);
-          await setDoc(sRef, newStudent);
+        let generatedUsername = "";
+        for (let attempt = 0; attempt < 15; attempt++) {
+          const randNum = Math.floor(100 + Math.random() * 900);
+          const candidate = `${cleanAp}.${cleanNom}${randNum}`;
+          const existing = await getStudentByUsername(candidate);
+          if (!existing) {
+            generatedUsername = candidate;
+            break;
+          }
         }
+        if (!generatedUsername) {
+          generatedUsername = `${cleanAp}.${cleanNom}${Date.now().toString().slice(-4)}`;
+        }
+
+        const newStudent = {
+          username: generatedUsername,
+          apellido: capitalizeFirst(rawApellido),
+          nombre: capitalizeFirst(rawNombre),
+          group: groupRadio.value,
+          house: houseRadio.value,
+          pass,
+          balance: 0,
+          totalEarned: 0,
+          claimedTasks: [],
+          purchasedCoins: { semilla: 0, virtud: 0, caballero: 0 }
+        };
+
+        await saveStudentRecord(newStudent);
+        if (useLocalFallback) {
+          allStudentsCache = Object.values(JSON.parse(localStorage.getItem("bm_users") || "{}"));
+          renderHouses();
+        }
+
+        currentUser = newStudent;
+        localStorage.setItem("bm_session", generatedUsername);
+        await subscribeToCurrentStudent(generatedUsername);
 
         document.getElementById("form-register").reset();
         document.getElementById("generated-username-display").textContent = generatedUsername;
         document.getElementById("welcome-modal").classList.remove("hidden");
-        loginStudentSession(newStudent);
+        loadStudentDashboard();
       } catch (err) {
-        console.error(err);
-        showToast("No se pudo crear la cuenta. Intenta de nuevo.", "error");
+        showToast("Ocurrió un problema al registrar. Intenta de nuevo.", "error");
       } finally {
-        btn.disabled = false;
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Crear Cuenta y Generar Usuario";
       }
     });
 
     document.getElementById("btn-copy-username").addEventListener("click", () => {
-      const u = document.getElementById("generated-username-display").textContent;
-      copyTextToClipboard(u);
+      const txt = document.getElementById("generated-username-display").textContent;
+      copyTextFallback(txt);
       showToast("Usuario copiado al portapapeles", "success");
     });
 
@@ -1403,214 +1503,462 @@
       document.getElementById("welcome-modal").classList.add("hidden");
     });
 
-    // Iniciar Sesión Alumno
     document.getElementById("form-login").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const usernameInput = document.getElementById("login-username").value.trim().toLowerCase();
-      const passInput = document.getElementById("login-pass").value;
+      const submitBtn = document.getElementById("btn-submit-login");
+      const username = document.getElementById("login-username").value.trim().toLowerCase();
+      const pass = document.getElementById("login-pass").value;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Verificando...";
 
       try {
-        const student = await fetchStudentRecord(usernameInput);
-        if (!student) {
-          showToast("Usuario no encontrado. Verifica cómo lo escribiste.", "error");
-          return;
-        }
-        if (student.password !== passInput) {
-          showToast("Contraseña incorrecta.", "error");
+        const userObj = await getStudentByUsername(username);
+        if (!userObj || userObj.pass !== pass) {
+          showToast("Usuario o contraseña incorrectos", "error");
           return;
         }
 
+        currentUser = userObj;
+        localStorage.setItem("bm_session", username);
+        await subscribeToCurrentStudent(username);
         document.getElementById("form-login").reset();
-        loginStudentSession(student);
-        showToast(`¡Bienvenido de nuevo, ${student.nombre}!`, "success");
-      } catch (err) {
-        console.error(err);
-        showToast("Error al iniciar sesión.", "error");
+        loadStudentDashboard();
+        showToast(`¡Bienvenido de nuevo, ${currentUser.nombre}!`, "success");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Entrar a mi Bóveda";
       }
     });
 
+    async function checkSavedSession() {
+      const savedUser = localStorage.getItem("bm_session");
+      if (!savedUser) return;
+      const userObj = await getStudentByUsername(savedUser);
+      if (userObj) {
+        currentUser = userObj;
+        await subscribeToCurrentStudent(savedUser);
+        loadStudentDashboard();
+      } else {
+        localStorage.removeItem("bm_session");
+      }
+    }
+
+    async function subscribeToCurrentStudent(username) {
+      if (unsubscribeCurrentStudentListener) {
+        unsubscribeCurrentStudentListener();
+        unsubscribeCurrentStudentListener = null;
+      }
+      if (!username) return;
+
+      const cloudOk = await ensureCloudReady();
+      if (!cloudOk || !db) return;
+
+      const cleanUser = username.trim().toLowerCase();
+      const studentRef = doc(db, "artifacts", appId, "public", "data", "students", cleanUser);
+      unsubscribeCurrentStudentListener = onSnapshot(
+        studentRef,
+        (snap) => {
+          if (!snap.exists()) {
+            if (currentUser && currentUser.username === cleanUser) {
+              currentUser = null;
+              localStorage.removeItem("bm_session");
+              if (unsubscribeCurrentStudentListener) {
+                unsubscribeCurrentStudentListener();
+                unsubscribeCurrentStudentListener = null;
+              }
+              document.getElementById("auth-section").classList.remove("hidden");
+              document.getElementById("student-profile-card").classList.add("hidden");
+              document.getElementById("student-dashboard").classList.add("hidden");
+              document.getElementById("claim-code-card").classList.add("hidden");
+              document.getElementById("btn-logout").classList.add("hidden");
+              syncActivityLayout(false);
+              showToast("Tu cuenta fue eliminada por el profesor.", "error");
+            }
+            return;
+          }
+          const updatedData = snap.data();
+          if (currentUser && currentUser.username === cleanUser) {
+            currentUser = updatedData;
+            const localUsers = JSON.parse(localStorage.getItem("bm_users") || "{}");
+            localUsers[cleanUser] = updatedData;
+            localStorage.setItem("bm_users", JSON.stringify(localUsers));
+            loadStudentDashboard();
+          }
+        },
+        (err) => {
+          console.warn("Error en listener en vivo del alumno:", err);
+        }
+      );
+    }
+
+    function loadStudentDashboard() {
+      if (!currentUser) return;
+      document.getElementById("auth-section").classList.add("hidden");
+      document.getElementById("student-profile-card").classList.remove("hidden");
+      document.getElementById("student-dashboard").classList.remove("hidden");
+      document.getElementById("claim-code-card").classList.remove("hidden");
+      document.getElementById("btn-logout").classList.remove("hidden");
+      syncActivityLayout(true);
+
+      const meta = HOUSES_META[currentUser.house] || HOUSES_META.pardo;
+      document.getElementById("student-fullname").textContent = `${currentUser.nombre} ${currentUser.apellido}`;
+      const groupPill = document.getElementById("student-group-pill");
+      if (currentUser.group) {
+        groupPill.textContent = `Grupo ${currentUser.group}`;
+        groupPill.classList.remove("hidden");
+      } else {
+        groupPill.classList.add("hidden");
+      }
+      document.getElementById("student-username").textContent = currentUser.username;
+      document.getElementById("student-balance").textContent = currentUser.balance || 0;
+      document.getElementById("shop-house-name").textContent = meta.name;
+
+      const badge = document.getElementById("student-house-badge");
+      badge.className = `w-14 h-14 rounded-2xl flex items-center justify-center text-2xl text-white shadow-lg shrink-0 ${meta.bg} border ${meta.border}`;
+      badge.innerHTML = `<i class="fa-solid ${meta.icon}"></i>`;
+
+      const pill = document.getElementById("student-house-pill");
+      pill.className = `px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider ${meta.bg} ${meta.text} border ${meta.border}`;
+      pill.textContent = meta.name;
+
+      const claimed = currentUser.claimedTasks || [];
+      document.getElementById("claimed-count").textContent = claimed.length;
+      const listEl = document.getElementById("claimed-tasks-list");
+      if (claimed.length === 0) {
+        listEl.innerHTML = '<span class="text-xs text-slate-500 italic">Aún no has cobrado tareas.</span>';
+      } else {
+        listEl.innerHTML = claimed.map((t) => `
+          <span class="px-3 py-1 rounded-lg bg-emerald-950/60 border border-emerald-500/30 text-emerald-300 font-mono text-xs font-bold">
+            <i class="fa-solid fa-circle-check mr-1"></i>${escapeHtml(t)}
+          </span>
+        `).join("");
+      }
+
+      if (pendingUrlCode) {
+        document.getElementById("reward-code-input").value = pendingUrlCode;
+        showToast("Código detectado desde tu tarea. Haz clic en 'Cobrar'.", "success");
+        pendingUrlCode = null;
+      }
+    }
+
     document.getElementById("btn-logout").addEventListener("click", () => {
-      logoutStudentSession();
-      showToast("Sesión cerrada", "success");
+      if (unsubscribeCurrentStudentListener) {
+        unsubscribeCurrentStudentListener();
+        unsubscribeCurrentStudentListener = null;
+      }
+      currentUser = null;
+      localStorage.removeItem("bm_session");
+      document.getElementById("auth-section").classList.remove("hidden");
+      document.getElementById("student-profile-card").classList.add("hidden");
+      document.getElementById("student-dashboard").classList.add("hidden");
+      document.getElementById("claim-code-card").classList.add("hidden");
+      document.getElementById("btn-logout").classList.add("hidden");
+      syncActivityLayout(false);
+      showToast("Sesión cerrada correctamente", "success");
     });
 
     // ==========================================
-    // CANJE DE CÓDIGOS (BLINDADO CONTRA DUPLICADOS)
+    // COBRO DE CÓDIGOS DE TAREAS
     // ==========================================
+    function checkUrlReward() {
+      const params = new URLSearchParams(window.location.search);
+      const codeParam = params.get("code");
+      if (codeParam && codeParam.trim()) {
+        pendingUrlCode = codeParam.trim().toUpperCase();
+        if (currentUser) {
+          document.getElementById("reward-code-input").value = pendingUrlCode;
+          showToast("Código detectado desde tu tarea. Haz clic en 'Cobrar'.", "success");
+          pendingUrlCode = null;
+        } else {
+          showToast("Inicia sesión o regístrate para cobrar tus monedas ganadas", "success");
+        }
+      }
+    }
+
+    async function isCodeGloballyUsed(code) {
+      const usedLocal = JSON.parse(localStorage.getItem("bm_used_codes") || "{}");
+      if (usedLocal[code]) return true;
+
+      const cloudOk = await ensureCloudReady();
+      if (!cloudOk) return false;
+
+      try {
+        const snap = await getDoc(doc(db, "artifacts", appId, "public", "data", "used_codes", code));
+        return snap.exists();
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function markCodeGloballyUsed(code, username, taskId, coins) {
+      const usedLocal = JSON.parse(localStorage.getItem("bm_used_codes") || "{}");
+      usedLocal[code] = { username, taskId, coins, timestamp: Date.now() };
+      localStorage.setItem("bm_used_codes", JSON.stringify(usedLocal));
+
+      const cloudOk = await ensureCloudReady();
+      if (!cloudOk) return;
+
+      try {
+        await setDoc(doc(db, "artifacts", appId, "public", "data", "used_codes", code), {
+          code,
+          username,
+          taskId,
+          coins,
+          timestamp: Date.now()
+        });
+      } catch (e) {
+        console.warn("No se pudo registrar código usado en la nube:", e);
+      }
+    }
+
     document.getElementById("form-claim-code").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!currentStudent || isClaimingCode) return;
+      if (isClaimingCode) return;
+      if (!currentUser) {
+        showToast("Primero inicia sesión en tu cuenta", "error");
+        return;
+      }
+
+      const rawCode = document.getElementById("reward-code-input").value.trim().toUpperCase();
+      const parts = rawCode.split("-");
+
+      if (parts[0] !== "MAT" || (parts.length !== 4 && parts.length !== 5)) {
+        showToast("Formato de código inválido. Debe empezar con MAT-...", "error");
+        return;
+      }
+
+      let taskId = "";
+      let coins = 0;
+      let nonce = "";
+      let providedSig = "";
+
+      if (parts.length === 5) {
+        [, taskId, , nonce, providedSig] = parts;
+        coins = parseInt(parts[2], 10);
+      } else {
+        [, taskId, , providedSig] = parts;
+        coins = parseInt(parts[2], 10);
+      }
+
+      if (!taskId || isNaN(coins) || coins <= 0 || !providedSig) {
+        showToast("Código corrupto o incompleto", "error");
+        return;
+      }
+
+      if (parts.length === 4 && (currentUser.claimedTasks || []).includes(taskId)) {
+        showToast(`Ya cobraste anteriormente la tarea ${taskId}`, "error");
+        return;
+      }
 
       isClaimingCode = true;
       const claimBtn = document.getElementById("btn-claim-submit");
-      const originalBtnText = claimBtn.textContent;
       claimBtn.disabled = true;
       claimBtn.textContent = "Validando...";
 
       try {
-        const rawCode = document.getElementById("reward-code-input").value.trim().toUpperCase();
-        const parts = rawCode.split("-");
-
-        if (parts.length !== 5 || parts[0] !== "MAT") {
-          showToast("Formato inválido. Usa el código completo de victoria.", "error");
-          return;
-        }
-
-        const [, taskId, coinsStr, nonce, providedSig] = parts;
-        const coins = parseInt(coinsStr, 10);
-
-        if (!taskId || isNaN(coins) || coins <= 0 || !nonce || !providedSig) {
-          showToast("El código está incompleto o es inválido.", "error");
-          return;
-        }
-
-        const expectedSig = await computeSignature(taskId, coins, nonce, providedSig.length);
+        const expectedSig = await computeSignature(taskId, coins, nonce);
         if (providedSig !== expectedSig) {
-          showToast("Firma inválida: el código fue alterado o no es auténtico.", "error");
+          showToast("Firma inválida: el código fue alterado o no es auténtico", "error");
           return;
         }
 
-        if (useLocalFallback || !db || !auth?.currentUser) {
-          const localData = getLocalDB();
-          if (localData.redeemedCodes[rawCode]) {
-            showToast("Este código único ya fue utilizado anteriormente.", "error");
-            return;
-          }
-          localData.redeemedCodes[rawCode] = { username: currentStudent.username, timestamp: Date.now() };
-          const s = localData.students[currentStudent.username];
-          s.balance = (Number(s.balance) || 0) + coins;
-          s.totalEarned = (Number(s.totalEarned) || 0) + coins;
-          if (!Array.isArray(s.claimedTasks)) s.claimedTasks = [];
-          s.claimedTasks.push(taskId);
-          saveLocalDB(localData);
-          currentStudent = s;
-          updateStudentUI();
-        } else {
-          const codeRef = doc(db, "artifacts", appId, "public", "data", "redeemed_codes", rawCode);
-          const sRef = doc(db, "artifacts", appId, "public", "data", "students", currentStudent.username);
+        const alreadyRedeemed = await isCodeGloballyUsed(rawCode);
+        if (alreadyRedeemed) {
+          showToast("Este código único ya fue cobrado anteriormente y no puede reutilizarse", "error");
+          return;
+        }
 
-          await runTransaction(db, async (tx) => {
-            const codeSnap = await tx.get(codeRef);
+        const cloudOk = await ensureCloudReady();
+        if (cloudOk && db) {
+          const usedCodeRef = doc(db, "artifacts", appId, "public", "data", "used_codes", rawCode);
+          const studentRef = doc(db, "artifacts", appId, "public", "data", "students", currentUser.username);
+
+          // Transacción atómica en Firestore: impide cualquier cobro duplicado por doble clic o concurrencia
+          await runTransaction(db, async (transaction) => {
+            const codeSnap = await transaction.get(usedCodeRef);
             if (codeSnap.exists()) {
-              throw new Error("ALREADY_REDEEMED");
+              throw new Error("CODE_ALREADY_USED");
             }
-            const sSnap = await tx.get(sRef);
-            if (!sSnap.exists()) {
+
+            const studentSnap = await transaction.get(studentRef);
+            if (!studentSnap.exists()) {
               throw new Error("STUDENT_NOT_FOUND");
             }
-            tx.set(codeRef, {
+
+            transaction.set(usedCodeRef, {
               code: rawCode,
-              username: currentStudent.username,
+              username: currentUser.username,
               taskId,
               coins,
               timestamp: Date.now()
             });
-            tx.update(sRef, {
+
+            transaction.update(studentRef, {
               balance: increment(coins),
               totalEarned: increment(coins),
               claimedTasks: arrayUnion(taskId)
             });
           });
+
+          const usedLocal = JSON.parse(localStorage.getItem("bm_used_codes") || "{}");
+          usedLocal[rawCode] = { username: currentUser.username, taskId, coins, timestamp: Date.now() };
+          localStorage.setItem("bm_used_codes", JSON.stringify(usedLocal));
+        } else {
+          await markCodeGloballyUsed(rawCode, currentUser.username, taskId, coins);
         }
 
+        currentUser.balance = (currentUser.balance || 0) + coins;
+        currentUser.totalEarned = (currentUser.totalEarned || 0) + coins;
+        if (!Array.isArray(currentUser.claimedTasks)) currentUser.claimedTasks = [];
+        if (!currentUser.claimedTasks.includes(taskId)) {
+          currentUser.claimedTasks.push(taskId);
+        }
+
+        const localUsers = JSON.parse(localStorage.getItem("bm_users") || "{}");
+        localUsers[currentUser.username] = currentUser;
+        localStorage.setItem("bm_users", JSON.stringify(localUsers));
+
         document.getElementById("reward-code-input").value = "";
-        await publishActivity(
-          currentStudent.house,
-          `${currentStudent.nombre} ${currentStudent.apellido} cobró +${coins} monedas (${taskId})`
-        );
-        showToast(`¡Código válido! Se abonaron +${coins} monedas a tu bóveda.`, "success");
+        loadStudentDashboard();
+        showToast(`¡Cobro exitoso! +${coins} monedas añadidas a tu bóveda`, "success");
       } catch (err) {
-        if (err && err.message === "ALREADY_REDEEMED") {
-          showToast("Este código único ya fue cobrado anteriormente.", "error");
+        if (err && err.message === "CODE_ALREADY_USED") {
+          showToast("Este código único ya fue cobrado anteriormente y no puede reutilizarse", "error");
         } else {
-          console.error(err);
-          showToast("Error al procesar el código. Intenta de nuevo.", "error");
+          showToast("Error al acreditar monedas. Intenta de nuevo.", "error");
         }
       } finally {
         isClaimingCode = false;
         claimBtn.disabled = false;
-        claimBtn.textContent = originalBtnText;
+        claimBtn.textContent = "Cobrar";
       }
     });
 
     // ==========================================
-    // TIENDA DE MONEDAS OFICIALES (MODAL INTERACTIVO)
+    // COMPRA DE MONEDAS OFICIALES PARA LAS CASAS
     // ==========================================
-    function refreshBuyModalCalculations() {
-      if (!currentStudent || !activeBuyCoinType) return;
-      const coinInfo = OFFICIAL_COINS[activeBuyCoinType];
-      const balance = Number(currentStudent.balance) || 0;
-      const maxQty = Math.floor(balance / coinInfo.cost);
+    let selectedBuyCoinType = null;
+    let isPurchasingCoin = false;
+
+    function updateBuyModalPreview() {
+      if (!currentUser || !selectedBuyCoinType) return;
+      const coinMeta = OFFICIAL_COINS_META[selectedBuyCoinType];
+      if (!coinMeta) return;
+
+      const balance = Number(currentUser.balance) || 0;
+      const maxAffordable = Math.floor(balance / coinMeta.cost);
       const qtyInput = document.getElementById("buy-modal-qty");
-      let qty = parseInt(qtyInput.value, 10);
-      if (isNaN(qty) || qty < 1) qty = 0;
+      const rawQty = parseInt(qtyInput.value, 10);
+      const qty = !isNaN(rawQty) && rawQty > 0 ? rawQty : 0;
 
-      const totalCost = qty * coinInfo.cost;
-      const totalPoints = qty * coinInfo.points;
+      const totalCost = qty * coinMeta.cost;
+      const totalPoints = qty * coinMeta.points;
       const remaining = balance - totalCost;
-      const canBuy = qty >= 1 && totalCost <= balance;
+      const isValid = qty >= 1 && totalCost <= balance;
 
-      document.getElementById("buy-modal-balance").textContent = balance.toLocaleString("es-MX");
-      document.getElementById("buy-modal-unit-cost").textContent = coinInfo.cost.toLocaleString("es-MX");
-      document.getElementById("buy-modal-max-label").textContent = maxQty;
-      document.getElementById("buy-modal-total-cost").textContent = `${totalCost.toLocaleString("es-MX")} monedas`;
-      document.getElementById("buy-modal-total-points").textContent = `+${totalPoints.toLocaleString("es-MX")} pts`;
+      document.getElementById("buy-modal-balance").textContent = balance;
+      document.getElementById("buy-modal-unit-cost").textContent = coinMeta.cost;
+      document.getElementById("buy-modal-max-label").textContent = maxAffordable;
+      document.getElementById("buy-modal-total-cost").textContent = `${totalCost} ${totalCost === 1 ? "moneda" : "monedas"}`;
+      document.getElementById("buy-modal-total-points").textContent = `+${totalPoints} ${totalPoints === 1 ? "pt" : "pts"}`;
 
       const remEl = document.getElementById("buy-modal-remaining");
-      if (remaining < 0) {
-        remEl.textContent = "Saldo insuficiente";
+      if (qty >= 1 && totalCost > balance) {
+        remEl.textContent = `Te faltan ${totalCost - balance} monedas`;
         remEl.className = "font-extrabold text-rose-400";
       } else {
-        remEl.textContent = `${remaining.toLocaleString("es-MX")} monedas`;
+        remEl.textContent = `${Math.max(0, remaining)} monedas`;
         remEl.className = "font-extrabold text-white";
       }
 
-      document.getElementById("btn-trigger-buy-confirm").disabled = !canBuy;
+      const buyBtn = document.getElementById("btn-trigger-buy-confirm");
+      buyBtn.disabled = !isValid;
+
+      // Ocultar confirmación previa si cambia la cantidad
+      document.getElementById("buy-modal-confirm-box").classList.add("hidden");
+      document.getElementById("buy-modal-actions").classList.remove("hidden");
+    }
+
+    function openBuyCoinModal(coinType) {
+      if (!currentUser) return;
+      const coinMeta = OFFICIAL_COINS_META[coinType];
+      if (!coinMeta) return;
+
+      selectedBuyCoinType = coinType;
+      const houseName = HOUSES_META[currentUser.house]?.name || currentUser.house.toUpperCase();
+
+      const iconBox = document.getElementById("buy-modal-icon");
+      if (coinType === "semilla") {
+        iconBox.className = "w-11 h-11 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-xl shrink-0";
+        iconBox.innerHTML = '<i class="fa-solid fa-seedling"></i>';
+      } else if (coinType === "virtud") {
+        iconBox.className = "w-11 h-11 rounded-2xl bg-blue-500/20 border border-blue-500/40 text-blue-400 flex items-center justify-center text-xl shrink-0";
+        iconBox.innerHTML = '<i class="fa-solid fa-tree"></i>';
+      } else {
+        iconBox.className = "w-11 h-11 rounded-2xl bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center text-xl shrink-0";
+        iconBox.innerHTML = '<i class="fa-solid fa-shield-halved"></i>';
+      }
+
+      document.getElementById("buy-modal-title").textContent = `Comprar ${coinMeta.label}`;
+      document.getElementById("buy-modal-subtitle").textContent = `+${coinMeta.points} ${coinMeta.points === 1 ? "punto" : "puntos"} por moneda para ${houseName}`;
+
+      const qtyInput = document.getElementById("buy-modal-qty");
+      qtyInput.value = "1";
+      updateBuyModalPreview();
+
+      document.getElementById("buy-coin-modal").classList.remove("hidden");
+      setTimeout(() => qtyInput.focus(), 50);
+    }
+
+    function closeBuyCoinModal() {
+      selectedBuyCoinType = null;
+      document.getElementById("buy-coin-modal").classList.add("hidden");
       document.getElementById("buy-modal-confirm-box").classList.add("hidden");
       document.getElementById("buy-modal-actions").classList.remove("hidden");
     }
 
     document.querySelectorAll(".btn-redeem").forEach((btn) => {
       btn.addEventListener("click", () => {
-        if (!currentStudent) return;
-        const coinType = btn.dataset.coinType;
-        const coinInfo = OFFICIAL_COINS[coinType];
-        if (!coinInfo) return;
-
-        activeBuyCoinType = coinType;
-        document.getElementById("buy-modal-title").textContent = `Comprar ${coinInfo.name}`;
-        document.getElementById("buy-modal-subtitle").textContent = `+${coinInfo.points} pt${coinInfo.points > 1 ? "s" : ""} por moneda para ${HOUSES[currentStudent.house]?.title || "tu casa"}`;
-        document.getElementById("buy-modal-qty").value = "1";
-        refreshBuyModalCalculations();
-        document.getElementById("buy-coin-modal").classList.remove("hidden");
+        if (!currentUser) return;
+        openBuyCoinModal(btn.dataset.coinType);
       });
     });
 
-    document.getElementById("buy-modal-qty").addEventListener("input", refreshBuyModalCalculations);
+    document.getElementById("buy-modal-qty").addEventListener("input", updateBuyModalPreview);
 
     document.getElementById("btn-buy-max-qty").addEventListener("click", () => {
-      if (!currentStudent || !activeBuyCoinType) return;
-      const coinInfo = OFFICIAL_COINS[activeBuyCoinType];
-      const maxQty = Math.max(1, Math.floor((Number(currentStudent.balance) || 0) / coinInfo.cost));
-      document.getElementById("buy-modal-qty").value = String(maxQty);
-      refreshBuyModalCalculations();
+      if (!currentUser || !selectedBuyCoinType) return;
+      const coinMeta = OFFICIAL_COINS_META[selectedBuyCoinType];
+      const maxAffordable = Math.max(1, Math.floor((Number(currentUser.balance) || 0) / coinMeta.cost));
+      document.getElementById("buy-modal-qty").value = String(maxAffordable);
+      updateBuyModalPreview();
     });
 
-    document.getElementById("btn-trigger-buy-confirm").addEventListener("click", () => {
-      if (!currentStudent || !activeBuyCoinType) return;
-      const coinInfo = OFFICIAL_COINS[activeBuyCoinType];
-      const qty = parseInt(document.getElementById("buy-modal-qty").value, 10) || 0;
-      const totalCost = qty * coinInfo.cost;
-      const totalPoints = qty * coinInfo.points;
-      const houseName = HOUSES[currentStudent.house]?.title || "tu Casa";
+    document.getElementById("btn-close-buy-modal").addEventListener("click", closeBuyCoinModal);
+    document.getElementById("btn-cancel-buy-modal").addEventListener("click", closeBuyCoinModal);
 
-      if (qty < 1 || totalCost > (Number(currentStudent.balance) || 0)) {
-        showToast("Saldo insuficiente para esa cantidad.", "error");
+    document.getElementById("btn-trigger-buy-confirm").addEventListener("click", () => {
+      if (!currentUser || !selectedBuyCoinType) return;
+      const coinMeta = OFFICIAL_COINS_META[selectedBuyCoinType];
+      const qty = parseInt(document.getElementById("buy-modal-qty").value, 10);
+      const balance = Number(currentUser.balance) || 0;
+
+      if (isNaN(qty) || qty < 1) {
+        showToast("Escribe una cantidad válida de al menos 1 moneda", "error");
         return;
       }
 
+      const totalCost = qty * coinMeta.cost;
+      const totalPoints = qty * coinMeta.points;
+      if (totalCost > balance) {
+        showToast(`Saldo insuficiente: necesitas ${totalCost} monedas`, "error");
+        return;
+      }
+
+      const houseName = HOUSES_META[currentUser.house]?.name || currentUser.house.toUpperCase();
       document.getElementById("buy-modal-confirm-question").textContent =
-        `¿Confirmas comprar ${qty} ${coinInfo.name}${qty > 1 ? "s" : ""} por ${totalCost.toLocaleString("es-MX")} monedas para sumar +${totalPoints.toLocaleString("es-MX")} pts a ${houseName}?`;
+        `¿Estás seguro de que quieres comprar ${qty} ${coinMeta.label} por ${totalCost} monedas para sumar +${totalPoints} pts a ${houseName}?`;
       document.getElementById("buy-modal-actions").classList.add("hidden");
       document.getElementById("buy-modal-confirm-box").classList.remove("hidden");
     });
@@ -1620,108 +1968,72 @@
       document.getElementById("buy-modal-actions").classList.remove("hidden");
     });
 
-    function closeBuyModal() {
-      activeBuyCoinType = null;
-      document.getElementById("buy-coin-modal").classList.add("hidden");
-    }
-
-    document.getElementById("btn-close-buy-modal").addEventListener("click", closeBuyModal);
-    document.getElementById("btn-cancel-buy-modal").addEventListener("click", closeBuyModal);
-
     document.getElementById("btn-execute-buy-confirm").addEventListener("click", async () => {
-      if (!currentStudent || !activeBuyCoinType || isBuyingCoin) return;
-      const coinType = activeBuyCoinType;
-      const coinInfo = OFFICIAL_COINS[coinType];
-      const qty = parseInt(document.getElementById("buy-modal-qty").value, 10) || 0;
-      const totalCost = qty * coinInfo.cost;
-      const totalPoints = qty * coinInfo.points;
-      const houseKey = currentStudent.house;
+      if (isPurchasingCoin || !currentUser || !selectedBuyCoinType) return;
 
-      if (qty < 1 || totalCost > (Number(currentStudent.balance) || 0)) {
-        showToast("Saldo insuficiente.", "error");
+      const coinType = selectedBuyCoinType;
+      const coinMeta = OFFICIAL_COINS_META[coinType];
+      const qty = parseInt(document.getElementById("buy-modal-qty").value, 10);
+      const balance = Number(currentUser.balance) || 0;
+
+      if (!coinMeta || isNaN(qty) || qty < 1) return;
+
+      const totalCost = qty * coinMeta.cost;
+      const totalPoints = qty * coinMeta.points;
+      if (totalCost > balance) {
+        showToast(`Necesitas ${totalCost} monedas para completar esta compra`, "error");
         return;
       }
 
-      isBuyingCoin = true;
-      const execBtn = document.getElementById("btn-execute-buy-confirm");
-      execBtn.disabled = true;
-      execBtn.textContent = "Procesando...";
+      isPurchasingCoin = true;
+      const confirmBtn = document.getElementById("btn-execute-buy-confirm");
+      confirmBtn.disabled = true;
+      confirmBtn.textContent = "Procesando...";
 
       try {
-        if (useLocalFallback || !db || !auth?.currentUser) {
-          const localData = getLocalDB();
-          const s = localData.students[currentStudent.username];
-          if ((Number(s.balance) || 0) < totalCost) throw new Error("INSUFFICIENT_FUNDS");
-          s.balance -= totalCost;
-          s[coinInfo.field] = (Number(s[coinInfo.field]) || 0) + qty;
-          localData.houses[houseKey] = (Number(localData.houses[houseKey]) || 0) + totalPoints;
-          localData.houses[`${houseKey}_${coinType}`] = (Number(localData.houses[`${houseKey}_${coinType}`]) || 0) + qty;
-          saveLocalDB(localData);
-          currentStudent = s;
-          housesScores = { ...localData.houses };
-          renderHousesScoreboard();
-          updateStudentUI();
-        } else {
-          const sRef = doc(db, "artifacts", appId, "public", "data", "students", currentStudent.username);
-          const hRef = doc(db, "artifacts", appId, "public", "data", "houses", "scoreboard");
+        const houseKey = currentUser.house;
+        const houseName = HOUSES_META[houseKey]?.name || houseKey.toUpperCase();
 
-          await runTransaction(db, async (tx) => {
-            const sSnap = await tx.get(sRef);
-            if (!sSnap.exists()) throw new Error("STUDENT_NOT_FOUND");
-            const currentBal = Number(sSnap.data().balance) || 0;
-            if (currentBal < totalCost) throw new Error("INSUFFICIENT_FUNDS");
+        currentUser.balance -= totalCost;
+        if (!currentUser.purchasedCoins) currentUser.purchasedCoins = { semilla: 0, virtud: 0, caballero: 0 };
+        currentUser.purchasedCoins[coinType] = (currentUser.purchasedCoins[coinType] || 0) + qty;
 
-            tx.update(sRef, {
-              balance: increment(-totalCost),
-              [coinInfo.field]: increment(qty)
-            });
-            tx.update(hRef, {
-              [houseKey]: increment(totalPoints),
-              [`${houseKey}_${coinType}`]: increment(qty)
-            });
+        const localUsers = JSON.parse(localStorage.getItem("bm_users") || "{}");
+        localUsers[currentUser.username] = currentUser;
+        localStorage.setItem("bm_users", JSON.stringify(localUsers));
+
+        const cloudOk = await ensureCloudReady();
+        if (cloudOk) {
+          const studentRef = doc(db, "artifacts", appId, "public", "data", "students", currentUser.username);
+          await updateDoc(studentRef, {
+            balance: increment(-totalCost),
+            [`purchasedCoins.${coinType}`]: increment(qty)
           });
         }
 
-        await publishActivity(
+        await adjustOfficialCoinInHouse(
           houseKey,
-          `${currentStudent.nombre} ${currentStudent.apellido} compró ${qty} ${coinInfo.name} (+${totalPoints} pts para Casa ${HOUSES[houseKey]?.name || houseKey})`
+          coinType,
+          qty,
+          `${currentUser.nombre} ${currentUser.apellido} compró ${qty} ${coinMeta.label} (+${totalPoints} pts para ${houseName})`
         );
-        closeBuyModal();
-        showToast(`¡Compra exitosa! +${totalPoints} pts sumados a tu Casa.`, "success");
+
+        closeBuyCoinModal();
+        loadStudentDashboard();
+        showToast(`¡Compraste ${qty} ${coinMeta.label}! +${totalPoints} pts para ${houseName}`, "success");
       } catch (err) {
-        console.error(err);
-        showToast("No se pudo completar la compra. Verifica tu saldo.", "error");
+        showToast("No se pudo completar la compra. Intenta de nuevo.", "error");
       } finally {
-        isBuyingCoin = false;
-        execBtn.disabled = false;
-        execBtn.textContent = "Sí, confirmar compra";
+        isPurchasingCoin = false;
+        confirmBtn.disabled = false;
+        confirmBtn.textContent = "Sí, confirmar compra";
       }
     });
 
     // ==========================================
-    // PANEL DE CONTROL DEL PROFESOR (FIREBASE AUTH)
+    // PANEL DE CONTROL DEL PROFESOR
     // ==========================================
-    function showProfessorUnlockedUI(email) {
-      document.getElementById("prof-login-box").classList.add("hidden");
-      document.getElementById("prof-content-box").classList.remove("hidden");
-      const emailSpan = document.getElementById("prof-active-email");
-      if (emailSpan) emailSpan.textContent = email || "Administrador";
-      updateProfessorHousesCounters();
-      startProfessorStudentsListener();
-    }
-
-    function showProfessorLockedUI() {
-      document.getElementById("prof-content-box").classList.add("hidden");
-      document.getElementById("prof-login-box").classList.remove("hidden");
-      document.getElementById("prof-login-box").reset();
-    }
-
     document.getElementById("btn-profesor").addEventListener("click", () => {
-      if (auth && auth.currentUser && !auth.currentUser.isAnonymous && auth.currentUser.email) {
-        showProfessorUnlockedUI(auth.currentUser.email);
-      } else {
-        showProfessorLockedUI();
-      }
       document.getElementById("professor-modal").classList.remove("hidden");
     });
 
@@ -1738,282 +2050,181 @@
 
     document.getElementById("prof-login-box").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const inputEmail = document.getElementById("prof-email-input").value.trim();
       const inputPass = document.getElementById("prof-password-input").value;
-      const submitBtn = document.getElementById("btn-prof-submit");
-
-      if (!auth) {
-        showToast("El servicio de autenticación no está disponible en modo local.", "error");
+      if (inputPass !== PROF_PASS) {
+        showToast("Contraseña de profesor incorrecta", "error");
         return;
       }
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Verificando credenciales...";
-
-      try {
-        const userCredential = await signInWithEmailAndPassword(auth, inputEmail, inputPass);
-        showProfessorUnlockedUI(userCredential.user.email);
-        showToast("Acceso docente verificado correctamente", "success");
-      } catch (err) {
-        console.warn("Error de autenticación docente:", err.code);
-        if (err.code === "auth/invalid-credential" || err.code === "auth/wrong-password" || err.code === "auth/user-not-found") {
-          showToast("Correo o contraseña de profesor incorrectos", "error");
-        } else if (err.code === "auth/too-many-requests") {
-          showToast("Demasiados intentos fallidos. Espera un momento.", "error");
-        } else {
-          showToast("No se pudo iniciar sesión. Activa Correo/Contraseña en Firebase Auth.", "error");
-        }
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Iniciar Sesión Docente";
-      }
+      document.getElementById("prof-login-box").classList.add("hidden");
+      document.getElementById("prof-content-box").classList.remove("hidden");
+      startProfessorStudentsListener();
     });
 
-    document.getElementById("btn-prof-signout").addEventListener("click", async () => {
-      try {
-        if (unsubscribeStudentsListener) {
-          unsubscribeStudentsListener();
-          unsubscribeStudentsListener = null;
-        }
-        if (auth) {
-          await signOut(auth);
-          await signInAnonymously(auth);
-        }
-        showProfessorLockedUI();
-        showToast("Panel del profesor bloqueado", "success");
-      } catch (err) {
-        showProfessorLockedUI();
-      }
-    });
-
-    // Generador Manual de Códigos (Individual y en Lote)
     document.getElementById("btn-gen-code").addEventListener("click", async () => {
       const taskId = document.getElementById("gen-task-id").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
       const coins = parseInt(document.getElementById("gen-task-coins").value, 10);
-      const qty = Math.min(500, Math.max(1, parseInt(document.getElementById("gen-task-qty").value, 10) || 1));
-
       if (!taskId || isNaN(coins) || coins <= 0) {
-        showToast("Ingresa un ID de tarea válido y una cantidad de monedas mayor a 0.", "error");
+        showToast("Ingresa un ID de tarea válido y cantidad de monedas", "error");
         return;
       }
-
-      const generatedList = [];
-      for (let i = 0; i < qty; i++) {
-        const nonce = generateUniqueNonce();
-        const sig = await computeSignature(taskId, coins, nonce, 6);
-        generatedList.push({
-          num: i + 1,
-          taskId,
-          coins,
-          code: `MAT-${taskId}-${coins}-${nonce}-${sig}`
-        });
-      }
-
-      lastGeneratedBatch = generatedList;
-
-      if (qty === 1) {
-        document.getElementById("gen-single-box").classList.remove("hidden");
-        document.getElementById("gen-batch-box").classList.add("hidden");
-        document.getElementById("gen-code-result").value = generatedList[0].code;
-        document.getElementById("btn-copy-single-code").classList.remove("hidden");
-      } else {
-        document.getElementById("gen-single-box").classList.add("hidden");
-        document.getElementById("gen-batch-box").classList.remove("hidden");
-        document.getElementById("gen-batch-summary").textContent =
-          `${qty} códigos únicos generados para "${taskId}" (${coins} monedas c/u)`;
-        document.getElementById("gen-batch-textarea").value =
-          generatedList.map((item) => `${item.num}. ${item.code}`).join("\n");
-      }
+      const nonce = generateUniqueNonce();
+      const sig = await computeSignature(taskId, coins, nonce);
+      const code = `MAT-${taskId}-${coins}-${nonce}-${sig}`;
+      document.getElementById("gen-code-result").value = code;
+      copyTextFallback(code);
+      showToast("Código único irrepetible generado y copiado", "success");
     });
 
-    document.getElementById("btn-copy-single-code").addEventListener("click", () => {
-      const code = document.getElementById("gen-code-result").value;
-      if (!code) return;
-      copyTextToClipboard(code);
-      showToast("Código copiado al portapapeles", "success");
-    });
-
-    document.getElementById("btn-copy-batch-codes").addEventListener("click", () => {
-      if (!lastGeneratedBatch.length) return;
-      const text = lastGeneratedBatch.map((item) => item.code).join("\n");
-      copyTextToClipboard(text);
-      showToast(`${lastGeneratedBatch.length} códigos copiados`, "success");
-    });
-
-    document.getElementById("btn-download-batch-txt").addEventListener("click", () => {
-      if (!lastGeneratedBatch.length) return;
-      const sample = lastGeneratedBatch[0];
-      const lines = [
-        `BANCO MATEMÁTICO - LOTE DE CÓDIGOS DE RECOMPENSA`,
-        `Tarea: ${sample.taskId} | Valor: ${sample.coins} monedas | Total: ${lastGeneratedBatch.length} códigos`,
-        `====================================================================`,
-        ...lastGeneratedBatch.map((item) => `Cupón #${String(item.num).padStart(3, "0")}  -->  ${item.code}`)
-      ];
-      const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `Codigos_${sample.taskId}_${lastGeneratedBatch.length}.txt`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    });
-
-    document.getElementById("btn-download-batch-csv").addEventListener("click", () => {
-      if (!lastGeneratedBatch.length) return;
-      const sample = lastGeneratedBatch[0];
-      const header = "Numero,Tarea,Monedas,Codigo_Canje";
-      const rows = lastGeneratedBatch.map((item) => `${item.num},"${item.taskId}",${item.coins},"${item.code}"`);
-      const csv = "\uFEFF" + [header, ...rows].join("\n");
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `Codigos_${sample.taskId}_${lastGeneratedBatch.length}.csv`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    });
-
-    // Ajuste Directo de Monedas Oficiales en Casas por el Profesor
     document.querySelectorAll(".btn-prof-house-coin").forEach((btn) => {
       btn.addEventListener("click", async () => {
         const houseKey = btn.dataset.houseKey;
         const coinType = btn.dataset.coinType;
-        const delta = parseInt(btn.dataset.delta, 10);
-        const coinInfo = OFFICIAL_COINS[coinType];
-        if (!houseKey || !coinInfo || isNaN(delta)) return;
+        const delta = parseInt(btn.dataset.delta || "1", 10);
+        const coinMeta = OFFICIAL_COINS_META[coinType];
+        const houseMeta = HOUSES_META[houseKey];
+        if (!coinMeta || !houseMeta) return;
 
-        const pointsDelta = delta * coinInfo.points;
-        const currentCount = Number(housesScores[`${houseKey}_${coinType}`]) || 0;
-        if (delta < 0 && currentCount <= 0) {
-          showToast(`Casa ${HOUSES[houseKey].name} ya tiene 0 monedas de ${coinInfo.name}.`, "error");
-          return;
-        }
-
+        btn.disabled = true;
         try {
-          if (useLocalFallback || !db || !auth?.currentUser) {
-            const localData = getLocalDB();
-            localData.houses[houseKey] = Math.max(0, (Number(localData.houses[houseKey]) || 0) + pointsDelta);
-            localData.houses[`${houseKey}_${coinType}`] = Math.max(0, (Number(localData.houses[`${houseKey}_${coinType}`]) || 0) + delta);
-            saveLocalDB(localData);
-            housesScores = { ...localData.houses };
-            renderHousesScoreboard();
-          } else {
-            const hRef = doc(db, "artifacts", appId, "public", "data", "houses", "scoreboard");
-            await runTransaction(db, async (tx) => {
-              const snap = await tx.get(hRef);
-              const data = snap.exists() ? snap.data() : {};
-              const nextPts = Math.max(0, (Number(data[houseKey]) || 0) + pointsDelta);
-              const nextCoinCount = Math.max(0, (Number(data[`${houseKey}_${coinType}`]) || 0) + delta);
-              tx.set(hRef, {
-                [houseKey]: nextPts,
-                [`${houseKey}_${coinType}`]: nextCoinCount
-              }, { merge: true });
-            });
+          const isAdding = delta > 0;
+          const logMsg = isAdding
+            ? `El profesor otorgó 1 ${coinMeta.label} (+${coinMeta.points} pts) a ${houseMeta.name}`
+            : `El profesor retiró 1 ${coinMeta.label} (-${coinMeta.points} pts) de ${houseMeta.name}`;
+
+          const changed = await adjustOfficialCoinInHouse(houseKey, coinType, delta, logMsg);
+          if (!changed) {
+            showToast(`${houseMeta.name} ya tiene 0 monedas ${coinMeta.label}`, "error");
+            return;
           }
 
-          await publishActivity(
-            houseKey,
-            `El profesor ${delta > 0 ? "asignó +1" : "restó 1"} ${coinInfo.name} (${delta > 0 ? `+${pointsDelta}` : pointsDelta} pts) a Casa ${HOUSES[houseKey].name}`
+          showToast(
+            isAdding
+              ? `+1 ${coinMeta.label} (+${coinMeta.points} pts) asignada a ${houseMeta.name}`
+              : `-1 ${coinMeta.label} (-${coinMeta.points} pts) quitada a ${houseMeta.name}`,
+            "success"
           );
-          showToast(`Casa ${HOUSES[houseKey].name} actualizada (${delta > 0 ? `+${pointsDelta}` : pointsDelta} pts).`, "success");
         } catch (err) {
-          console.error(err);
-          showToast("No se pudo actualizar la casa.", "error");
+          showToast("No se pudo actualizar la moneda en la casa", "error");
+        } finally {
+          btn.disabled = false;
         }
       });
     });
 
-    // Gestión de Alumnos en Tiempo Real
     function startProfessorStudentsListener() {
       if (unsubscribeStudentsListener) {
         unsubscribeStudentsListener();
         unsubscribeStudentsListener = null;
       }
 
-      if (useLocalFallback || !db || !auth?.currentUser) {
-        const localData = getLocalDB();
-        allStudentsCache = Object.values(localData.students || {});
-        allStudentsCache.sort((a, b) => (a.apellido || "").localeCompare(b.apellido || ""));
-        renderProfessorStudentsTable();
+      if (useLocalFallback || !db || !auth || !auth.currentUser) {
+        const usersObj = JSON.parse(localStorage.getItem("bm_users") || "{}");
+        allStudentsCache = Object.values(usersObj);
+        document.getElementById("prof-students-count").textContent = allStudentsCache.length;
+        renderStudentsTable();
         return;
       }
 
-      const studentsRef = collection(db, "artifacts", appId, "public", "data", "students");
+      const colRef = collection(db, "artifacts", appId, "public", "data", "students");
       unsubscribeStudentsListener = onSnapshot(
-        studentsRef,
+        colRef,
         (snap) => {
           const list = [];
-          snap.forEach((d) => list.push(d.data()));
-          list.sort((a, b) => (a.apellido || "").localeCompare(b.apellido || ""));
+          const freshLocalObj = {};
+          snap.forEach((docSnap) => {
+            const data = docSnap.data();
+            list.push(data);
+            freshLocalObj[docSnap.id] = data;
+          });
+          localStorage.setItem("bm_users", JSON.stringify(freshLocalObj));
           allStudentsCache = list;
-          renderProfessorStudentsTable();
+          document.getElementById("prof-students-count").textContent = allStudentsCache.length;
+          renderStudentsTable();
         },
         (err) => {
-          console.warn("Error cargando alumnos:", err);
+          console.warn("Error en listener en vivo del profesor:", err);
+          const usersObj = JSON.parse(localStorage.getItem("bm_users") || "{}");
+          allStudentsCache = Object.values(usersObj);
+          document.getElementById("prof-students-count").textContent = allStudentsCache.length;
+          renderStudentsTable();
         }
       );
     }
 
-    function renderProfessorStudentsTable() {
+    function renderStudentsTable() {
       const tbody = document.getElementById("prof-students-table");
-      const query = document.getElementById("prof-search-student").value.trim().toLowerCase();
-      const groupFilter = document.getElementById("prof-filter-group").value;
+      const searchInput = document.getElementById("prof-search-student");
+      const groupSelect = document.getElementById("prof-filter-group");
       const clearBtn = document.getElementById("prof-clear-filters");
 
-      if (query || groupFilter !== "ALL") {
-        clearBtn.classList.remove("hidden");
-      } else {
-        clearBtn.classList.add("hidden");
+      const query = (searchInput ? searchInput.value : "").trim().toLowerCase();
+      const groupFilter = groupSelect ? groupSelect.value : "ALL";
+
+      if (clearBtn) {
+        clearBtn.classList.toggle("hidden", !query && groupFilter === "ALL");
       }
 
-      const filtered = allStudentsCache.filter((s) => {
-        const sGroup = s.group || s.grupo || "";
-        const matchGroup = groupFilter === "ALL" || sGroup === groupFilter;
-        const matchQuery =
-          !query ||
-          `${s.apellido} ${s.nombre}`.toLowerCase().includes(query) ||
-          (s.username || "").toLowerCase().includes(query);
-        return matchGroup && matchQuery;
-      });
-
-      document.getElementById("prof-students-count").textContent = filtered.length;
-
-      if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="9" class="p-6 text-center text-slate-500 italic">No se encontraron alumnos con esos criterios.</td></tr>`;
+      if (!allStudentsCache || allStudentsCache.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" class="p-6 text-center text-slate-500 italic">Aún no hay alumnos registrados.</td></tr>';
         return;
       }
 
-      tbody.innerHTML = filtered.map((s) => {
-        const h = HOUSES[s.house] || HOUSES.pardo;
-        const isPassShown = revealedStudentPasswords.has(s.username);
-        const tasksCount = Array.isArray(s.claimedTasks) ? s.claimedTasks.length : 0;
+      const sorted = [...allStudentsCache].sort((a, b) => (a.apellido || "").localeCompare(b.apellido || ""));
+      const filtered = sorted.filter((st) => {
+        const stGroup = String(st.group || "").toUpperCase();
+        if (groupFilter !== "ALL" && stGroup !== groupFilter) return false;
+        if (!query) return true;
+        const apellido = String(st.apellido || "").toLowerCase();
+        const nombre = String(st.nombre || "").toLowerCase();
+        const username = String(st.username || "").toLowerCase();
+        const fullName = `${apellido} ${nombre} ${apellido}`;
+        return apellido.includes(query) || nombre.includes(query) || username.includes(query) || fullName.includes(query);
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" class="p-6 text-center text-slate-500 italic">No se encontraron alumnos con ese filtro.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((st) => {
+        const meta = HOUSES_META[st.house] || HOUSES_META.pardo;
+        const isRevealed = revealedPasswords.has(st.username);
+        const pc = st.purchasedCoins || { semilla: 0, virtud: 0, caballero: 0 };
         return `
           <tr class="hover:bg-slate-900/70">
-            <td class="p-3 font-bold text-white whitespace-nowrap">${escapeHtml(s.apellido)} ${escapeHtml(s.nombre)}</td>
-            <td class="p-3 text-slate-300 font-semibold">${escapeHtml(s.group || s.grupo || "-")}</td>
-            <td class="p-3 font-mono text-amber-300 text-xs">${escapeHtml(s.username)}</td>
-            <td class="p-3 font-mono text-slate-300 text-xs whitespace-nowrap">
-              <span>${isPassShown ? escapeHtml(s.password || "") : "••••••"}</span>
-              <button type="button" data-user="${escapeHtml(s.username)}" class="btn-toggle-pass ml-1.5 text-slate-400 hover:text-amber-400 cursor-pointer">
-                <i class="fa-solid ${isPassShown ? "fa-eye-slash" : "fa-eye"}"></i>
+            <td class="p-3 font-bold text-white whitespace-nowrap">${escapeHtml(st.apellido)} ${escapeHtml(st.nombre)}</td>
+            <td class="p-3 font-extrabold text-amber-300 text-center">${st.group ? escapeHtml(st.group) : "-"}</td>
+            <td class="p-3 font-mono text-amber-400 text-xs">${escapeHtml(st.username)}</td>
+            <td class="p-3 font-mono text-xs whitespace-nowrap">
+              <span class="text-slate-300">${isRevealed ? escapeHtml(st.pass) : "••••••"}</span>
+              <button type="button" data-user="${escapeHtml(st.username)}" class="btn-toggle-pass ml-2 text-slate-400 hover:text-white cursor-pointer" title="Ver/Ocultar contraseña">
+                <i class="fa-solid ${isRevealed ? "fa-eye-slash" : "fa-eye"}"></i>
               </button>
             </td>
-            <td class="p-3 font-extrabold ${h.colorText} whitespace-nowrap">${h.name}</td>
-            <td class="p-3 font-black text-amber-400 whitespace-nowrap">${Number(s.balance) || 0}</td>
-            <td class="p-3 text-xs whitespace-nowrap text-slate-300">
-              🌱${s.semillaCount || 0} &bull; 🌲${s.virtudCount || 0} &bull; 🛡️${s.caballeroCount || 0}
+            <td class="p-3">
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold ${meta.bg} ${meta.text} border ${meta.border}">${meta.name}</span>
             </td>
-            <td class="p-3 text-xs text-slate-400">${tasksCount}</td>
+            <td class="p-3 font-extrabold text-white">${st.balance || 0}</td>
+            <td class="p-3 text-xs text-slate-300 whitespace-nowrap">
+              <span class="text-emerald-400 font-bold" title="Semilla Cedros">S:${pc.semilla || 0}</span> &bull;
+              <span class="text-blue-400 font-bold" title="Virtud Cedros">V:${pc.virtud || 0}</span> &bull;
+              <span class="text-amber-400 font-bold" title="Caballero Cedros">C:${pc.caballero || 0}</span>
+            </td>
+            <td class="p-3 text-slate-400 text-xs">${(st.claimedTasks || []).length}</td>
             <td class="p-3 text-right whitespace-nowrap">
-              <div class="inline-flex items-center gap-1">
-                <input type="number" min="1" placeholder="Cant." id="custom-amt-${escapeHtml(s.username)}" class="w-16 px-2 py-1 rounded bg-slate-900 border border-slate-700 text-white text-xs text-center font-mono focus:border-amber-500 focus:outline-none">
-                <button type="button" data-user="${escapeHtml(s.username)}" data-sign="-1" class="btn-custom-coins px-2 py-1 rounded bg-rose-500/20 hover:bg-rose-500/40 text-rose-300 text-xs font-bold cursor-pointer">-Quitar</button>
-                <button type="button" data-user="${escapeHtml(s.username)}" data-sign="1" class="btn-custom-coins px-2 py-1 rounded bg-emerald-500/20 hover:bg-emerald-500/40 text-emerald-300 text-xs font-bold cursor-pointer">+Dar</button>
-                <button type="button" data-user="${escapeHtml(s.username)}" class="btn-delete-user ml-1 px-2 py-1 rounded bg-rose-600/25 hover:bg-rose-600 text-rose-300 hover:text-white text-xs cursor-pointer" title="Eliminar alumno">
+              <div class="inline-flex items-center justify-end gap-1">
+                <button type="button" data-user="${escapeHtml(st.username)}" data-delta="-1" class="btn-adj-coins px-2 py-1 rounded bg-rose-500/20 hover:bg-rose-500/35 text-rose-400 font-bold text-xs cursor-pointer" title="Restar 1 moneda">-1</button>
+                <button type="button" data-user="${escapeHtml(st.username)}" data-delta="1" class="btn-adj-coins px-2 py-1 rounded bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-400 font-bold text-xs cursor-pointer" title="Dar 1 moneda">+1</button>
+                <div class="inline-flex items-center bg-slate-900 border border-slate-700 rounded-lg p-0.5 ml-1">
+                  <input type="number" min="1" placeholder="Cant." data-user-input="${escapeHtml(st.username)}" class="input-custom-coins w-14 px-1.5 py-0.5 bg-transparent text-white text-xs font-mono text-center focus:outline-none" title="Escribe cantidad exacta">
+                  <button type="button" data-user="${escapeHtml(st.username)}" data-mode="sub" class="btn-custom-coins px-1.5 py-0.5 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-extrabold text-[11px] cursor-pointer" title="Quitar cantidad escrita">
+                    -Quitar
+                  </button>
+                  <button type="button" data-user="${escapeHtml(st.username)}" data-mode="add" class="btn-custom-coins ml-0.5 px-1.5 py-0.5 rounded bg-emerald-500/25 hover:bg-emerald-500/45 text-emerald-300 font-extrabold text-[11px] cursor-pointer" title="Dar cantidad escrita">
+                    +Dar
+                  </button>
+                </div>
+                <button type="button" data-user="${escapeHtml(st.username)}" class="btn-del-user ml-1 px-2 py-1 rounded bg-rose-600/25 hover:bg-rose-600/45 text-rose-300 font-bold text-xs cursor-pointer" title="Eliminar alumno">
                   <i class="fa-solid fa-trash-can"></i>
                 </button>
               </div>
@@ -2025,156 +2236,199 @@
       document.querySelectorAll(".btn-toggle-pass").forEach((btn) => {
         btn.addEventListener("click", () => {
           const u = btn.dataset.user;
-          if (revealedStudentPasswords.has(u)) revealedStudentPasswords.delete(u);
-          else revealedStudentPasswords.add(u);
-          renderProfessorStudentsTable();
+          if (revealedPasswords.has(u)) revealedPasswords.delete(u);
+          else revealedPasswords.add(u);
+          renderStudentsTable();
+        });
+      });
+
+      document.querySelectorAll(".btn-adj-coins").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const u = btn.dataset.user;
+          const delta = parseInt(btn.dataset.delta, 10);
+          await adjustStudentCoins(u, delta);
         });
       });
 
       document.querySelectorAll(".btn-custom-coins").forEach((btn) => {
         btn.addEventListener("click", async () => {
           const u = btn.dataset.user;
-          const sign = parseInt(btn.dataset.sign, 10);
-          const inputEl = document.getElementById(`custom-amt-${u}`);
-          const amount = parseInt(inputEl?.value, 10);
+          const mode = btn.dataset.mode;
+          const inputEl = document.querySelector(`.input-custom-coins[data-user-input="${CSS.escape(u)}"]`);
+          const amount = parseInt(inputEl ? inputEl.value : "", 10);
           if (isNaN(amount) || amount <= 0) {
-            showToast("Escribe una cantidad válida mayor a 0.", "error");
-            inputEl?.focus();
+            showToast("Escribe una cantidad válida mayor a 0", "error");
+            if (inputEl) inputEl.focus();
             return;
           }
-          inputEl.value = "";
-          await adjustStudentBalance(u, sign * amount);
+          const delta = mode === "sub" ? -amount : amount;
+          if (inputEl) inputEl.value = "";
+          await adjustStudentCoins(u, delta);
         });
       });
 
-      document.querySelectorAll(".btn-delete-user").forEach((btn) => {
+      document.querySelectorAll(".btn-del-user").forEach((btn) => {
         btn.addEventListener("click", () => {
           const u = btn.dataset.user;
-          const student = allStudentsCache.find((st) => st.username === u);
+          const student = allStudentsCache.find((item) => item.username === u);
           if (!student) return;
-          pendingDeleteUsername = u;
-          document.getElementById("confirm-delete-user-text").textContent =
-            `¿Eliminar permanentemente la cuenta de ${student.apellido} ${student.nombre} (${student.username})?`;
+          userPendingDeletion = student;
+          document.getElementById("confirm-reset-banner").classList.add("hidden");
+          document.getElementById("confirm-clear-activity-banner").classList.add("hidden");
+          document.getElementById("confirm-delete-user-text").textContent = `¿Eliminar permanentemente a ${student.apellido} ${student.nombre} (${student.username})?`;
           document.getElementById("confirm-delete-user-banner").classList.remove("hidden");
         });
       });
     }
 
-    async function adjustStudentBalance(username, delta) {
-      const student = allStudentsCache.find((s) => s.username === username);
-      if (!student) return;
-
-      try {
-        if (useLocalFallback || !db || !auth?.currentUser) {
-          const localData = getLocalDB();
-          const s = localData.students[username];
-          if (!s) return;
-          s.balance = Math.max(0, (Number(s.balance) || 0) + delta);
-          if (delta > 0) s.totalEarned = (Number(s.totalEarned) || 0) + delta;
-          saveLocalDB(localData);
-          allStudentsCache = Object.values(localData.students);
-          renderProfessorStudentsTable();
-        } else {
-          const sRef = doc(db, "artifacts", appId, "public", "data", "students", username);
-          await runTransaction(db, async (tx) => {
-            const snap = await tx.get(sRef);
-            if (!snap.exists()) return;
-            const cur = Number(snap.data().balance) || 0;
-            const next = Math.max(0, cur + delta);
-            const updates = { balance: next };
-            if (delta > 0) updates.totalEarned = increment(delta);
-            tx.update(sRef, updates);
-          });
-        }
-
-        await publishActivity(
-          student.house,
-          `El profesor ${delta > 0 ? `asignó +${delta}` : `restó ${Math.abs(delta)}`} monedas a ${student.nombre} ${student.apellido}`
-        );
-        showToast(`Saldo de ${student.nombre} actualizado (${delta > 0 ? `+${delta}` : delta})`, "success");
-      } catch (err) {
-        console.error(err);
-        showToast("Error al actualizar el saldo del alumno.", "error");
-      }
-    }
-
-    document.getElementById("prof-search-student").addEventListener("input", renderProfessorStudentsTable);
-    document.getElementById("prof-filter-group").addEventListener("change", renderProfessorStudentsTable);
+    document.getElementById("prof-search-student").addEventListener("input", renderStudentsTable);
+    document.getElementById("prof-filter-group").addEventListener("change", renderStudentsTable);
     document.getElementById("prof-clear-filters").addEventListener("click", () => {
       document.getElementById("prof-search-student").value = "";
       document.getElementById("prof-filter-group").value = "ALL";
-      renderProfessorStudentsTable();
+      renderStudentsTable();
     });
 
-    // Confirmar Eliminar Alumno
+    async function deleteStudentAccount(username) {
+      const target = allStudentsCache.find((s) => s.username === username);
+      const localUsers = JSON.parse(localStorage.getItem("bm_users") || "{}");
+      delete localUsers[username];
+      localStorage.setItem("bm_users", JSON.stringify(localUsers));
+
+      const cloudOk = await ensureCloudReady();
+      if (cloudOk) {
+        await deleteDoc(doc(db, "artifacts", appId, "public", "data", "students", username));
+      }
+
+      if (currentUser && currentUser.username === username) {
+        currentUser = null;
+        localStorage.removeItem("bm_session");
+        document.getElementById("auth-section").classList.remove("hidden");
+        document.getElementById("student-profile-card").classList.add("hidden");
+        document.getElementById("student-dashboard").classList.add("hidden");
+        document.getElementById("claim-code-card").classList.add("hidden");
+        document.getElementById("btn-logout").classList.add("hidden");
+        syncActivityLayout(false);
+      }
+
+      allStudentsCache = allStudentsCache.filter((s) => s.username !== username);
+      document.getElementById("prof-students-count").textContent = allStudentsCache.length;
+      renderStudentsTable();
+      renderHouses();
+      showToast(`Alumno ${target ? `${target.nombre} ${target.apellido}` : username} eliminado`, "success");
+    }
+
     document.getElementById("btn-cancel-delete-user").addEventListener("click", () => {
-      pendingDeleteUsername = null;
+      userPendingDeletion = null;
       document.getElementById("confirm-delete-user-banner").classList.add("hidden");
     });
 
     document.getElementById("btn-confirm-delete-user").addEventListener("click", async () => {
-      if (!pendingDeleteUsername) return;
-      const target = pendingDeleteUsername;
-      pendingDeleteUsername = null;
+      if (!userPendingDeletion) return;
+      const usernameToDelete = userPendingDeletion.username;
+      userPendingDeletion = null;
       document.getElementById("confirm-delete-user-banner").classList.add("hidden");
-
       try {
-        if (useLocalFallback || !db || !auth?.currentUser) {
-          const localData = getLocalDB();
-          delete localData.students[target];
-          saveLocalDB(localData);
-          allStudentsCache = Object.values(localData.students);
-          renderProfessorStudentsTable();
-        } else {
-          await deleteDoc(doc(db, "artifacts", appId, "public", "data", "students", target));
-        }
-        showToast(`Cuenta ${target} eliminada`, "success");
+        await deleteStudentAccount(usernameToDelete);
       } catch (err) {
-        console.error(err);
-        showToast("No se pudo eliminar la cuenta (revisa permisos).", "error");
+        showToast("No se pudo eliminar al alumno. Revisa permisos en Firebase.", "error");
       }
     });
 
-    // Reiniciar Puntos de Casas
-    document.getElementById("btn-ask-reset-houses").addEventListener("click", () => {
-      document.getElementById("confirm-clear-activity-banner").classList.add("hidden");
-      document.getElementById("confirm-reset-banner").classList.remove("hidden");
-    });
+    async function adjustStudentCoins(username, delta) {
+      const idx = allStudentsCache.findIndex((s) => s.username === username);
+      if (idx === -1) return;
 
-    document.getElementById("btn-cancel-reset").addEventListener("click", () => {
-      document.getElementById("confirm-reset-banner").classList.add("hidden");
-    });
+      const currentBal = allStudentsCache[idx].balance || 0;
+      const newBal = Math.max(0, currentBal + delta);
+      const actualDelta = newBal - currentBal;
+      allStudentsCache[idx].balance = newBal;
 
-    document.getElementById("btn-confirm-reset").addEventListener("click", async () => {
-      document.getElementById("confirm-reset-banner").classList.add("hidden");
-      const zeroPayload = {
-        pardo: 0, polar: 0, kodiak: 0, grizzlie: 0,
-        pardo_semilla: 0, pardo_virtud: 0, pardo_caballero: 0,
-        polar_semilla: 0, polar_virtud: 0, polar_caballero: 0,
-        kodiak_semilla: 0, kodiak_virtud: 0, kodiak_caballero: 0,
-        grizzlie_semilla: 0, grizzlie_virtud: 0, grizzlie_caballero: 0
-      };
-      try {
-        if (useLocalFallback || !db || !auth?.currentUser) {
-          const localData = getLocalDB();
-          localData.houses = zeroPayload;
-          saveLocalDB(localData);
-          housesScores = zeroPayload;
-          renderHousesScoreboard();
-        } else {
-          await setDoc(doc(db, "artifacts", appId, "public", "data", "houses", "scoreboard"), zeroPayload);
-        }
-        await publishActivity("pardo", "El profesor reinició el marcador de las 4 Casas a 0 puntos");
-        showToast("Marcador de las 4 casas reiniciado a 0", "success");
-      } catch (err) {
-        console.error(err);
-        showToast("Error al reiniciar puntos", "error");
+      const localUsers = JSON.parse(localStorage.getItem("bm_users") || "{}");
+      if (localUsers[username]) {
+        localUsers[username].balance = newBal;
+        localStorage.setItem("bm_users", JSON.stringify(localUsers));
       }
+
+      const cloudOk = await ensureCloudReady();
+      if (cloudOk) {
+        const studentRef = doc(db, "artifacts", appId, "public", "data", "students", username);
+        await updateDoc(studentRef, { balance: newBal });
+      }
+
+      if (actualDelta !== 0) {
+        const st = allStudentsCache[idx];
+        const houseKey = HOUSES_META[st.house] ? st.house : "pardo";
+        const houseName = HOUSES_META[houseKey].name;
+        const msg = actualDelta > 0
+          ? `El profesor asignó +${actualDelta} ${actualDelta === 1 ? "moneda" : "monedas"} a ${st.nombre} ${st.apellido} (${houseName})`
+          : `El profesor restó ${Math.abs(actualDelta)} ${Math.abs(actualDelta) === 1 ? "moneda" : "monedas"} a ${st.nombre} ${st.apellido} (${houseName})`;
+        await logBankActivity(houseKey, msg);
+      }
+
+      if (currentUser && currentUser.username === username) {
+        currentUser.balance = newBal;
+        loadStudentDashboard();
+      }
+
+      renderStudentsTable();
+      showToast(`Saldo de ${username} actualizado (${delta > 0 ? "+" : ""}${delta})`, "success");
+    }
+
+    document.getElementById("btn-export-csv").addEventListener("click", () => {
+      if (!allStudentsCache || allStudentsCache.length === 0) {
+        showToast("No hay alumnos registrados para exportar", "error");
+        return;
+      }
+
+      const headers = [
+        "Apellido",
+        "Nombre",
+        "Grupo",
+        "Usuario",
+        "Contrasena",
+        "Casa",
+        "Saldo_Disponible",
+        "Total_Ganado",
+        "Semilla_Cedros",
+        "Virtud_Cedros",
+        "Caballero_Cedros",
+        "Tareas_Cobradas"
+      ];
+      const rows = allStudentsCache.map((st) => {
+        const pc = st.purchasedCoins || { semilla: 0, virtud: 0, caballero: 0 };
+        return [
+          `"${(st.apellido || "").replace(/"/g, '""')}"`,
+          `"${(st.nombre || "").replace(/"/g, '""')}"`,
+          `"${(st.group || "").replace(/"/g, '""')}"`,
+          `"${(st.username || "").replace(/"/g, '""')}"`,
+          `"${(st.pass || "").replace(/"/g, '""')}"`,
+          `"${(st.house || "").toUpperCase()}"`,
+          st.balance || 0,
+          st.totalEarned || 0,
+          pc.semilla || 0,
+          pc.virtud || 0,
+          pc.caballero || 0,
+          `"${(st.claimedTasks || []).join(", ")}"`
+        ];
+      });
+
+      const csvContent = "\uFEFF" + [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Banco_Matematico_Respaldo_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Archivo CSV descargado correctamente", "success");
     });
 
-    // Limpiar Historial
     document.getElementById("btn-ask-clear-activity").addEventListener("click", () => {
       document.getElementById("confirm-reset-banner").classList.add("hidden");
+      document.getElementById("confirm-delete-user-banner").classList.add("hidden");
       document.getElementById("confirm-clear-activity-banner").classList.remove("hidden");
     });
 
@@ -2185,58 +2439,54 @@
     document.getElementById("btn-confirm-clear-activity").addEventListener("click", async () => {
       document.getElementById("confirm-clear-activity-banner").classList.add("hidden");
       try {
-        const localData = getLocalDB();
-        localData.activity = [];
-        saveLocalDB(localData);
+        localStorage.setItem("bm_activity", "[]");
         renderRecentActivity([]);
 
-        if (!useLocalFallback && db && auth?.currentUser) {
-          const snap = await getDocs(collection(db, "artifacts", appId, "public", "data", "activity"));
-          const promises = [];
-          snap.forEach((d) => promises.push(deleteDoc(doc(db, "artifacts", appId, "public", "data", "activity", d.id))));
-          await Promise.all(promises);
+        const cloudOk = await ensureCloudReady();
+        if (cloudOk && db) {
+          const actSnap = await getDocs(collection(db, "artifacts", appId, "public", "data", "activity"));
+          const deletions = [];
+          actSnap.forEach((docItem) => {
+            deletions.push(deleteDoc(doc(db, "artifacts", appId, "public", "data", "activity", docItem.id)));
+          });
+          await Promise.all(deletions);
         }
-        showToast("Historial de actividad limpiado", "success");
+
+        showToast("Historial de actividad reciente limpiado por completo", "success");
       } catch (err) {
-        console.error(err);
-        showToast("Error al limpiar historial", "error");
+        console.error("Error limpiando historial:", err);
+        showToast("No se pudo limpiar el historial en la nube. Revisa permisos en Firebase.", "error");
       }
     });
 
-    // Descargar CSV
-    document.getElementById("btn-export-csv").addEventListener("click", () => {
-      if (!allStudentsCache.length) {
-        showToast("No hay alumnos registrados para exportar.", "error");
-        return;
-      }
-      const headers = ["Apellido", "Nombre", "Grupo", "Usuario", "Casa", "Saldo_Monedas", "Semillas", "Virtudes", "Caballeros", "Tareas_Cobradas"];
-      const rows = allStudentsCache.map((s) => [
-        `"${(s.apellido || "").replace(/"/g, '""')}"`,
-        `"${(s.nombre || "").replace(/"/g, '""')}"`,
-        `"${(s.group || s.grupo || "").replace(/"/g, '""')}"`,
-        `"${(s.username || "").replace(/"/g, '""')}"`,
-        `"${(s.house || "").toUpperCase()}"`,
-        Number(s.balance) || 0,
-        Number(s.semillaCount) || 0,
-        Number(s.virtudCount) || 0,
-        Number(s.caballeroCount) || 0,
-        `"${(Array.isArray(s.claimedTasks) ? s.claimedTasks.join(", ") : "").replace(/"/g, '""')}"`
-      ].join(","));
-
-      const csv = "\uFEFF" + [headers.join(","), ...rows].join("\n");
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `Banco_Matematico_${new Date().toISOString().slice(0, 10)}.csv`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast("Archivo CSV descargado", "success");
+    document.getElementById("btn-ask-reset-houses").addEventListener("click", () => {
+      document.getElementById("confirm-clear-activity-banner").classList.add("hidden");
+      document.getElementById("confirm-delete-user-banner").classList.add("hidden");
+      document.getElementById("confirm-reset-banner").classList.remove("hidden");
     });
 
-    // Iniciar aplicación
+    document.getElementById("btn-cancel-reset").addEventListener("click", () => {
+      document.getElementById("confirm-reset-banner").classList.add("hidden");
+    });
+
+    document.getElementById("btn-confirm-reset").addEventListener("click", async () => {
+      housesData = createDefaultHousesState();
+      localStorage.setItem("bm_houses", JSON.stringify(housesData));
+      renderHouses();
+
+      const cloudOk = await ensureCloudReady();
+      if (cloudOk) {
+        const housesRef = doc(db, "artifacts", appId, "public", "data", "houses", "scores");
+        await setDoc(housesRef, housesData);
+      }
+
+      await logBankActivity("pardo", "El profesor reinició el marcador de las 4 casas a 0 puntos");
+
+      document.getElementById("confirm-reset-banner").classList.add("hidden");
+      showToast("Marcador de las 4 casas reiniciado a 0", "success");
+    });
+
+    // Arrancar aplicación
     initApp();
   </script>
 </body>
