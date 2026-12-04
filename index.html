@@ -357,6 +357,88 @@
     </div>
   </div>
 
+  <!-- Modal de Compra de Monedas Oficiales -->
+  <div id="buy-coin-modal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-md w-full p-6 space-y-5 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3.5">
+        <div class="flex items-center gap-3">
+          <div id="buy-modal-icon" class="w-11 h-11 rounded-2xl bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center text-xl shrink-0">
+            <i class="fa-solid fa-coins"></i>
+          </div>
+          <div>
+            <h3 id="buy-modal-title" class="text-lg font-black text-white leading-tight">Comprar Moneda Oficial</h3>
+            <p id="buy-modal-subtitle" class="text-xs text-slate-400">Canje directo para tu Casa</p>
+          </div>
+        </div>
+        <button type="button" id="btn-close-buy-modal" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Resumen de Saldo y Costo Unitario -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3.5">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Tu Saldo Actual</p>
+          <p class="text-lg sm:text-xl font-black text-amber-400 mt-0.5"><span id="buy-modal-balance">0</span> <span class="text-xs font-bold text-amber-300">mon.</span></p>
+        </div>
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3.5">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Costo Unitario</p>
+          <p class="text-lg sm:text-xl font-black text-white mt-0.5"><span id="buy-modal-unit-cost">0</span> <span class="text-xs font-bold text-slate-400">mon.</span></p>
+        </div>
+      </div>
+
+      <!-- Selector de Cantidad -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <label for="buy-modal-qty" class="block text-xs font-bold uppercase tracking-wider text-slate-300">¿Cuántas deseas comprar?</label>
+          <button type="button" id="btn-buy-max-qty" class="text-[11px] font-extrabold text-amber-400 hover:text-amber-300 cursor-pointer">
+            Máximo posible (<span id="buy-modal-max-label">0</span>)
+          </button>
+        </div>
+        <input type="number" id="buy-modal-qty" min="1" step="1" value="1" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono font-black text-lg text-center focus:border-amber-500 focus:outline-none">
+      </div>
+
+      <!-- Desglose del Total -->
+      <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 space-y-2 text-xs sm:text-sm">
+        <div class="flex items-center justify-between">
+          <span class="text-slate-400">Total a descontar de tu bóveda:</span>
+          <span id="buy-modal-total-cost" class="font-black text-amber-400">0 monedas</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-slate-400">Puntos que sumará a tu Casa:</span>
+          <span id="buy-modal-total-points" class="font-black text-emerald-400">+0 pts</span>
+        </div>
+        <div class="flex items-center justify-between pt-2 border-t border-slate-800/80">
+          <span class="text-slate-400">Saldo restante tras la compra:</span>
+          <span id="buy-modal-remaining" class="font-extrabold text-white">0 monedas</span>
+        </div>
+      </div>
+
+      <!-- Pregunta de Confirmación (Paso 2 dentro del panel) -->
+      <div id="buy-modal-confirm-box" class="hidden bg-amber-950/50 border border-amber-500/50 rounded-2xl p-4 space-y-3">
+        <p id="buy-modal-confirm-question" class="text-xs sm:text-sm text-amber-100 font-bold leading-snug"></p>
+        <div class="flex gap-2.5">
+          <button type="button" id="btn-cancel-buy-confirm" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs cursor-pointer">
+            Volver
+          </button>
+          <button type="button" id="btn-execute-buy-confirm" class="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs cursor-pointer shadow-lg shadow-emerald-500/20">
+            Sí, confirmar compra
+          </button>
+        </div>
+      </div>
+
+      <!-- Botón Inicial Comprar -->
+      <div id="buy-modal-actions" class="flex gap-3">
+        <button type="button" id="btn-cancel-buy-modal" class="flex-1 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs sm:text-sm transition cursor-pointer">
+          Cancelar
+        </button>
+        <button type="button" id="btn-trigger-buy-confirm" class="flex-1 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-50 disabled:cursor-not-allowed text-slate-950 font-black text-xs sm:text-sm transition shadow-lg shadow-amber-500/20 cursor-pointer">
+          Comprar
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal Panel de Control del Profesor -->
   <div id="professor-modal" class="hidden fixed inset-0 bg-slate-950/90 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-5xl w-full p-6 space-y-6 my-8 shadow-2xl">
@@ -1756,54 +1838,196 @@
     // ==========================================
     // COMPRA DE MONEDAS OFICIALES PARA LAS CASAS
     // ==========================================
+    let selectedBuyCoinType = null;
+    let isPurchasingCoin = false;
+
+    function updateBuyModalPreview() {
+      if (!currentUser || !selectedBuyCoinType) return;
+      const coinMeta = OFFICIAL_COINS_META[selectedBuyCoinType];
+      if (!coinMeta) return;
+
+      const balance = Number(currentUser.balance) || 0;
+      const maxAffordable = Math.floor(balance / coinMeta.cost);
+      const qtyInput = document.getElementById("buy-modal-qty");
+      const rawQty = parseInt(qtyInput.value, 10);
+      const qty = !isNaN(rawQty) && rawQty > 0 ? rawQty : 0;
+
+      const totalCost = qty * coinMeta.cost;
+      const totalPoints = qty * coinMeta.points;
+      const remaining = balance - totalCost;
+      const isValid = qty >= 1 && totalCost <= balance;
+
+      document.getElementById("buy-modal-balance").textContent = balance;
+      document.getElementById("buy-modal-unit-cost").textContent = coinMeta.cost;
+      document.getElementById("buy-modal-max-label").textContent = maxAffordable;
+      document.getElementById("buy-modal-total-cost").textContent = `${totalCost} ${totalCost === 1 ? "moneda" : "monedas"}`;
+      document.getElementById("buy-modal-total-points").textContent = `+${totalPoints} ${totalPoints === 1 ? "pt" : "pts"}`;
+
+      const remEl = document.getElementById("buy-modal-remaining");
+      if (qty >= 1 && totalCost > balance) {
+        remEl.textContent = `Te faltan ${totalCost - balance} monedas`;
+        remEl.className = "font-extrabold text-rose-400";
+      } else {
+        remEl.textContent = `${Math.max(0, remaining)} monedas`;
+        remEl.className = "font-extrabold text-white";
+      }
+
+      const buyBtn = document.getElementById("btn-trigger-buy-confirm");
+      buyBtn.disabled = !isValid;
+
+      // Ocultar confirmación previa si cambia la cantidad
+      document.getElementById("buy-modal-confirm-box").classList.add("hidden");
+      document.getElementById("buy-modal-actions").classList.remove("hidden");
+    }
+
+    function openBuyCoinModal(coinType) {
+      if (!currentUser) return;
+      const coinMeta = OFFICIAL_COINS_META[coinType];
+      if (!coinMeta) return;
+
+      selectedBuyCoinType = coinType;
+      const houseName = HOUSES_META[currentUser.house]?.name || currentUser.house.toUpperCase();
+
+      const iconBox = document.getElementById("buy-modal-icon");
+      if (coinType === "semilla") {
+        iconBox.className = "w-11 h-11 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-xl shrink-0";
+        iconBox.innerHTML = '<i class="fa-solid fa-seedling"></i>';
+      } else if (coinType === "virtud") {
+        iconBox.className = "w-11 h-11 rounded-2xl bg-blue-500/20 border border-blue-500/40 text-blue-400 flex items-center justify-center text-xl shrink-0";
+        iconBox.innerHTML = '<i class="fa-solid fa-tree"></i>';
+      } else {
+        iconBox.className = "w-11 h-11 rounded-2xl bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center text-xl shrink-0";
+        iconBox.innerHTML = '<i class="fa-solid fa-shield-halved"></i>';
+      }
+
+      document.getElementById("buy-modal-title").textContent = `Comprar ${coinMeta.label}`;
+      document.getElementById("buy-modal-subtitle").textContent = `+${coinMeta.points} ${coinMeta.points === 1 ? "punto" : "puntos"} por moneda para ${houseName}`;
+
+      const qtyInput = document.getElementById("buy-modal-qty");
+      qtyInput.value = "1";
+      updateBuyModalPreview();
+
+      document.getElementById("buy-coin-modal").classList.remove("hidden");
+      setTimeout(() => qtyInput.focus(), 50);
+    }
+
+    function closeBuyCoinModal() {
+      selectedBuyCoinType = null;
+      document.getElementById("buy-coin-modal").classList.add("hidden");
+      document.getElementById("buy-modal-confirm-box").classList.add("hidden");
+      document.getElementById("buy-modal-actions").classList.remove("hidden");
+    }
+
     document.querySelectorAll(".btn-redeem").forEach((btn) => {
-      btn.addEventListener("click", async () => {
+      btn.addEventListener("click", () => {
         if (!currentUser) return;
-        const coinType = btn.dataset.coinType;
-        const coinMeta = OFFICIAL_COINS_META[coinType];
-        if (!coinMeta) return;
-
-        if ((currentUser.balance || 0) < coinMeta.cost) {
-          showToast(`Necesitas ${coinMeta.cost} monedas para comprar una ${coinMeta.label}`, "error");
-          return;
-        }
-
-        btn.disabled = true;
-        try {
-          const houseKey = currentUser.house;
-          const houseName = HOUSES_META[houseKey]?.name || houseKey.toUpperCase();
-
-          currentUser.balance -= coinMeta.cost;
-          if (!currentUser.purchasedCoins) currentUser.purchasedCoins = { semilla: 0, virtud: 0, caballero: 0 };
-          currentUser.purchasedCoins[coinType] = (currentUser.purchasedCoins[coinType] || 0) + 1;
-
-          const localUsers = JSON.parse(localStorage.getItem("bm_users") || "{}");
-          localUsers[currentUser.username] = currentUser;
-          localStorage.setItem("bm_users", JSON.stringify(localUsers));
-
-          const cloudOk = await ensureCloudReady();
-          if (cloudOk) {
-            const studentRef = doc(db, "artifacts", appId, "public", "data", "students", currentUser.username);
-            await updateDoc(studentRef, {
-              balance: increment(-coinMeta.cost),
-              [`purchasedCoins.${coinType}`]: increment(1)
-            });
-          }
-
-          await awardOfficialCoinToHouse(
-            houseKey,
-            coinType,
-            `${currentUser.nombre} ${currentUser.apellido} compró 1 ${coinMeta.label} (+${coinMeta.points} pts para ${houseName})`
-          );
-
-          loadStudentDashboard();
-          showToast(`¡Compraste 1 ${coinMeta.label}! +${coinMeta.points} pts para ${houseName}`, "success");
-        } catch (err) {
-          showToast("No se pudo completar el canje. Intenta de nuevo.", "error");
-        } finally {
-          btn.disabled = false;
-        }
+        openBuyCoinModal(btn.dataset.coinType);
       });
+    });
+
+    document.getElementById("buy-modal-qty").addEventListener("input", updateBuyModalPreview);
+
+    document.getElementById("btn-buy-max-qty").addEventListener("click", () => {
+      if (!currentUser || !selectedBuyCoinType) return;
+      const coinMeta = OFFICIAL_COINS_META[selectedBuyCoinType];
+      const maxAffordable = Math.max(1, Math.floor((Number(currentUser.balance) || 0) / coinMeta.cost));
+      document.getElementById("buy-modal-qty").value = String(maxAffordable);
+      updateBuyModalPreview();
+    });
+
+    document.getElementById("btn-close-buy-modal").addEventListener("click", closeBuyCoinModal);
+    document.getElementById("btn-cancel-buy-modal").addEventListener("click", closeBuyCoinModal);
+
+    document.getElementById("btn-trigger-buy-confirm").addEventListener("click", () => {
+      if (!currentUser || !selectedBuyCoinType) return;
+      const coinMeta = OFFICIAL_COINS_META[selectedBuyCoinType];
+      const qty = parseInt(document.getElementById("buy-modal-qty").value, 10);
+      const balance = Number(currentUser.balance) || 0;
+
+      if (isNaN(qty) || qty < 1) {
+        showToast("Escribe una cantidad válida de al menos 1 moneda", "error");
+        return;
+      }
+
+      const totalCost = qty * coinMeta.cost;
+      const totalPoints = qty * coinMeta.points;
+      if (totalCost > balance) {
+        showToast(`Saldo insuficiente: necesitas ${totalCost} monedas`, "error");
+        return;
+      }
+
+      const houseName = HOUSES_META[currentUser.house]?.name || currentUser.house.toUpperCase();
+      document.getElementById("buy-modal-confirm-question").textContent =
+        `¿Estás seguro de que quieres comprar ${qty} ${coinMeta.label} por ${totalCost} monedas para sumar +${totalPoints} pts a ${houseName}?`;
+      document.getElementById("buy-modal-actions").classList.add("hidden");
+      document.getElementById("buy-modal-confirm-box").classList.remove("hidden");
+    });
+
+    document.getElementById("btn-cancel-buy-confirm").addEventListener("click", () => {
+      document.getElementById("buy-modal-confirm-box").classList.add("hidden");
+      document.getElementById("buy-modal-actions").classList.remove("hidden");
+    });
+
+    document.getElementById("btn-execute-buy-confirm").addEventListener("click", async () => {
+      if (isPurchasingCoin || !currentUser || !selectedBuyCoinType) return;
+
+      const coinType = selectedBuyCoinType;
+      const coinMeta = OFFICIAL_COINS_META[coinType];
+      const qty = parseInt(document.getElementById("buy-modal-qty").value, 10);
+      const balance = Number(currentUser.balance) || 0;
+
+      if (!coinMeta || isNaN(qty) || qty < 1) return;
+
+      const totalCost = qty * coinMeta.cost;
+      const totalPoints = qty * coinMeta.points;
+      if (totalCost > balance) {
+        showToast(`Necesitas ${totalCost} monedas para completar esta compra`, "error");
+        return;
+      }
+
+      isPurchasingCoin = true;
+      const confirmBtn = document.getElementById("btn-execute-buy-confirm");
+      confirmBtn.disabled = true;
+      confirmBtn.textContent = "Procesando...";
+
+      try {
+        const houseKey = currentUser.house;
+        const houseName = HOUSES_META[houseKey]?.name || houseKey.toUpperCase();
+
+        currentUser.balance -= totalCost;
+        if (!currentUser.purchasedCoins) currentUser.purchasedCoins = { semilla: 0, virtud: 0, caballero: 0 };
+        currentUser.purchasedCoins[coinType] = (currentUser.purchasedCoins[coinType] || 0) + qty;
+
+        const localUsers = JSON.parse(localStorage.getItem("bm_users") || "{}");
+        localUsers[currentUser.username] = currentUser;
+        localStorage.setItem("bm_users", JSON.stringify(localUsers));
+
+        const cloudOk = await ensureCloudReady();
+        if (cloudOk) {
+          const studentRef = doc(db, "artifacts", appId, "public", "data", "students", currentUser.username);
+          await updateDoc(studentRef, {
+            balance: increment(-totalCost),
+            [`purchasedCoins.${coinType}`]: increment(qty)
+          });
+        }
+
+        await adjustOfficialCoinInHouse(
+          houseKey,
+          coinType,
+          qty,
+          `${currentUser.nombre} ${currentUser.apellido} compró ${qty} ${coinMeta.label} (+${totalPoints} pts para ${houseName})`
+        );
+
+        closeBuyCoinModal();
+        loadStudentDashboard();
+        showToast(`¡Compraste ${qty} ${coinMeta.label}! +${totalPoints} pts para ${houseName}`, "success");
+      } catch (err) {
+        showToast("No se pudo completar la compra. Intenta de nuevo.", "error");
+      } finally {
+        isPurchasingCoin = false;
+        confirmBtn.disabled = false;
+        confirmBtn.textContent = "Sí, confirmar compra";
+      }
     });
 
     // ==========================================
