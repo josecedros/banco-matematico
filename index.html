@@ -400,100 +400,148 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h4 class="font-extrabold text-xs text-amber-400 uppercase tracking-wider flex items-center gap-2">
               <i class="fa-solid fa-trophy"></i>
-              <span>Asignar Monedas Oficiales Directamente a una Casa</span>
+              <span>Ajustar Monedas Oficiales Directamente en una Casa</span>
             </h4>
-            <span class="text-[11px] text-slate-400">Suma al marcador en vivo</span>
+            <span class="text-[11px] text-slate-400">Suma o resta al marcador en vivo</span>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <!-- Casa Pardo -->
-            <div class="bg-amber-950/30 border border-amber-700/50 rounded-xl p-3 space-y-2.5">
+            <div class="bg-amber-950/30 border border-amber-700/50 rounded-xl p-3 space-y-2">
               <div class="flex items-center justify-between">
                 <span class="font-extrabold text-xs text-amber-400 flex items-center gap-1.5">
                   <i class="fa-solid fa-paw"></i> PARDO
                 </span>
                 <span id="prof-house-pts-pardo" class="text-xs font-black text-white">0 pts</span>
               </div>
-              <div class="grid grid-cols-3 gap-1.5">
-                <button type="button" data-house-key="pardo" data-coin-type="semilla" class="btn-prof-house-coin py-1.5 px-1 rounded-lg bg-emerald-600/25 hover:bg-emerald-600/40 border border-emerald-500/40 text-emerald-300 font-extrabold text-[11px] cursor-pointer transition" title="+1 Semilla Cedros (+1 pt)">
-                  +1 Sem
-                </button>
-                <button type="button" data-house-key="pardo" data-coin-type="virtud" class="btn-prof-house-coin py-1.5 px-1 rounded-lg bg-blue-600/25 hover:bg-blue-600/40 border border-blue-500/40 text-blue-300 font-extrabold text-[11px] cursor-pointer transition" title="+1 Virtud Cedros (+50 pts)">
-                  +1 Vir
-                </button>
-                <button type="button" data-house-key="pardo" data-coin-type="caballero" class="btn-prof-house-coin py-1.5 px-1 rounded-lg bg-amber-600/25 hover:bg-amber-600/40 border border-amber-500/40 text-amber-300 font-extrabold text-[11px] cursor-pointer transition" title="+1 Caballero Cedros (+150 pts)">
-                  +1 Cab
-                </button>
+              <div class="space-y-1.5 text-[11px]">
+                <div class="flex items-center justify-between bg-emerald-950/40 border border-emerald-500/30 rounded-lg px-2 py-1">
+                  <span class="font-bold text-emerald-300">Semilla <span id="prof-house-pardo-semilla" class="text-white">(0)</span></span>
+                  <div class="flex items-center gap-1">
+                    <button type="button" data-house-key="pardo" data-coin-type="semilla" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer" title="Quitar 1 Semilla (-1 pt)">-1</button>
+                    <button type="button" data-house-key="pardo" data-coin-type="semilla" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-emerald-500/25 hover:bg-emerald-500/45 text-emerald-300 font-black cursor-pointer" title="Dar 1 Semilla (+1 pt)">+1</button>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between bg-blue-950/40 border border-blue-500/30 rounded-lg px-2 py-1">
+                  <span class="font-bold text-blue-300">Virtud <span id="prof-house-pardo-virtud" class="text-white">(0)</span></span>
+                  <div class="flex items-center gap-1">
+                    <button type="button" data-house-key="pardo" data-coin-type="virtud" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer" title="Quitar 1 Virtud (-50 pts)">-1</button>
+                    <button type="button" data-house-key="pardo" data-coin-type="virtud" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-blue-500/25 hover:bg-blue-500/45 text-blue-300 font-black cursor-pointer" title="Dar 1 Virtud (+50 pts)">+1</button>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between bg-amber-950/40 border border-amber-500/30 rounded-lg px-2 py-1">
+                  <span class="font-bold text-amber-300">Caballero <span id="prof-house-pardo-caballero" class="text-white">(0)</span></span>
+                  <div class="flex items-center gap-1">
+                    <button type="button" data-house-key="pardo" data-coin-type="caballero" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer" title="Quitar 1 Caballero (-150 pts)">-1</button>
+                    <button type="button" data-house-key="pardo" data-coin-type="caballero" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-amber-500/25 hover:bg-amber-500/45 text-amber-300 font-black cursor-pointer" title="Dar 1 Caballero (+150 pts)">+1</button>
+                  </div>
+                </div>
               </div>
             </div>
 
             <!-- Casa Polar -->
-            <div class="bg-sky-950/30 border border-sky-700/50 rounded-xl p-3 space-y-2.5">
+            <div class="bg-sky-950/30 border border-sky-700/50 rounded-xl p-3 space-y-2">
               <div class="flex items-center justify-between">
                 <span class="font-extrabold text-xs text-sky-400 flex items-center gap-1.5">
                   <i class="fa-solid fa-snowflake"></i> POLAR
                 </span>
                 <span id="prof-house-pts-polar" class="text-xs font-black text-white">0 pts</span>
               </div>
-              <div class="grid grid-cols-3 gap-1.5">
-                <button type="button" data-house-key="polar" data-coin-type="semilla" class="btn-prof-house-coin py-1.5 px-1 rounded-lg bg-emerald-600/25 hover:bg-emerald-600/40 border border-emerald-500/40 text-emerald-300 font-extrabold text-[11px] cursor-pointer transition" title="+1 Semilla Cedros (+1 pt)">
-                  +1 Sem
-                </button>
-                <button type="button" data-house-key="polar" data-coin-type="virtud" class="btn-prof-house-coin py-1.5 px-1 rounded-lg bg-blue-600/25 hover:bg-blue-600/40 border border-blue-500/40 text-blue-300 font-extrabold text-[11px] cursor-pointer transition" title="+1 Virtud Cedros (+50 pts)">
-                  +1 Vir
-                </button>
-                <button type="button" data-house-key="polar" data-coin-type="caballero" class="btn-prof-house-coin py-1.5 px-1 rounded-lg bg-amber-600/25 hover:bg-amber-600/40 border border-amber-500/40 text-amber-300 font-extrabold text-[11px] cursor-pointer transition" title="+1 Caballero Cedros (+150 pts)">
-                  +1 Cab
-                </button>
+              <div class="space-y-1.5 text-[11px]">
+                <div class="flex items-center justify-between bg-emerald-950/40 border border-emerald-500/30 rounded-lg px-2 py-1">
+                  <span class="font-bold text-emerald-300">Semilla <span id="prof-house-polar-semilla" class="text-white">(0)</span></span>
+                  <div class="flex items-center gap-1">
+                    <button type="button" data-house-key="polar" data-coin-type="semilla" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer" title="Quitar 1 Semilla (-1 pt)">-1</button>
+                    <button type="button" data-house-key="polar" data-coin-type="semilla" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-emerald-500/25 hover:bg-emerald-500/45 text-emerald-300 font-black cursor-pointer" title="Dar 1 Semilla (+1 pt)">+1</button>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between bg-blue-950/40 border border-blue-500/30 rounded-lg px-2 py-1">
+                  <span class="font-bold text-blue-300">Virtud <span id="prof-house-polar-virtud" class="text-white">(0)</span></span>
+                  <div class="flex items-center gap-1">
+                    <button type="button" data-house-key="polar" data-coin-type="virtud" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer" title="Quitar 1 Virtud (-50 pts)">-1</button>
+                    <button type="button" data-house-key="polar" data-coin-type="virtud" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-blue-500/25 hover:bg-blue-500/45 text-blue-300 font-black cursor-pointer" title="Dar 1 Virtud (+50 pts)">+1</button>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between bg-amber-950/40 border border-amber-500/30 rounded-lg px-2 py-1">
+                  <span class="font-bold text-amber-300">Caballero <span id="prof-house-polar-caballero" class="text-white">(0)</span></span>
+                  <div class="flex items-center gap-1">
+                    <button type="button" data-house-key="polar" data-coin-type="caballero" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer" title="Quitar 1 Caballero (-150 pts)">-1</button>
+                    <button type="button" data-house-key="polar" data-coin-type="caballero" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-amber-500/25 hover:bg-amber-500/45 text-amber-300 font-black cursor-pointer" title="Dar 1 Caballero (+150 pts)">+1</button>
+                  </div>
+                </div>
               </div>
             </div>
 
             <!-- Casa Kodiak -->
-            <div class="bg-red-950/30 border border-red-700/50 rounded-xl p-3 space-y-2.5">
+            <div class="bg-red-950/30 border border-red-700/50 rounded-xl p-3 space-y-2">
               <div class="flex items-center justify-between">
                 <span class="font-extrabold text-xs text-red-400 flex items-center gap-1.5">
                   <i class="fa-solid fa-fire"></i> KODIAK
                 </span>
                 <span id="prof-house-pts-kodiak" class="text-xs font-black text-white">0 pts</span>
               </div>
-              <div class="grid grid-cols-3 gap-1.5">
-                <button type="button" data-house-key="kodiak" data-coin-type="semilla" class="btn-prof-house-coin py-1.5 px-1 rounded-lg bg-emerald-600/25 hover:bg-emerald-600/40 border border-emerald-500/40 text-emerald-300 font-extrabold text-[11px] cursor-pointer transition" title="+1 Semilla Cedros (+1 pt)">
-                  +1 Sem
-                </button>
-                <button type="button" data-house-key="kodiak" data-coin-type="virtud" class="btn-prof-house-coin py-1.5 px-1 rounded-lg bg-blue-600/25 hover:bg-blue-600/40 border border-blue-500/40 text-blue-300 font-extrabold text-[11px] cursor-pointer transition" title="+1 Virtud Cedros (+50 pts)">
-                  +1 Vir
-                </button>
-                <button type="button" data-house-key="kodiak" data-coin-type="caballero" class="btn-prof-house-coin py-1.5 px-1 rounded-lg bg-amber-600/25 hover:bg-amber-600/40 border border-amber-500/40 text-amber-300 font-extrabold text-[11px] cursor-pointer transition" title="+1 Caballero Cedros (+150 pts)">
-                  +1 Cab
-                </button>
+              <div class="space-y-1.5 text-[11px]">
+                <div class="flex items-center justify-between bg-emerald-950/40 border border-emerald-500/30 rounded-lg px-2 py-1">
+                  <span class="font-bold text-emerald-300">Semilla <span id="prof-house-kodiak-semilla" class="text-white">(0)</span></span>
+                  <div class="flex items-center gap-1">
+                    <button type="button" data-house-key="kodiak" data-coin-type="semilla" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer" title="Quitar 1 Semilla (-1 pt)">-1</button>
+                    <button type="button" data-house-key="kodiak" data-coin-type="semilla" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-emerald-500/25 hover:bg-emerald-500/45 text-emerald-300 font-black cursor-pointer" title="Dar 1 Semilla (+1 pt)">+1</button>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between bg-blue-950/40 border border-blue-500/30 rounded-lg px-2 py-1">
+                  <span class="font-bold text-blue-300">Virtud <span id="prof-house-kodiak-virtud" class="text-white">(0)</span></span>
+                  <div class="flex items-center gap-1">
+                    <button type="button" data-house-key="kodiak" data-coin-type="virtud" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer" title="Quitar 1 Virtud (-50 pts)">-1</button>
+                    <button type="button" data-house-key="kodiak" data-coin-type="virtud" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-blue-500/25 hover:bg-blue-500/45 text-blue-300 font-black cursor-pointer" title="Dar 1 Virtud (+50 pts)">+1</button>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between bg-amber-950/40 border border-amber-500/30 rounded-lg px-2 py-1">
+                  <span class="font-bold text-amber-300">Caballero <span id="prof-house-kodiak-caballero" class="text-white">(0)</span></span>
+                  <div class="flex items-center gap-1">
+                    <button type="button" data-house-key="kodiak" data-coin-type="caballero" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer" title="Quitar 1 Caballero (-150 pts)">-1</button>
+                    <button type="button" data-house-key="kodiak" data-coin-type="caballero" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-amber-500/25 hover:bg-amber-500/45 text-amber-300 font-black cursor-pointer" title="Dar 1 Caballero (+150 pts)">+1</button>
+                  </div>
+                </div>
               </div>
             </div>
 
             <!-- Casa Grizzlie -->
-            <div class="bg-emerald-950/30 border border-emerald-700/50 rounded-xl p-3 space-y-2.5">
+            <div class="bg-emerald-950/30 border border-emerald-700/50 rounded-xl p-3 space-y-2">
               <div class="flex items-center justify-between">
                 <span class="font-extrabold text-xs text-emerald-400 flex items-center gap-1.5">
                   <i class="fa-solid fa-tree"></i> GRIZZLIE
                 </span>
                 <span id="prof-house-pts-grizzlie" class="text-xs font-black text-white">0 pts</span>
               </div>
-              <div class="grid grid-cols-3 gap-1.5">
-                <button type="button" data-house-key="grizzlie" data-coin-type="semilla" class="btn-prof-house-coin py-1.5 px-1 rounded-lg bg-emerald-600/25 hover:bg-emerald-600/40 border border-emerald-500/40 text-emerald-300 font-extrabold text-[11px] cursor-pointer transition" title="+1 Semilla Cedros (+1 pt)">
-                  +1 Sem
-                </button>
-                <button type="button" data-house-key="grizzlie" data-coin-type="virtud" class="btn-prof-house-coin py-1.5 px-1 rounded-lg bg-blue-600/25 hover:bg-blue-600/40 border border-blue-500/40 text-blue-300 font-extrabold text-[11px] cursor-pointer transition" title="+1 Virtud Cedros (+50 pts)">
-                  +1 Vir
-                </button>
-                <button type="button" data-house-key="grizzlie" data-coin-type="caballero" class="btn-prof-house-coin py-1.5 px-1 rounded-lg bg-amber-600/25 hover:bg-amber-600/40 border border-amber-500/40 text-amber-300 font-extrabold text-[11px] cursor-pointer transition" title="+1 Caballero Cedros (+150 pts)">
-                  +1 Cab
-                </button>
+              <div class="space-y-1.5 text-[11px]">
+                <div class="flex items-center justify-between bg-emerald-950/40 border border-emerald-500/30 rounded-lg px-2 py-1">
+                  <span class="font-bold text-emerald-300">Semilla <span id="prof-house-grizzlie-semilla" class="text-white">(0)</span></span>
+                  <div class="flex items-center gap-1">
+                    <button type="button" data-house-key="grizzlie" data-coin-type="semilla" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer" title="Quitar 1 Semilla (-1 pt)">-1</button>
+                    <button type="button" data-house-key="grizzlie" data-coin-type="semilla" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-emerald-500/25 hover:bg-emerald-500/45 text-emerald-300 font-black cursor-pointer" title="Dar 1 Semilla (+1 pt)">+1</button>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between bg-blue-950/40 border border-blue-500/30 rounded-lg px-2 py-1">
+                  <span class="font-bold text-blue-300">Virtud <span id="prof-house-grizzlie-virtud" class="text-white">(0)</span></span>
+                  <div class="flex items-center gap-1">
+                    <button type="button" data-house-key="grizzlie" data-coin-type="virtud" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer" title="Quitar 1 Virtud (-50 pts)">-1</button>
+                    <button type="button" data-house-key="grizzlie" data-coin-type="virtud" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-blue-500/25 hover:bg-blue-500/45 text-blue-300 font-black cursor-pointer" title="Dar 1 Virtud (+50 pts)">+1</button>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between bg-amber-950/40 border border-amber-500/30 rounded-lg px-2 py-1">
+                  <span class="font-bold text-amber-300">Caballero <span id="prof-house-grizzlie-caballero" class="text-white">(0)</span></span>
+                  <div class="flex items-center gap-1">
+                    <button type="button" data-house-key="grizzlie" data-coin-type="caballero" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer" title="Quitar 1 Caballero (-150 pts)">-1</button>
+                    <button type="button" data-house-key="grizzlie" data-coin-type="caballero" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-amber-500/25 hover:bg-amber-500/45 text-amber-300 font-black cursor-pointer" title="Dar 1 Caballero (+150 pts)">+1</button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
           <p class="text-[11px] text-slate-400">
-            <strong class="text-emerald-300">+1 Sem</strong> = Semilla Cedros (+1 pt) &bull;
-            <strong class="text-blue-300">+1 Vir</strong> = Virtud Cedros (+50 pts) &bull;
-            <strong class="text-amber-300">+1 Cab</strong> = Caballero Cedros (+150 pts)
+            <strong class="text-emerald-300">Semilla</strong> = 1 pt &bull;
+            <strong class="text-blue-300">Virtud</strong> = 50 pts &bull;
+            <strong class="text-amber-300">Caballero</strong> = 150 pts
           </p>
         </div>
 
@@ -868,6 +916,12 @@
       entries.forEach((h) => {
         const profPtsEl = document.getElementById(`prof-house-pts-${h.key}`);
         if (profPtsEl) profPtsEl.textContent = `${h.points} pts`;
+        const profSemEl = document.getElementById(`prof-house-${h.key}-semilla`);
+        if (profSemEl) profSemEl.textContent = `(${h.semilla})`;
+        const profVirEl = document.getElementById(`prof-house-${h.key}-virtud`);
+        if (profVirEl) profVirEl.textContent = `(${h.virtud})`;
+        const profCabEl = document.getElementById(`prof-house-${h.key}-caballero`);
+        if (profCabEl) profCabEl.textContent = `(${h.caballero})`;
       });
 
       grid.innerHTML = entries.map((h) => {
@@ -1033,15 +1087,63 @@
     }
 
     // ==========================================
-    // CAPA DE PERSISTENCIA (CLOUD FIRESTORE + RESPALDO LOCAL)
+    // COMPRA Y AJUSTE DE MONEDAS OFICIALES PARA LAS CASAS
     // ==========================================
+    async function adjustOfficialCoinInHouse(houseKey, coinType, delta, logText) {
+      const coinMeta = OFFICIAL_COINS_META[coinType];
+      if (!coinMeta || !HOUSES_META[houseKey]) return false;
+
+      if (!housesData.coins) housesData.coins = createDefaultHousesState().coins;
+      if (!housesData.coins[houseKey]) housesData.coins[houseKey] = { semilla: 0, virtud: 0, caballero: 0 };
+
+      const currentCoinCount = Number(housesData.coins[houseKey][coinType]) || 0;
+      const nextCoinCount = Math.max(0, currentCoinCount + delta);
+      const actualDelta = nextCoinCount - currentCoinCount;
+
+      if (actualDelta === 0) return false;
+
+      const pointsDelta = actualDelta * coinMeta.points;
+      const currentPoints = Number(housesData[houseKey]) || 0;
+      const nextPoints = Math.max(0, currentPoints + pointsDelta);
+
+      housesData[houseKey] = nextPoints;
+      housesData.coins[houseKey][coinType] = nextCoinCount;
+      localStorage.setItem("bm_houses", JSON.stringify(housesData));
+      renderHouses();
+
+      const cloudOk = await ensureCloudReady();
+      if (cloudOk) {
+        const housesRef = doc(db, "artifacts", appId, "public", "data", "houses", "scores");
+        await setDoc(
+          housesRef,
+          {
+            [houseKey]: nextPoints,
+            coins: {
+              [houseKey]: {
+                [coinType]: nextCoinCount
+              }
+            }
+          },
+          { merge: true }
+        );
+      }
+
+      if (logText) {
+        await logBankActivity(houseKey, logText);
+      }
+      return true;
+    }
+
+    async function awardOfficialCoinToHouse(houseKey, coinType, logText) {
+      return adjustOfficialCoinInHouse(houseKey, coinType, 1, logText);
+    }
+
     function enableLocalFallbackMode(reason = "") {
       useLocalFallback = true;
       const badge = document.getElementById("connection-badge");
       if (badge) {
-        badge.className = "text-xs font-semibold text-amber-400 bg-amber-950/60 px-3 py-1 rounded-full border border-amber-500/30 flex items-center gap-1.5";
-        const detail = reason ? ` (${reason})` : "";
-        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>Modo Local Activo${escapeHtml(detail)}</span>`;
+        badge.className = "text-[11px] font-semibold text-amber-400 bg-amber-950/60 px-2.5 py-0.5 rounded-full border border-amber-500/30 flex items-center gap-1.5";
+        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span>Modo Local${reason ? ` (${escapeHtml(reason)})` : ""}</span>`;
       }
       const savedHouses = localStorage.getItem("bm_houses");
       if (savedHouses) {
@@ -1654,37 +1756,6 @@
     // ==========================================
     // COMPRA DE MONEDAS OFICIALES PARA LAS CASAS
     // ==========================================
-    async function awardOfficialCoinToHouse(houseKey, coinType, logText) {
-      const coinMeta = OFFICIAL_COINS_META[coinType];
-      if (!coinMeta || !HOUSES_META[houseKey]) return;
-
-      housesData[houseKey] = (Number(housesData[houseKey]) || 0) + coinMeta.points;
-      if (!housesData.coins) housesData.coins = createDefaultHousesState().coins;
-      if (!housesData.coins[houseKey]) housesData.coins[houseKey] = { semilla: 0, virtud: 0, caballero: 0 };
-      housesData.coins[houseKey][coinType] = (Number(housesData.coins[houseKey][coinType]) || 0) + 1;
-      localStorage.setItem("bm_houses", JSON.stringify(housesData));
-      renderHouses();
-
-      const cloudOk = await ensureCloudReady();
-      if (cloudOk) {
-        const housesRef = doc(db, "artifacts", appId, "public", "data", "houses", "scores");
-        await setDoc(
-          housesRef,
-          {
-            [houseKey]: increment(coinMeta.points),
-            coins: {
-              [houseKey]: {
-                [coinType]: increment(1)
-              }
-            }
-          },
-          { merge: true }
-        );
-      }
-
-      await logBankActivity(houseKey, logText);
-    }
-
     document.querySelectorAll(".btn-redeem").forEach((btn) => {
       btn.addEventListener("click", async () => {
         if (!currentUser) return;
@@ -1784,20 +1855,32 @@
       btn.addEventListener("click", async () => {
         const houseKey = btn.dataset.houseKey;
         const coinType = btn.dataset.coinType;
+        const delta = parseInt(btn.dataset.delta || "1", 10);
         const coinMeta = OFFICIAL_COINS_META[coinType];
         const houseMeta = HOUSES_META[houseKey];
         if (!coinMeta || !houseMeta) return;
 
         btn.disabled = true;
         try {
-          await awardOfficialCoinToHouse(
-            houseKey,
-            coinType,
-            `El profesor otorgó 1 ${coinMeta.label} (+${coinMeta.points} pts) a ${houseMeta.name}`
+          const isAdding = delta > 0;
+          const logMsg = isAdding
+            ? `El profesor otorgó 1 ${coinMeta.label} (+${coinMeta.points} pts) a ${houseMeta.name}`
+            : `El profesor retiró 1 ${coinMeta.label} (-${coinMeta.points} pts) de ${houseMeta.name}`;
+
+          const changed = await adjustOfficialCoinInHouse(houseKey, coinType, delta, logMsg);
+          if (!changed) {
+            showToast(`${houseMeta.name} ya tiene 0 monedas ${coinMeta.label}`, "error");
+            return;
+          }
+
+          showToast(
+            isAdding
+              ? `+1 ${coinMeta.label} (+${coinMeta.points} pts) asignada a ${houseMeta.name}`
+              : `-1 ${coinMeta.label} (-${coinMeta.points} pts) quitada a ${houseMeta.name}`,
+            "success"
           );
-          showToast(`+1 ${coinMeta.label} (+${coinMeta.points} pts) asignada a ${houseMeta.name}`, "success");
         } catch (err) {
-          showToast("No se pudo asignar la moneda a la casa", "error");
+          showToast("No se pudo actualizar la moneda en la casa", "error");
         } finally {
           btn.disabled = false;
         }
@@ -1904,13 +1987,23 @@
               <span class="text-amber-400 font-bold" title="Caballero Cedros">C:${pc.caballero || 0}</span>
             </td>
             <td class="p-3 text-slate-400 text-xs">${(st.claimedTasks || []).length}</td>
-            <td class="p-3 text-right whitespace-nowrap space-x-1">
-              <button type="button" data-user="${escapeHtml(st.username)}" data-delta="-1" class="btn-adj-coins px-2 py-1 rounded bg-rose-500/20 hover:bg-rose-500/35 text-rose-400 font-bold text-xs cursor-pointer" title="Restar 1 moneda">-1</button>
-              <button type="button" data-user="${escapeHtml(st.username)}" data-delta="1" class="btn-adj-coins px-2 py-1 rounded bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-400 font-bold text-xs cursor-pointer" title="Dar 1 moneda">+1</button>
-              <button type="button" data-user="${escapeHtml(st.username)}" data-delta="10" class="btn-adj-coins px-2 py-1 rounded bg-amber-500/20 hover:bg-amber-500/35 text-amber-400 font-bold text-xs cursor-pointer" title="Dar 10 monedas">+10</button>
-              <button type="button" data-user="${escapeHtml(st.username)}" class="btn-del-user px-2 py-1 rounded bg-rose-600/25 hover:bg-rose-600/45 text-rose-300 font-bold text-xs cursor-pointer" title="Eliminar alumno">
-                <i class="fa-solid fa-trash-can"></i>
-              </button>
+            <td class="p-3 text-right whitespace-nowrap">
+              <div class="inline-flex items-center justify-end gap-1">
+                <button type="button" data-user="${escapeHtml(st.username)}" data-delta="-1" class="btn-adj-coins px-2 py-1 rounded bg-rose-500/20 hover:bg-rose-500/35 text-rose-400 font-bold text-xs cursor-pointer" title="Restar 1 moneda">-1</button>
+                <button type="button" data-user="${escapeHtml(st.username)}" data-delta="1" class="btn-adj-coins px-2 py-1 rounded bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-400 font-bold text-xs cursor-pointer" title="Dar 1 moneda">+1</button>
+                <div class="inline-flex items-center bg-slate-900 border border-slate-700 rounded-lg p-0.5 ml-1">
+                  <input type="number" min="1" placeholder="Cant." data-user-input="${escapeHtml(st.username)}" class="input-custom-coins w-14 px-1.5 py-0.5 bg-transparent text-white text-xs font-mono text-center focus:outline-none" title="Escribe cantidad exacta">
+                  <button type="button" data-user="${escapeHtml(st.username)}" data-mode="sub" class="btn-custom-coins px-1.5 py-0.5 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-extrabold text-[11px] cursor-pointer" title="Quitar cantidad escrita">
+                    -Quitar
+                  </button>
+                  <button type="button" data-user="${escapeHtml(st.username)}" data-mode="add" class="btn-custom-coins ml-0.5 px-1.5 py-0.5 rounded bg-emerald-500/25 hover:bg-emerald-500/45 text-emerald-300 font-extrabold text-[11px] cursor-pointer" title="Dar cantidad escrita">
+                    +Dar
+                  </button>
+                </div>
+                <button type="button" data-user="${escapeHtml(st.username)}" class="btn-del-user ml-1 px-2 py-1 rounded bg-rose-600/25 hover:bg-rose-600/45 text-rose-300 font-bold text-xs cursor-pointer" title="Eliminar alumno">
+                  <i class="fa-solid fa-trash-can"></i>
+                </button>
+              </div>
             </td>
           </tr>
         `;
@@ -1929,6 +2022,23 @@
         btn.addEventListener("click", async () => {
           const u = btn.dataset.user;
           const delta = parseInt(btn.dataset.delta, 10);
+          await adjustStudentCoins(u, delta);
+        });
+      });
+
+      document.querySelectorAll(".btn-custom-coins").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const u = btn.dataset.user;
+          const mode = btn.dataset.mode;
+          const inputEl = document.querySelector(`.input-custom-coins[data-user-input="${CSS.escape(u)}"]`);
+          const amount = parseInt(inputEl ? inputEl.value : "", 10);
+          if (isNaN(amount) || amount <= 0) {
+            showToast("Escribe una cantidad válida mayor a 0", "error");
+            if (inputEl) inputEl.focus();
+            return;
+          }
+          const delta = mode === "sub" ? -amount : amount;
+          if (inputEl) inputEl.value = "";
           await adjustStudentCoins(u, delta);
         });
       });
