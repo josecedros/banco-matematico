@@ -608,7 +608,8 @@
       increment,
       arrayUnion,
       addDoc,
-      getDocs
+      getDocs,
+      runTransaction
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const MI_CONFIGURACION_FIREBASE = {
@@ -717,6 +718,7 @@
     let unsubscribeCurrentStudentListener = null;
     let isCompactSidebarActivity = false;
     let latestActivityCache = null;
+    let isClaimingCode = false;
     const revealedPasswords = new Set();
 
     function syncActivityLayout(isLoggedIn) {
@@ -1528,6 +1530,7 @@
 
     document.getElementById("form-claim-code").addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (isClaimingCode) return;
       if (!currentUser) {
         showToast("Primero inicia sesión en tu cuenta", "error");
         return;
@@ -1564,50 +1567,85 @@
         return;
       }
 
-      const expectedSig = await computeSignature(taskId, coins, nonce);
-      if (providedSig !== expectedSig) {
-        showToast("Firma inválida: el código fue alterado o no es auténtico", "error");
-        return;
-      }
-
-      const alreadyRedeemed = await isCodeGloballyUsed(rawCode);
-      if (alreadyRedeemed) {
-        showToast("Este código único ya fue cobrado anteriormente y no puede reutilizarse", "error");
-        return;
-      }
-
+      isClaimingCode = true;
       const claimBtn = document.getElementById("btn-claim-submit");
       claimBtn.disabled = true;
       claimBtn.textContent = "Validando...";
 
       try {
-        await markCodeGloballyUsed(rawCode, currentUser.username, taskId, coins);
+        const expectedSig = await computeSignature(taskId, coins, nonce);
+        if (providedSig !== expectedSig) {
+          showToast("Firma inválida: el código fue alterado o no es auténtico", "error");
+          return;
+        }
+
+        const alreadyRedeemed = await isCodeGloballyUsed(rawCode);
+        if (alreadyRedeemed) {
+          showToast("Este código único ya fue cobrado anteriormente y no puede reutilizarse", "error");
+          return;
+        }
+
+        const cloudOk = await ensureCloudReady();
+        if (cloudOk && db) {
+          const usedCodeRef = doc(db, "artifacts", appId, "public", "data", "used_codes", rawCode);
+          const studentRef = doc(db, "artifacts", appId, "public", "data", "students", currentUser.username);
+
+          // Transacción atómica en Firestore: impide cualquier cobro duplicado por doble clic o concurrencia
+          await runTransaction(db, async (transaction) => {
+            const codeSnap = await transaction.get(usedCodeRef);
+            if (codeSnap.exists()) {
+              throw new Error("CODE_ALREADY_USED");
+            }
+
+            const studentSnap = await transaction.get(studentRef);
+            if (!studentSnap.exists()) {
+              throw new Error("STUDENT_NOT_FOUND");
+            }
+
+            transaction.set(usedCodeRef, {
+              code: rawCode,
+              username: currentUser.username,
+              taskId,
+              coins,
+              timestamp: Date.now()
+            });
+
+            transaction.update(studentRef, {
+              balance: increment(coins),
+              totalEarned: increment(coins),
+              claimedTasks: arrayUnion(taskId)
+            });
+          });
+
+          const usedLocal = JSON.parse(localStorage.getItem("bm_used_codes") || "{}");
+          usedLocal[rawCode] = { username: currentUser.username, taskId, coins, timestamp: Date.now() };
+          localStorage.setItem("bm_used_codes", JSON.stringify(usedLocal));
+        } else {
+          await markCodeGloballyUsed(rawCode, currentUser.username, taskId, coins);
+        }
 
         currentUser.balance = (currentUser.balance || 0) + coins;
         currentUser.totalEarned = (currentUser.totalEarned || 0) + coins;
         if (!Array.isArray(currentUser.claimedTasks)) currentUser.claimedTasks = [];
-        currentUser.claimedTasks.push(taskId);
+        if (!currentUser.claimedTasks.includes(taskId)) {
+          currentUser.claimedTasks.push(taskId);
+        }
 
         const localUsers = JSON.parse(localStorage.getItem("bm_users") || "{}");
         localUsers[currentUser.username] = currentUser;
         localStorage.setItem("bm_users", JSON.stringify(localUsers));
 
-        const cloudOk = await ensureCloudReady();
-        if (cloudOk) {
-          const studentRef = doc(db, "artifacts", appId, "public", "data", "students", currentUser.username);
-          await updateDoc(studentRef, {
-            balance: increment(coins),
-            totalEarned: increment(coins),
-            claimedTasks: arrayUnion(taskId)
-          });
-        }
-
         document.getElementById("reward-code-input").value = "";
         loadStudentDashboard();
         showToast(`¡Cobro exitoso! +${coins} monedas añadidas a tu bóveda`, "success");
       } catch (err) {
-        showToast("Error al acreditar monedas. Intenta de nuevo.", "error");
+        if (err && err.message === "CODE_ALREADY_USED") {
+          showToast("Este código único ya fue cobrado anteriormente y no puede reutilizarse", "error");
+        } else {
+          showToast("Error al acreditar monedas. Intenta de nuevo.", "error");
+        }
       } finally {
+        isClaimingCode = false;
         claimBtn.disabled = false;
         claimBtn.textContent = "Cobrar";
       }
