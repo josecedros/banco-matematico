@@ -73,7 +73,7 @@
 
         <!-- Panel del Alumno (Sesión Iniciada) -->
         <section id="student-dashboard" class="hidden space-y-6">
-          <!-- Acciones del Alumno: Cobrar Código y Comprar Monedas Oficiales -->
+          <!-- Acciones del Alumno: Comprar Monedas Oficiales -->
           <div class="grid grid-cols-1 gap-6">
             <!-- Tienda de Monedas Oficiales del Colegio -->
             <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5 sm:p-6 space-y-4 shadow-xl">
@@ -1113,12 +1113,21 @@
           async (snap) => {
             if (snap.exists()) {
               housesData = normalizeHousesState(snap.data());
-            } else {
+              localStorage.setItem("bm_houses", JSON.stringify(housesData));
+            } else if (!snap.metadata.fromCache) {
+              // Solo inicializar en 0 si el servidor confirma que el documento jamás se ha creado
               try {
-                housesData = createDefaultHousesState();
-                await setDoc(housesRef, housesData);
+                const serverCheck = await getDoc(housesRef);
+                if (!serverCheck.exists()) {
+                  housesData = createDefaultHousesState();
+                  await setDoc(housesRef, housesData);
+                  localStorage.setItem("bm_houses", JSON.stringify(housesData));
+                } else {
+                  housesData = normalizeHousesState(serverCheck.data());
+                  localStorage.setItem("bm_houses", JSON.stringify(housesData));
+                }
               } catch (err) {
-                enableLocalFallbackMode();
+                console.warn("No se pudo verificar el estado inicial del marcador:", err);
               }
             }
             renderHouses();
