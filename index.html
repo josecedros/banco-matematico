@@ -282,7 +282,7 @@
             <p class="text-xs text-slate-400 mt-1">Pega aquí el Código Único de Victoria que recibiste al terminar tu tarea matemática.</p>
           </div>
           <form id="form-claim-code" class="flex flex-col sm:flex-row gap-2">
-            <input type="text" id="reward-code-input" required placeholder="Ej. MAT-OPCOMBIV-3-K9P4X2-8F3A9C" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white font-mono text-xs sm:text-sm uppercase focus:border-emerald-500 focus:outline-none">
+            <input type="text" id="reward-code-input" required placeholder="Ej. MAT-TAREA01-50-K9P4X2" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white font-mono text-xs sm:text-sm uppercase focus:border-emerald-500 focus:outline-none">
             <button type="submit" id="btn-claim-submit" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm transition cursor-pointer shrink-0">
               Cobrar
             </button>
@@ -428,18 +428,18 @@
 
       <!-- Contenido del Panel Docente -->
       <div id="prof-content-box" class="hidden space-y-6">
-        <!-- Generador Manual de Códigos -->
+        <!-- Generador Manual de Códigos (Validados en la Nube) -->
         <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-3">
-          <h4 class="font-extrabold text-xs text-amber-400 uppercase tracking-wider">Generador Manual de Código de Recompensa</h4>
+          <h4 class="font-extrabold text-xs text-amber-400 uppercase tracking-wider">Generador de Código de Recompensa (Validado en Firebase)</h4>
           <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
             <input type="text" id="gen-task-id" placeholder="ID Tarea (ej. TAREA01)" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm uppercase text-white focus:border-amber-500 focus:outline-none">
             <input type="number" id="gen-task-coins" min="1" placeholder="Monedas (ej. 50)" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm text-white focus:border-amber-500 focus:outline-none">
             <button type="button" id="btn-gen-code" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm cursor-pointer">
-              Generar Código
+              Generar y Registrar
             </button>
             <input type="text" id="gen-code-result" readonly placeholder="Código generado..." class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm font-mono text-amber-400">
           </div>
-          <p class="text-xs text-slate-400">Llave secreta activa: <code class="text-amber-300 font-mono">GAUSS2026</code></p>
+          <p class="text-xs text-slate-400">Cada código se registra automáticamente en Firebase y es de un solo uso.</p>
         </div>
 
         <!-- Asignación Directa de Monedas Oficiales a Casas -->
@@ -707,7 +707,6 @@
       measurementId: "G-55QNX31R29"
     };
 
-    const SECRET_KEY = "GAUSS2026";
     const appId = "banco-matematico";
 
     const HOUSES_META = {
@@ -765,6 +764,7 @@
         polar: 0,
         kodiak: 0,
         grizzlie: 0,
+        members: { pardo: 0, polar: 0, kodiak: 0, grizzlie: 0 },
         coins: {
           pardo: { semilla: 0, virtud: 0, caballero: 0 },
           polar: { semilla: 0, virtud: 0, caballero: 0 },
@@ -779,6 +779,7 @@
       if (!raw || typeof raw !== "object") return base;
       ["pardo", "polar", "kodiak", "grizzlie"].forEach((h) => {
         base[h] = Number(raw[h]) || 0;
+        base.members[h] = Number(raw.members && raw.members[h]) || 0;
         const c = (raw.coins && raw.coins[h]) || {};
         base.coins[h] = {
           semilla: Number(c.semilla) || 0,
@@ -873,27 +874,6 @@
       return Array.from(array).map((b) => chars[b % chars.length]).join("");
     }
 
-    async function computeSignature(taskId, coins, nonce = "") {
-      const cleanNonce = (nonce || "").trim().toUpperCase();
-      const raw = cleanNonce
-        ? `${taskId.toUpperCase()}-${coins}-${cleanNonce}-${SECRET_KEY}`
-        : `${taskId.toUpperCase()}-${coins}-${SECRET_KEY}`;
-
-      if (window.crypto && window.crypto.subtle) {
-        const encoder = new TextEncoder();
-        const data = encoder.encode(raw);
-        const hashBuffer = await crypto.subtle.digest("SHA-256", data);
-        const hashArray = Array.from(new Uint8Array(hashBuffer));
-        return hashArray.map((b) => b.toString(16).padStart(2, "0")).join("").substring(0, 6).toUpperCase();
-      }
-      let hash = 0;
-      for (let i = 0; i < raw.length; i++) {
-        hash = (hash << 5) - hash + raw.charCodeAt(i);
-        hash |= 0;
-      }
-      return Math.abs(hash).toString(16).padStart(6, "0").substring(0, 6).toUpperCase();
-    }
-
     function copyTextFallback(text) {
       const tempInput = document.createElement("textarea");
       tempInput.value = text;
@@ -912,17 +892,19 @@
     function renderHouses() {
       const grid = document.getElementById("houses-grid");
       const memberCounts = { pardo: 0, polar: 0, kodiak: 0, grizzlie: 0 };
-      const studentsSource =
-        allStudentsCache && allStudentsCache.length > 0
-          ? allStudentsCache
-          : Object.values(JSON.parse(localStorage.getItem("bm_users") || "{}"));
 
-      studentsSource.forEach((st) => {
-        const hKey = String(st.house || "").toLowerCase();
-        if (Object.prototype.hasOwnProperty.call(memberCounts, hKey)) {
-          memberCounts[hKey] += 1;
-        }
-      });
+      if (allStudentsCache && allStudentsCache.length > 0) {
+        allStudentsCache.forEach((st) => {
+          const hKey = String(st.house || "").toLowerCase();
+          if (Object.prototype.hasOwnProperty.call(memberCounts, hKey)) {
+            memberCounts[hKey] += 1;
+          }
+        });
+      } else if (housesData.members) {
+        ["pardo", "polar", "kodiak", "grizzlie"].forEach((h) => {
+          memberCounts[h] = Number(housesData.members[h]) || 0;
+        });
+      }
 
       const entries = Object.keys(HOUSES_META).map((key) => {
         const c = (housesData.coins && housesData.coins[key]) || { semilla: 0, virtud: 0, caballero: 0 };
@@ -1263,26 +1245,6 @@
             console.warn("Error en listener de actividad:", err);
           }
         );
-
-        const studentsCollection = collection(db, "artifacts", appId, "public", "data", "students");
-        onSnapshot(
-          studentsCollection,
-          (snap) => {
-            const list = [];
-            const freshLocalObj = {};
-            snap.forEach((docSnap) => {
-              const data = docSnap.data();
-              list.push(data);
-              freshLocalObj[docSnap.id] = data;
-            });
-            allStudentsCache = list;
-            localStorage.setItem("bm_users", JSON.stringify(freshLocalObj));
-            renderHouses();
-          },
-          (err) => {
-            console.warn("Error en listener público de integrantes:", err);
-          }
-        );
       }
 
       await checkSavedSession();
@@ -1300,7 +1262,6 @@
         const snap = await getDoc(doc(db, "artifacts", appId, "public", "data", "students", cleanUser));
         return snap.exists() ? snap.data() : null;
       } catch (err) {
-        enableLocalFallbackMode();
         const users = JSON.parse(localStorage.getItem("bm_users") || "{}");
         return users[cleanUser] || null;
       }
@@ -1318,10 +1279,13 @@
       }
       try {
         await setDoc(doc(db, "artifacts", appId, "public", "data", "students", studentObj.username), studentObj);
+        const housesRef = doc(db, "artifacts", appId, "public", "data", "houses", "scores");
+        await updateDoc(housesRef, {
+          [`members.${studentObj.house}`]: increment(1)
+        });
       } catch (err) {
         console.error("Error guardando alumno en Firestore:", err);
         showToast("Error de permisos en Firebase al guardar alumno. Revisa tus Reglas.", "error");
-        enableLocalFallbackMode();
       }
     }
 
@@ -1394,9 +1358,6 @@
         };
 
         await saveStudentRecord(newStudent);
-        if (useLocalFallback) {
-          allStudentsCache = Object.values(JSON.parse(localStorage.getItem("bm_users") || "{}"));
-        }
         renderHouses();
         currentUser = newStudent;
         localStorage.setItem("bm_session", generatedUsername);
@@ -1579,7 +1540,7 @@
       showToast("Sesión cerrada correctamente", "success");
     });
 
-    // COBRO DE CÓDIGOS DE TAREAS
+    // COBRO DE CÓDIGOS DE TAREAS (VALIDACIÓN DIRECTA EN FIREBASE SIN LLAVE EN HTML)
     function checkUrlReward() {
       const params = new URLSearchParams(window.location.search);
       const codeParam = params.get("code");
@@ -1595,38 +1556,6 @@
       }
     }
 
-    async function isCodeGloballyUsed(code) {
-      const usedLocal = JSON.parse(localStorage.getItem("bm_used_codes") || "{}");
-      if (usedLocal[code]) return true;
-      const cloudOk = await ensureCloudReady();
-      if (!cloudOk) return false;
-      try {
-        const snap = await getDoc(doc(db, "artifacts", appId, "public", "data", "used_codes", code));
-        return snap.exists();
-      } catch (e) {
-        return false;
-      }
-    }
-
-    async function markCodeGloballyUsed(code, username, taskId, coins) {
-      const usedLocal = JSON.parse(localStorage.getItem("bm_used_codes") || "{}");
-      usedLocal[code] = { username, taskId, coins, timestamp: Date.now() };
-      localStorage.setItem("bm_used_codes", JSON.stringify(usedLocal));
-      const cloudOk = await ensureCloudReady();
-      if (!cloudOk) return;
-      try {
-        await setDoc(doc(db, "artifacts", appId, "public", "data", "used_codes", code), {
-          code,
-          username,
-          taskId,
-          coins,
-          timestamp: Date.now()
-        });
-      } catch (e) {
-        console.warn("No se pudo registrar código usado en la nube:", e);
-      }
-    }
-
     document.getElementById("form-claim-code").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (isClaimingCode) return;
@@ -1636,32 +1565,8 @@
       }
 
       const rawCode = document.getElementById("reward-code-input").value.trim().toUpperCase();
-      const parts = rawCode.split("-");
-      if (parts[0] !== "MAT" || (parts.length !== 4 && parts.length !== 5)) {
+      if (!rawCode.startsWith("MAT-")) {
         showToast("Formato de código inválido. Debe empezar con MAT-...", "error");
-        return;
-      }
-
-      let taskId = "";
-      let coins = 0;
-      let nonce = "";
-      let providedSig = "";
-
-      if (parts.length === 5) {
-        [, taskId, , nonce, providedSig] = parts;
-        coins = parseInt(parts[2], 10);
-      } else {
-        [, taskId, , providedSig] = parts;
-        coins = parseInt(parts[2], 10);
-      }
-
-      if (!taskId || isNaN(coins) || coins <= 0 || !providedSig) {
-        showToast("Código corrupto o incompleto", "error");
-        return;
-      }
-
-      if (parts.length === 4 && (currentUser.claimedTasks || []).includes(taskId)) {
-        showToast(`Ya cobraste anteriormente la tarea ${taskId}`, "error");
         return;
       }
 
@@ -1671,58 +1576,58 @@
       claimBtn.textContent = "Validando...";
 
       try {
-        const expectedSig = await computeSignature(taskId, coins, nonce);
-        if (providedSig !== expectedSig) {
-          showToast("Firma inválida: el código fue alterado o no es auténtico", "error");
-          return;
-        }
-
-        const alreadyRedeemed = await isCodeGloballyUsed(rawCode);
-        if (alreadyRedeemed) {
-          showToast("Este código único ya fue cobrado anteriormente y no puede reutilizarse", "error");
-          return;
-        }
-
         const cloudOk = await ensureCloudReady();
-        if (cloudOk && db) {
-          const usedCodeRef = doc(db, "artifacts", appId, "public", "data", "used_codes", rawCode);
-          const studentRef = doc(db, "artifacts", appId, "public", "data", "students", currentUser.username);
+        if (!cloudOk || !db) {
+          showToast("Se requiere conexión a Firebase para validar este código", "error");
+          return;
+        }
 
-          await runTransaction(db, async (transaction) => {
-            const codeSnap = await transaction.get(usedCodeRef);
-            if (codeSnap.exists()) {
-              throw new Error("CODE_ALREADY_USED");
-            }
-            const studentSnap = await transaction.get(studentRef);
-            if (!studentSnap.exists()) {
-              throw new Error("STUDENT_NOT_FOUND");
-            }
-            transaction.set(usedCodeRef, {
-              code: rawCode,
-              username: currentUser.username,
-              taskId,
-              coins,
-              timestamp: Date.now()
-            });
-            transaction.update(studentRef, {
-              balance: increment(coins),
-              totalEarned: increment(coins),
-              claimedTasks: arrayUnion(taskId)
-            });
+        const validCodeRef = doc(db, "artifacts", appId, "public", "data", "valid_codes", rawCode);
+        const studentRef = doc(db, "artifacts", appId, "public", "data", "students", currentUser.username);
+
+        let creditedCoins = 0;
+        let creditedTaskId = "";
+
+        await runTransaction(db, async (transaction) => {
+          const codeSnap = await transaction.get(validCodeRef);
+          if (!codeSnap.exists()) {
+            throw new Error("CODE_NOT_FOUND");
+          }
+          const codeData = codeSnap.data();
+          if (codeData.used) {
+            throw new Error("CODE_ALREADY_USED");
+          }
+
+          const studentSnap = await transaction.get(studentRef);
+          if (!studentSnap.exists()) {
+            throw new Error("STUDENT_NOT_FOUND");
+          }
+
+          creditedCoins = Number(codeData.coins) || 0;
+          creditedTaskId = String(codeData.taskId || "TAREA");
+
+          if (creditedCoins <= 0) {
+            throw new Error("CODE_INVALID");
+          }
+
+          transaction.update(validCodeRef, {
+            used: true,
+            usedBy: currentUser.username,
+            usedAt: Date.now()
           });
 
-          const usedLocal = JSON.parse(localStorage.getItem("bm_used_codes") || "{}");
-          usedLocal[rawCode] = { username: currentUser.username, taskId, coins, timestamp: Date.now() };
-          localStorage.setItem("bm_used_codes", JSON.stringify(usedLocal));
-        } else {
-          await markCodeGloballyUsed(rawCode, currentUser.username, taskId, coins);
-        }
+          transaction.update(studentRef, {
+            balance: increment(creditedCoins),
+            totalEarned: increment(creditedCoins),
+            claimedTasks: arrayUnion(creditedTaskId)
+          });
+        });
 
-        currentUser.balance = (currentUser.balance || 0) + coins;
-        currentUser.totalEarned = (currentUser.totalEarned || 0) + coins;
+        currentUser.balance = (currentUser.balance || 0) + creditedCoins;
+        currentUser.totalEarned = (currentUser.totalEarned || 0) + creditedCoins;
         if (!Array.isArray(currentUser.claimedTasks)) currentUser.claimedTasks = [];
-        if (!currentUser.claimedTasks.includes(taskId)) {
-          currentUser.claimedTasks.push(taskId);
+        if (!currentUser.claimedTasks.includes(creditedTaskId)) {
+          currentUser.claimedTasks.push(creditedTaskId);
         }
 
         const localUsers = JSON.parse(localStorage.getItem("bm_users") || "{}");
@@ -1731,9 +1636,11 @@
 
         document.getElementById("reward-code-input").value = "";
         loadStudentDashboard();
-        showToast(`¡Cobro exitoso! +${coins} monedas añadidas a tu bóveda`, "success");
+        showToast(`¡Cobro exitoso! +${creditedCoins} monedas añadidas a tu bóveda`, "success");
       } catch (err) {
-        if (err && err.message === "CODE_ALREADY_USED") {
+        if (err && err.message === "CODE_NOT_FOUND") {
+          showToast("Código inexistente o no autorizado por el profesor", "error");
+        } else if (err && err.message === "CODE_ALREADY_USED") {
           showToast("Este código único ya fue cobrado anteriormente y no puede reutilizarse", "error");
         } else {
           showToast("Error al acreditar monedas. Intenta de nuevo.", "error");
@@ -1928,7 +1835,7 @@
       }
     });
 
-    // PANEL DE CONTROL DEL PROFESOR (AUTENTICACIÓN SEGURA CON FIREBASE)
+    // PANEL DE CONTROL DEL PROFESOR
     document.getElementById("btn-profesor").addEventListener("click", () => {
       document.getElementById("professor-modal").classList.remove("hidden");
     });
@@ -1938,6 +1845,7 @@
         unsubscribeStudentsListener();
         unsubscribeStudentsListener = null;
       }
+      allStudentsCache = [];
       if (auth && auth.currentUser && !auth.currentUser.isAnonymous) {
         try {
           await signOut(auth);
@@ -1985,12 +1893,35 @@
         showToast("Ingresa un ID de tarea válido y cantidad de monedas", "error");
         return;
       }
-      const nonce = generateUniqueNonce();
-      const sig = await computeSignature(taskId, coins, nonce);
-      const code = `MAT-${taskId}-${coins}-${nonce}-${sig}`;
-      document.getElementById("gen-code-result").value = code;
-      copyTextFallback(code);
-      showToast("Código único irrepetible generado y copiado", "success");
+
+      const btn = document.getElementById("btn-gen-code");
+      btn.disabled = true;
+      btn.textContent = "Guardando...";
+
+      try {
+        const nonce = generateUniqueNonce();
+        const code = `MAT-${taskId}-${coins}-${nonce}`;
+
+        if (db && auth && auth.currentUser && !auth.currentUser.isAnonymous) {
+          await setDoc(doc(db, "artifacts", appId, "public", "data", "valid_codes", code), {
+            code,
+            taskId,
+            coins,
+            used: false,
+            createdAt: Date.now()
+          });
+        }
+
+        document.getElementById("gen-code-result").value = code;
+        copyTextFallback(code);
+        showToast("Código único registrado en Firebase y copiado", "success");
+      } catch (err) {
+        console.error("Error registrando código:", err);
+        showToast("Error al guardar código en Firebase. Revisa tus Reglas.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Generar y Registrar";
+      }
     });
 
     document.querySelectorAll(".btn-prof-house-coin").forEach((btn) => {
@@ -2044,25 +1975,36 @@
       const colRef = collection(db, "artifacts", appId, "public", "data", "students");
       unsubscribeStudentsListener = onSnapshot(
         colRef,
-        (snap) => {
+        async (snap) => {
           const list = [];
           const freshLocalObj = {};
+          const counts = { pardo: 0, polar: 0, kodiak: 0, grizzlie: 0 };
+
           snap.forEach((docSnap) => {
             const data = docSnap.data();
             list.push(data);
             freshLocalObj[docSnap.id] = data;
+            const hKey = String(data.house || "").toLowerCase();
+            if (Object.prototype.hasOwnProperty.call(counts, hKey)) {
+              counts[hKey] += 1;
+            }
           });
+
           localStorage.setItem("bm_users", JSON.stringify(freshLocalObj));
           allStudentsCache = list;
           document.getElementById("prof-students-count").textContent = allStudentsCache.length;
           renderStudentsTable();
+          renderHouses();
+
+          // Sincroniza el conteo exacto de integrantes en el documento público
+          try {
+            const housesRef = doc(db, "artifacts", appId, "public", "data", "houses", "scores");
+            await setDoc(housesRef, { members: counts }, { merge: true });
+          } catch (e) {}
         },
         (err) => {
           console.warn("Error en listener en vivo del profesor:", err);
-          const usersObj = JSON.parse(localStorage.getItem("bm_users") || "{}");
-          allStudentsCache = Object.values(usersObj);
-          document.getElementById("prof-students-count").textContent = allStudentsCache.length;
-          renderStudentsTable();
+          showToast("Error leyendo alumnos. Verifica tus Reglas de Firestore.", "error");
         }
       );
     }
@@ -2212,6 +2154,12 @@
       const cloudOk = await ensureCloudReady();
       if (cloudOk) {
         await deleteDoc(doc(db, "artifacts", appId, "public", "data", "students", username));
+        if (target && target.house) {
+          const housesRef = doc(db, "artifacts", appId, "public", "data", "houses", "scores");
+          await updateDoc(housesRef, {
+            [`members.${target.house}`]: increment(-1)
+          });
+        }
       }
 
       if (currentUser && currentUser.username === username) {
@@ -2370,7 +2318,9 @@
     });
 
     document.getElementById("btn-confirm-reset").addEventListener("click", async () => {
+      const currentMembers = housesData.members || { pardo: 0, polar: 0, kodiak: 0, grizzlie: 0 };
       housesData = createDefaultHousesState();
+      housesData.members = currentMembers;
       localStorage.setItem("bm_houses", JSON.stringify(housesData));
       renderHouses();
       const cloudOk = await ensureCloudReady();
