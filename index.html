@@ -428,14 +428,17 @@
 
       <!-- Contenido del Panel Docente -->
       <div id="prof-content-box" class="hidden space-y-6">
-        <!-- Generador Múltiple de Códigos (Descarga directa en TXT o CSV sin lista visual) -->
+        <!-- Generador Múltiple de Códigos (Descarga directa en TXT o CSV + Limpieza de Firebase) -->
         <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h4 class="font-extrabold text-xs text-amber-400 uppercase tracking-wider flex items-center gap-2">
               <i class="fa-solid fa-ticket"></i>
               <span>Generador de Códigos de Recompensa (Lotes o Individuales)</span>
             </h4>
-            <span class="text-[11px] text-slate-400">Cada código es único, de un solo uso y se registra en Firebase</span>
+            <button type="button" id="btn-purge-used-codes" class="px-3 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-[11px] font-bold text-rose-300 border border-rose-500/30 flex items-center gap-1.5 cursor-pointer transition" title="Elimina de Firebase todos los códigos que ya fueron cobrados por los alumnos">
+              <i class="fa-solid fa-broom"></i>
+              <span>Eliminar Códigos Ya Cobrados de Firebase</span>
+            </button>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
@@ -736,7 +739,9 @@
       arrayUnion,
       addDoc,
       getDocs,
-      runTransaction
+      runTransaction,
+      query,
+      where
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const MI_CONFIGURACION_FIREBASE = {
@@ -1583,7 +1588,7 @@
       showToast("Sesión cerrada correctamente", "success");
     });
 
-    // COBRO DE CÓDIGOS DE TAREAS (VALIDACIÓN DIRECTA EN FIREBASE SIN LLAVE EN HTML)
+    // COBRO DE CÓDIGOS DE TAREAS
     function checkUrlReward() {
       const params = new URLSearchParams(window.location.search);
       const codeParam = params.get("code");
@@ -1931,7 +1936,7 @@
       }
     });
 
-    // GENERADOR MÚLTIPLE DE CÓDIGOS Y DESCARGA (TXT / CSV)
+    // GENERADOR MÚLTIPLE DE CÓDIGOS, DESCARGA (TXT / CSV) Y PURGA DE USADOS
     function updateGeneratedCodesBar() {
       const box = document.getElementById("generated-codes-box");
       const countEl = document.getElementById("generated-codes-count");
@@ -1945,6 +1950,43 @@
       box.classList.remove("hidden");
       countEl.textContent = String(generatedCodesBatch.length);
     }
+
+    document.getElementById("btn-purge-used-codes").addEventListener("click", async () => {
+      if (!db || !auth || !auth.currentUser || auth.currentUser.isAnonymous) {
+        showToast("Debes iniciar sesión como profesor", "error");
+        return;
+      }
+
+      const btn = document.getElementById("btn-purge-used-codes");
+      const originalHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Limpiando Firebase...</span>';
+
+      try {
+        const codesRef = collection(db, "artifacts", appId, "public", "data", "valid_codes");
+        const q = query(codesRef, where("used", "==", true));
+        const snap = await getDocs(q);
+
+        if (snap.empty) {
+          showToast("No hay códigos cobrados pendientes por borrar en Firebase", "success");
+          return;
+        }
+
+        const deletions = [];
+        snap.forEach((docSnap) => {
+          deletions.push(deleteDoc(doc(db, "artifacts", appId, "public", "data", "valid_codes", docSnap.id)));
+        });
+        await Promise.all(deletions);
+
+        showToast(`Se eliminaron ${deletions.length} códigos ya cobrados de Firebase`, "success");
+      } catch (err) {
+        console.error("Error eliminando códigos usados:", err);
+        showToast("Error al limpiar códigos en Firebase. Revisa tus Reglas.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalHtml;
+      }
+    });
 
     document.getElementById("btn-gen-code").addEventListener("click", async () => {
       const taskId = document.getElementById("gen-task-id").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
@@ -2159,11 +2201,11 @@
       const groupSelect = document.getElementById("prof-filter-group");
       const clearBtn = document.getElementById("prof-clear-filters");
 
-      const query = (searchInput ? searchInput.value : "").trim().toLowerCase();
+      const queryStr = (searchInput ? searchInput.value : "").trim().toLowerCase();
       const groupFilter = groupSelect ? groupSelect.value : "ALL";
 
       if (clearBtn) {
-        clearBtn.classList.toggle("hidden", !query && groupFilter === "ALL");
+        clearBtn.classList.toggle("hidden", !queryStr && groupFilter === "ALL");
       }
 
       if (!allStudentsCache || allStudentsCache.length === 0) {
@@ -2175,12 +2217,12 @@
       const filtered = sorted.filter((st) => {
         const stGroup = String(st.group || "").toUpperCase();
         if (groupFilter !== "ALL" && stGroup !== groupFilter) return false;
-        if (!query) return true;
+        if (!queryStr) return true;
         const apellido = String(st.apellido || "").toLowerCase();
         const nombre = String(st.nombre || "").toLowerCase();
         const username = String(st.username || "").toLowerCase();
         const fullName = `${apellido} ${nombre} ${apellido}`;
-        return apellido.includes(query) || nombre.includes(query) || username.includes(query) || fullName.includes(query);
+        return apellido.includes(queryStr) || nombre.includes(queryStr) || username.includes(queryStr) || fullName.includes(queryStr);
       });
 
       if (filtered.length === 0) {
