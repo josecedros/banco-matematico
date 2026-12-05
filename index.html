@@ -3,96 +3,213 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Banco Matemático y Copa de Casas • Edición Navideña</title>
+  <title>Banco Matemático y Copa de Casas • Navidad Deluxe</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Inter', sans-serif;
+      background-color: #050f1a;
       background-image:
-        radial-gradient(circle at 15% 10%, rgba(220, 38, 38, 0.08) 0%, transparent 35%),
-        radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.08) 0%, transparent 35%),
-        radial-gradient(circle at 50% 90%, rgba(245, 158, 11, 0.06) 0%, transparent 40%);
+        radial-gradient(circle at 86% 10%, rgba(254, 240, 138, 0.16) 0%, rgba(234, 179, 8, 0.07) 20%, transparent 45%),
+        radial-gradient(circle at 15% 18%, rgba(16, 185, 129, 0.16) 0%, transparent 44%),
+        radial-gradient(circle at 82% 85%, rgba(220, 38, 38, 0.14) 0%, transparent 46%),
+        radial-gradient(circle at 35% 92%, rgba(56, 189, 248, 0.10) 0%, transparent 48%);
+    }
+    .font-festive {
+      font-family: 'Cinzel Decorative', serif;
+      letter-spacing: 0.03em;
+    }
+    /* Superficies navideñas en verde pino profundo */
+    .xmas-panel {
+      background-color: rgba(9, 26, 23, 0.88);
+      border-color: rgba(251, 191, 36, 0.25);
+      box-shadow: 0 20px 45px -15px rgba(2, 12, 10, 0.85), inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+    }
+    .xmas-subpanel {
+      background-color: rgba(5, 16, 15, 0.92);
+      border-color: rgba(251, 191, 36, 0.18);
+    }
+    .xmas-input {
+      background-color: #04100f;
+      border-color: rgba(52, 211, 153, 0.25);
+    }
+    .xmas-input:focus {
+      border-color: #fbbf24;
+      outline: none;
     }
     .house-card {
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
     .house-card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-4px);
     }
-    /* Guirnalda superior sutil */
-    .festive-garland {
-      height: 3px;
-      background: linear-gradient(90deg, #dc2626 0%, #fbbf24 25%, #10b981 50%, #fbbf24 75%, #dc2626 100%);
+    /* Resplandor cálido navideño para la Casa Líder */
+    .leader-xmas-glow {
+      animation: xmasLeaderPulse 3.2s ease-in-out infinite;
+    }
+    @keyframes xmasLeaderPulse {
+      0%, 100% {
+        box-shadow: 0 0 20px rgba(251, 191, 36, 0.30), inset 0 0 12px rgba(220, 38, 38, 0.14);
+      }
+      50% {
+        box-shadow: 0 0 30px rgba(220, 38, 38, 0.34), inset 0 0 16px rgba(251, 191, 36, 0.20);
+      }
+    }
+    /* Guirnalda superior de luces navideñas */
+    .xmas-garland {
+      height: 4px;
+      background: linear-gradient(90deg, #dc2626 0%, #fbbf24 25%, #10b981 50%, #38bdf8 75%, #dc2626 100%);
       background-size: 200% 100%;
-      animation: garland-shimmer 6s linear infinite;
+      animation: garland-shimmer 4.5s linear infinite;
     }
     @keyframes garland-shimmer {
       0% { background-position: 0% 50%; }
       100% { background-position: 200% 50%; }
     }
-    /* Efecto de nieve suave en el fondo */
-    .snowflake {
+    /* Focos navideños parpadeantes */
+    .xmas-bulb {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      display: inline-block;
+      animation: bulbTwinkle 1.8s infinite alternate;
+    }
+    @keyframes bulbTwinkle {
+      0% { opacity: 0.45; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1.15); }
+    }
+    /* Destello estrella cálido */
+    .star-twinkle {
+      animation: starTwinkle 2.6s ease-in-out infinite alternate;
+    }
+    @keyframes starTwinkle {
+      0% { opacity: 0.85; transform: scale(0.96); }
+      100% { opacity: 1; transform: scale(1.05); }
+    }
+    /* Copos de nieve cayendo */
+    .xmas-snowflake {
       position: fixed;
-      top: -10px;
-      color: rgba(255, 255, 255, 0.45);
+      top: -24px;
       user-select: none;
       pointer-events: none;
       z-index: 30;
-      animation: fall linear infinite;
+      color: #f8fafc;
+      text-shadow: 0 0 8px rgba(186, 230, 253, 0.65);
+      animation: snowFall linear infinite;
     }
-    @keyframes fall {
+    @keyframes snowFall {
       0% {
         transform: translateY(-5vh) translateX(0px) rotate(0deg);
         opacity: 0;
       }
-      10% {
-        opacity: 0.75;
+      12% {
+        opacity: 0.82;
       }
-      90% {
-        opacity: 0.6;
+      88% {
+        opacity: 0.7;
       }
       100% {
-        transform: translateY(105vh) translateX(25px) rotate(360deg);
+        transform: translateY(108vh) translateX(26px) rotate(180deg);
+        opacity: 0;
+      }
+    }
+    /* Ráfaga navideña de celebración */
+    .xmas-burst {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      font-size: 1.5rem;
+      animation: burstFly 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes burstFly {
+      0% {
+        transform: translate(0, 0) scale(0.4) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--tx), var(--ty)) scale(1.25) rotate(var(--rot));
         opacity: 0;
       }
     }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col selection:bg-amber-500 selection:text-slate-950 relative overflow-x-hidden">
-  <!-- Contenedor de Nieve Decorativa -->
-  <div id="snow-container" aria-hidden="true"></div>
+<body class="text-amber-50 min-h-screen flex flex-col selection:bg-amber-400 selection:text-red-950 relative overflow-x-hidden">
+  <!-- Escenografía Invernal Fija (Estrella, Villa Nevada y Pinos) -->
+  <div id="xmas-scenery" aria-hidden="true" class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <!-- Estrella de Belén / Halo Dorado -->
+    <div class="absolute -top-10 right-6 sm:right-16 w-44 h-44 sm:w-56 sm:h-56 rounded-full bg-amber-300/15 blur-2xl"></div>
+    <div class="hidden sm:flex absolute top-7 right-14 w-16 h-16 rounded-full bg-amber-200/10 border border-amber-300/25 items-center justify-center shadow-[0_0_45px_rgba(253,224,71,0.28)] star-twinkle">
+      <span class="text-xl drop-shadow">⭐</span>
+    </div>
 
-  <!-- Barra de Navegación -->
-  <nav class="bg-slate-900/90 backdrop-blur-md border-b border-slate-800 sticky top-0 z-40">
-    <div class="festive-garland w-full"></div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+    <!-- Horizonte Nevado con Bosque de Pinos y Cabaña Iluminada -->
+    <svg class="absolute bottom-0 left-0 w-full h-28 sm:h-36" viewBox="0 0 1440 160" preserveAspectRatio="none">
+      <!-- Colinas lejanas -->
+      <path fill="#081b29" d="M0,160 L0,115 Q240,85 480,115 T960,110 T1440,105 L1440,160 Z"/>
+      <!-- Colinas nevadas frontales -->
+      <path fill="#0b2436" d="M0,160 L0,128 Q220,104 440,130 T880,124 T1440,120 L1440,160 Z"/>
+      <!-- Borde de nieve brillante -->
+      <path fill="none" stroke="rgba(224, 242, 254, 0.25)" stroke-width="2.5" d="M0,128 Q220,104 440,130 T880,124 T1440,120"/>
+      <!-- Pinos silueteados izquierda -->
+      <polygon points="85,126 105,72 125,126" fill="#06211d"/>
+      <polygon points="90,104 105,58 120,104" fill="#092d27"/>
+      <polygon points="132,128 148,84 164,128" fill="#06211d"/>
+      <!-- Cabaña navideña con ventana cálida -->
+      <rect x="200" y="104" width="28" height="20" fill="#171219"/>
+      <polygon points="196,104 214,89 232,104" fill="#7f1d1d"/>
+      <rect x="206" y="110" width="6" height="6" fill="#fbbf24"/>
+      <rect x="216" y="110" width="6" height="6" fill="#fbbf24"/>
+      <!-- Pinos silueteados derecha -->
+      <polygon points="1220,124 1242,66 1264,124" fill="#06211d"/>
+      <polygon points="1225,100 1242,50 1259,100" fill="#092d27"/>
+      <polygon points="1272,126 1290,78 1308,126" fill="#06211d"/>
+      <polygon points="1316,125 1332,86 1348,125" fill="#06211d"/>
+    </svg>
+  </div>
+
+  <!-- Contenedor de Nieve Flotante -->
+  <div id="xmas-container" aria-hidden="true"></div>
+
+  <!-- Barra de Navegación Navideña -->
+  <nav class="bg-[#071917]/90 backdrop-blur-md border-b border-amber-400/30 sticky top-0 z-40 shadow-lg shadow-red-950/30">
+    <div class="xmas-garland w-full"></div>
+    <!-- Serie sutil de focos de colores -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-1 flex justify-around opacity-85 pointer-events-none" aria-hidden="true">
+      <span class="xmas-bulb bg-red-500 shadow-[0_0_8px_#ef4444]"></span>
+      <span class="xmas-bulb bg-amber-400 shadow-[0_0_8px_#fbbf24]" style="animation-delay: 0.3s"></span>
+      <span class="xmas-bulb bg-emerald-400 shadow-[0_0_8px_#34d399]" style="animation-delay: 0.6s"></span>
+      <span class="xmas-bulb bg-sky-400 shadow-[0_0_8px_#38bdf8]" style="animation-delay: 0.9s"></span>
+      <span class="xmas-bulb bg-red-500 shadow-[0_0_8px_#ef4444]" style="animation-delay: 1.2s"></span>
+      <span class="xmas-bulb bg-amber-400 shadow-[0_0_8px_#fbbf24]" style="animation-delay: 1.5s"></span>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-rose-500/20 via-amber-500/20 to-emerald-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 text-lg shrink-0">
+        <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-red-600/35 via-amber-500/25 to-emerald-600/30 border border-amber-400/50 flex items-center justify-center text-amber-300 text-lg shrink-0 star-twinkle">
           <i class="fa-solid fa-coins"></i>
-          <span class="absolute -top-1.5 -right-1.5 text-xs drop-shadow" title="Edición Navideña">🎄</span>
+          <span class="absolute -top-2 -right-2 text-sm drop-shadow" title="Edición Navidad">🎄</span>
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <h1 class="font-extrabold text-base sm:text-lg tracking-tight text-white leading-tight">Banco Matemático</h1>
-            <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-rose-500/15 text-rose-300 border border-rose-500/30">
-              <i class="fa-solid fa-snowflake text-[9px] text-sky-300"></i> Edición Navideña
+            <h1 class="font-festive font-black text-base sm:text-xl tracking-wide text-amber-100 leading-tight drop-shadow">Banco Matemático</h1>
+            <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-gradient-to-r from-red-600/30 to-amber-500/25 text-amber-200 border border-amber-400/40">
+              <i class="fa-solid fa-snowflake text-[10px] text-sky-300"></i> Edición Navideña
             </span>
           </div>
-          <p class="text-xs text-slate-400">Copa de Casas &bull; Pardo, Polar, Kodiak y Grizzlie</p>
+          <p class="text-xs text-emerald-200/75">Copa de Casas &bull; Pardo, Polar, Kodiak y Grizzlie</p>
         </div>
       </div>
       <div class="flex items-center gap-2.5">
-        <button type="button" id="btn-toggle-snow" class="px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-xs font-bold text-sky-300 border border-slate-700 transition flex items-center gap-1.5 cursor-pointer" title="Activar o desactivar nieve">
-          <i class="fa-solid fa-snowflake"></i>
+        <button type="button" id="btn-toggle-xmas" class="px-3 py-2 rounded-xl bg-emerald-950/90 hover:bg-emerald-900 text-xs font-bold text-amber-200 border border-amber-400/35 transition flex items-center gap-1.5 cursor-pointer" title="Activar o desactivar nieve y escenografía">
+          <i class="fa-solid fa-snowflake text-sky-300"></i>
           <span class="hidden md:inline">Nieve</span>
         </button>
-        <button type="button" id="btn-profesor" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs sm:text-sm font-bold text-slate-200 border border-slate-700 transition flex items-center gap-2 cursor-pointer">
-          <i class="fa-solid fa-chalkboard-user text-amber-400"></i>
+        <button type="button" id="btn-profesor" class="px-3.5 py-2 rounded-xl bg-red-900/50 hover:bg-red-800/60 text-xs sm:text-sm font-bold text-amber-100 border border-red-400/35 transition flex items-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-sleigh text-amber-300"></i>
           <span>Profesor</span>
         </button>
-        <button type="button" id="btn-logout" class="hidden px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-xs sm:text-sm font-bold text-rose-400 border border-rose-500/30 transition flex items-center gap-2 cursor-pointer">
+        <button type="button" id="btn-logout" class="hidden px-3.5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-xs sm:text-sm font-bold text-rose-300 border border-rose-400/40 transition flex items-center gap-2 cursor-pointer">
           <i class="fa-solid fa-right-from-bracket"></i>
           <span>Salir</span>
         </button>
@@ -106,37 +223,37 @@
       <!-- Columna Principal -->
       <div class="xl:col-span-8 min-w-0 w-full flex flex-col gap-5">
         <!-- Marcador en Vivo de las 4 Casas -->
-        <section class="bg-slate-900/75 border border-slate-800/90 rounded-3xl p-5 sm:p-6 shadow-2xl flex flex-col justify-between flex-1 relative overflow-hidden">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <h2 class="text-sm sm:text-base font-extrabold flex items-center gap-2 tracking-tight text-white">
+        <section class="xmas-panel backdrop-blur-sm border rounded-3xl p-5 sm:p-6 flex flex-col justify-between flex-1 relative overflow-hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4 relative z-10">
+            <h2 class="text-sm sm:text-base font-extrabold flex items-center gap-2 tracking-tight text-amber-100">
               <i class="fa-solid fa-trophy text-amber-400 text-base"></i>
               <span>MARCADOR OFICIAL DE LA COPA DE CASAS</span>
-              <span class="text-xs" aria-hidden="true">✨</span>
+              <span class="text-sm" aria-hidden="true">🎁</span>
             </h2>
-            <span id="connection-badge" class="text-[11px] font-semibold text-emerald-400 bg-emerald-950/60 px-2.5 py-0.5 rounded-full border border-emerald-500/30 flex items-center gap-1.5">
+            <span id="connection-badge" class="text-[11px] font-semibold text-emerald-300 bg-emerald-950/80 px-2.5 py-0.5 rounded-full border border-emerald-400/35 flex items-center gap-1.5">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
               <span>Sincronizado en vivo</span>
             </span>
           </div>
-          <div id="houses-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1">
-            <!-- Tarjetas generadas dinámicamente -->
+          <div id="houses-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1 relative z-10">
+            <!-- Tarjetas generadas dinámicamente (conservando colores oficiales de cada casa) -->
           </div>
         </section>
 
         <!-- Panel del Alumno (Sesión Iniciada) -->
         <section id="student-dashboard" class="hidden space-y-6">
           <div class="grid grid-cols-1 gap-6">
-            <div class="bg-slate-900/95 border border-slate-800 rounded-3xl p-5 sm:p-6 space-y-4 shadow-xl">
+            <div class="xmas-panel backdrop-blur-sm border rounded-3xl p-5 sm:p-6 space-y-4 relative overflow-hidden">
               <div>
-                <h3 class="text-lg font-extrabold flex items-center gap-2 text-white">
-                  <i class="fa-solid fa-gifts text-rose-400"></i>
+                <h3 class="text-lg font-extrabold flex items-center gap-2 text-amber-100">
+                  <i class="fa-solid fa-gifts text-red-400"></i>
                   <span>Monedas Oficiales del Colegio</span>
                 </h3>
-                <p class="text-xs sm:text-sm text-slate-400 mt-1">Canjea tus monedas de matemáticas por monedas oficiales para <strong id="shop-house-name" class="text-white">tu casa</strong>.</p>
+                <p class="text-xs sm:text-sm text-emerald-200/75 mt-1">Canjea tus monedas de matemáticas por monedas oficiales para <strong id="shop-house-name" class="text-amber-300">tu casa</strong>.</p>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <!-- Semilla Cedros -->
-                <div class="bg-emerald-950/35 border border-emerald-600/40 rounded-2xl p-4 flex flex-col justify-between items-center text-center space-y-3">
+                <div class="bg-emerald-950/60 border border-emerald-400/40 rounded-2xl p-4 flex flex-col justify-between items-center text-center space-y-3 hover:border-amber-300 transition">
                   <div class="flex flex-col items-center">
                     <svg class="w-16 h-16 drop-shadow-md" viewBox="0 0 100 100" aria-hidden="true">
                       <circle cx="50" cy="50" r="46" fill="#065f46" stroke="#d97706" stroke-width="5"/>
@@ -149,15 +266,15 @@
                       <text x="50" y="85" text-anchor="middle" fill="#fbbf24" font-size="7.5" font-weight="800" font-family="Inter, sans-serif">CEDROS</text>
                     </svg>
                     <span class="text-sm font-extrabold text-emerald-300 mt-2">Semilla Cedros</span>
-                    <p class="text-xs text-slate-300 mt-1">+1 pt &bull; <strong class="text-amber-400">10 monedas</strong></p>
+                    <p class="text-xs text-amber-100/80 mt-1">+1 pt &bull; <strong class="text-amber-300">10 monedas</strong></p>
                   </div>
-                  <button type="button" data-coin-type="semilla" class="btn-redeem w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm transition cursor-pointer shadow-md shadow-emerald-900/40">
+                  <button type="button" data-coin-type="semilla" class="btn-redeem w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm transition cursor-pointer shadow-md shadow-emerald-950/60">
                     Comprar Semilla
                   </button>
                 </div>
 
                 <!-- Virtud Cedros -->
-                <div class="bg-blue-950/35 border border-blue-600/40 rounded-2xl p-4 flex flex-col justify-between items-center text-center space-y-3">
+                <div class="bg-sky-950/55 border border-sky-400/40 rounded-2xl p-4 flex flex-col justify-between items-center text-center space-y-3 hover:border-amber-300 transition">
                   <div class="flex flex-col items-center">
                     <svg class="w-16 h-16 drop-shadow-md" viewBox="0 0 100 100" aria-hidden="true">
                       <circle cx="50" cy="50" r="46" fill="#1d4ed8" stroke="#d97706" stroke-width="5"/>
@@ -168,16 +285,16 @@
                       <text x="79" y="54" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="900" font-family="Inter, sans-serif">50</text>
                       <text x="50" y="86" text-anchor="middle" fill="#fbbf24" font-size="7.5" font-weight="800" font-family="Inter, sans-serif">CEDROS</text>
                     </svg>
-                    <span class="text-sm font-extrabold text-blue-300 mt-2">Virtud Cedros</span>
-                    <p class="text-xs text-slate-300 mt-1">+50 pts &bull; <strong class="text-amber-400">500 monedas</strong></p>
+                    <span class="text-sm font-extrabold text-sky-300 mt-2">Virtud Cedros</span>
+                    <p class="text-xs text-amber-100/80 mt-1">+50 pts &bull; <strong class="text-amber-300">500 monedas</strong></p>
                   </div>
-                  <button type="button" data-coin-type="virtud" class="btn-redeem w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-xs sm:text-sm transition cursor-pointer shadow-md shadow-blue-900/40">
+                  <button type="button" data-coin-type="virtud" class="btn-redeem w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-xs sm:text-sm transition cursor-pointer shadow-md shadow-blue-950/60">
                     Comprar Virtud
                   </button>
                 </div>
 
                 <!-- Caballero Cedros -->
-                <div class="bg-amber-950/35 border border-amber-500/40 rounded-2xl p-4 flex flex-col justify-between items-center text-center space-y-3">
+                <div class="bg-red-950/55 border border-amber-400/45 rounded-2xl p-4 flex flex-col justify-between items-center text-center space-y-3 hover:border-amber-300 transition">
                   <div class="flex flex-col items-center">
                     <svg class="w-16 h-16 drop-shadow-md" viewBox="0 0 100 100" aria-hidden="true">
                       <circle cx="50" cy="50" r="46" fill="#b45309" stroke="#fde047" stroke-width="5"/>
@@ -190,9 +307,9 @@
                       <text x="50" y="86" text-anchor="middle" fill="#fef08a" font-size="7.5" font-weight="800" font-family="Inter, sans-serif">CEDROS</text>
                     </svg>
                     <span class="text-sm font-extrabold text-amber-300 mt-2">Caballero Cedros</span>
-                    <p class="text-xs text-slate-300 mt-1">+150 pts &bull; <strong class="text-amber-400">1,500 monedas</strong></p>
+                    <p class="text-xs text-amber-100/80 mt-1">+150 pts &bull; <strong class="text-amber-300">1,500 monedas</strong></p>
                   </div>
-                  <button type="button" data-coin-type="caballero" class="btn-redeem w-full py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-extrabold text-xs sm:text-sm transition cursor-pointer shadow-md shadow-amber-900/40">
+                  <button type="button" data-coin-type="caballero" class="btn-redeem w-full py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white font-extrabold text-xs sm:text-sm transition cursor-pointer shadow-md shadow-red-950/60">
                     Comprar Caballero
                   </button>
                 </div>
@@ -205,113 +322,114 @@
       <!-- Barra Lateral Derecha -->
       <aside id="right-sidebar" class="xl:col-span-4 w-full flex flex-col gap-4">
         <!-- Encabezado de Perfil y Saldo del Alumno -->
-        <div id="student-profile-card" class="hidden bg-slate-900/95 border border-slate-800 rounded-3xl p-4 sm:p-5 flex flex-col gap-3.5 shadow-2xl">
+        <div id="student-profile-card" class="hidden xmas-panel backdrop-blur-sm border rounded-3xl p-4 sm:p-5 flex flex-col gap-3.5">
           <div class="flex items-center gap-3.5">
             <div id="student-house-badge" class="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl text-white shadow-lg shrink-0">
               <i class="fa-solid fa-paw"></i>
             </div>
             <div class="min-w-0 flex-1">
-              <h3 id="student-fullname" class="text-lg sm:text-xl font-black truncate text-white"></h3>
+              <h3 id="student-fullname" class="text-lg sm:text-xl font-black truncate text-amber-50"></h3>
               <div class="flex flex-wrap items-center gap-1.5 mt-1">
-                <span id="student-group-pill" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-slate-800 text-amber-300 border border-slate-700"></span>
+                <span id="student-group-pill" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-red-950/80 text-amber-200 border border-amber-400/35"></span>
                 <span id="student-house-pill" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider"></span>
               </div>
-              <p class="text-xs text-slate-400 font-mono mt-1.5 truncate">Usuario: <span id="student-username" class="text-amber-300 font-bold"></span></p>
+              <p class="text-xs text-emerald-200/75 font-mono mt-1.5 truncate">Usuario: <span id="student-username" class="text-amber-300 font-bold"></span></p>
             </div>
           </div>
-          <div class="w-full flex items-center justify-between gap-4 bg-slate-950 px-5 py-3.5 rounded-2xl border border-amber-500/30">
+          <div class="w-full flex items-center justify-between gap-4 xmas-subpanel px-5 py-3.5 rounded-2xl border border-amber-400/40">
             <div class="text-left">
-              <p class="text-[11px] uppercase font-bold text-slate-400 tracking-wider">Saldo Disponible</p>
-              <p class="text-2xl sm:text-3xl font-black text-amber-400 leading-tight mt-0.5"><span id="student-balance">0</span> <span class="text-xs sm:text-sm font-bold text-amber-300">monedas</span></p>
+              <p class="text-[11px] uppercase font-bold text-amber-200/80 tracking-wider">Ahorro Navideño</p>
+              <p class="text-2xl sm:text-3xl font-black text-amber-300 leading-tight mt-0.5"><span id="student-balance">0</span> <span class="text-xs sm:text-sm font-bold text-amber-200">monedas</span></p>
             </div>
-            <i class="fa-solid fa-coins text-3xl text-amber-400 shrink-0"></i>
+            <span class="text-3xl star-twinkle" aria-hidden="true">🎄</span>
           </div>
         </div>
 
         <!-- Sección de Acceso / Registro del Alumno -->
-        <section id="auth-section" class="w-full flex-1 bg-slate-900/95 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl flex flex-col">
-          <div class="grid grid-cols-2 border-b border-slate-800 bg-slate-950/60 shrink-0">
-            <button type="button" id="tab-login" class="py-3.5 text-xs sm:text-sm font-extrabold text-amber-400 border-b-2 border-amber-400 bg-slate-900 transition flex items-center justify-center gap-2 cursor-pointer">
+        <section id="auth-section" class="w-full flex-1 xmas-panel backdrop-blur-sm border rounded-3xl overflow-hidden flex flex-col relative">
+          <div class="grid grid-cols-2 border-b border-amber-400/20 bg-[#051210]/80 shrink-0 relative z-10">
+            <button type="button" id="tab-login" class="py-3.5 text-xs sm:text-sm font-extrabold text-amber-300 border-b-2 border-amber-400 bg-[#091a17] transition flex items-center justify-center gap-2 cursor-pointer">
               <i class="fa-solid fa-key"></i>
               <span>Iniciar Sesión</span>
             </button>
-            <button type="button" id="tab-register" class="py-3.5 text-xs sm:text-sm font-extrabold text-slate-400 hover:text-slate-200 border-b-2 border-transparent transition flex items-center justify-center gap-2 cursor-pointer">
+            <button type="button" id="tab-register" class="py-3.5 text-xs sm:text-sm font-extrabold text-emerald-200/70 hover:text-amber-100 border-b-2 border-transparent transition flex items-center justify-center gap-2 cursor-pointer">
               <i class="fa-solid fa-user-plus"></i>
               <span>Crear Cuenta</span>
             </button>
           </div>
 
           <!-- Formulario Iniciar Sesión -->
-          <form id="form-login" class="p-5 sm:p-6 flex-1 flex flex-col justify-center space-y-4">
+          <form id="form-login" class="p-5 sm:p-6 flex-1 flex flex-col justify-center space-y-4 relative z-10">
             <div>
-              <label for="login-username" class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Tu Usuario Generado</label>
-              <input type="text" id="login-username" required autocomplete="username" placeholder="ej. lopez.sofia482" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-amber-500 focus:outline-none">
+              <label for="login-username" class="block text-[11px] font-bold text-emerald-200/80 uppercase tracking-wider mb-1.5">Tu Usuario Generado</label>
+              <input type="text" id="login-username" required autocomplete="username" placeholder="ej. lopez.sofia482" class="w-full px-4 py-3 rounded-xl xmas-input border text-white text-sm">
             </div>
             <div>
-              <label for="login-pass" class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Contraseña</label>
-              <input type="password" id="login-pass" required autocomplete="current-password" placeholder="Ingresa tu contraseña" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-amber-500 focus:outline-none">
+              <label for="login-pass" class="block text-[11px] font-bold text-emerald-200/80 uppercase tracking-wider mb-1.5">Contraseña</label>
+              <input type="password" id="login-pass" required autocomplete="current-password" placeholder="Ingresa tu contraseña" class="w-full px-4 py-3 rounded-xl xmas-input border text-white text-sm">
             </div>
-            <button type="submit" id="btn-submit-login" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-amber-500/20 cursor-pointer">
-              Entrar a mi Bóveda
+            <button type="submit" id="btn-submit-login" class="w-full py-3 rounded-xl bg-gradient-to-r from-red-600 via-red-500 to-amber-500 hover:from-red-500 hover:to-amber-400 text-white font-extrabold text-sm transition shadow-lg shadow-red-950/60 cursor-pointer flex items-center justify-center gap-2">
+              <i class="fa-solid fa-gift"></i>
+              <span>Entrar a mi Cuenta</span>
             </button>
           </form>
 
           <!-- Formulario Registro Nuevo -->
-          <form id="form-register" class="hidden p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-3">
+          <form id="form-register" class="hidden p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-3 relative z-10">
             <div class="grid grid-cols-2 gap-2.5">
               <div>
-                <label for="reg-apellido" class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Primer Apellido</label>
-                <input type="text" id="reg-apellido" required placeholder="Ej. López" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white text-xs sm:text-sm focus:border-amber-500 focus:outline-none">
+                <label for="reg-apellido" class="block text-[10px] font-bold text-emerald-200/80 uppercase tracking-wider mb-1">Primer Apellido</label>
+                <input type="text" id="reg-apellido" required placeholder="Ej. López" class="w-full px-3 py-2 rounded-xl xmas-input border text-white text-xs sm:text-sm">
               </div>
               <div>
-                <label for="reg-nombre" class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Primer Nombre</label>
-                <input type="text" id="reg-nombre" required placeholder="Ej. Sofía" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white text-xs sm:text-sm focus:border-amber-500 focus:outline-none">
+                <label for="reg-nombre" class="block text-[10px] font-bold text-emerald-200/80 uppercase tracking-wider mb-1">Primer Nombre</label>
+                <input type="text" id="reg-nombre" required placeholder="Ej. Sofía" class="w-full px-3 py-2 rounded-xl xmas-input border text-white text-xs sm:text-sm">
               </div>
             </div>
             <div>
-              <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Selecciona tu Grupo</span>
+              <span class="block text-[10px] font-bold text-emerald-200/80 uppercase tracking-wider mb-1">Selecciona tu Grupo</span>
               <div class="grid grid-cols-3 gap-2">
                 <label class="cursor-pointer">
                   <input type="radio" name="reg-group" value="A" required class="peer sr-only">
-                  <div class="py-1.5 rounded-xl border border-slate-800 bg-slate-950 peer-checked:border-amber-500 peer-checked:bg-amber-500/20 text-center font-extrabold text-xs text-slate-300 peer-checked:text-amber-300 transition">Grupo A</div>
+                  <div class="py-1.5 rounded-xl border border-emerald-400/25 bg-[#04100f] peer-checked:border-amber-400 peer-checked:bg-red-900/50 text-center font-extrabold text-xs text-emerald-100/80 peer-checked:text-amber-200 transition">Grupo A</div>
                 </label>
                 <label class="cursor-pointer">
                   <input type="radio" name="reg-group" value="B" required class="peer sr-only">
-                  <div class="py-1.5 rounded-xl border border-slate-800 bg-slate-950 peer-checked:border-amber-500 peer-checked:bg-amber-500/20 text-center font-extrabold text-xs text-slate-300 peer-checked:text-amber-300 transition">Grupo B</div>
+                  <div class="py-1.5 rounded-xl border border-emerald-400/25 bg-[#04100f] peer-checked:border-amber-400 peer-checked:bg-red-900/50 text-center font-extrabold text-xs text-emerald-100/80 peer-checked:text-amber-200 transition">Grupo B</div>
                 </label>
                 <label class="cursor-pointer">
                   <input type="radio" name="reg-group" value="C" required class="peer sr-only">
-                  <div class="py-1.5 rounded-xl border border-slate-800 bg-slate-950 peer-checked:border-amber-500 peer-checked:bg-amber-500/20 text-center font-extrabold text-xs text-slate-300 peer-checked:text-amber-300 transition">Grupo C</div>
+                  <div class="py-1.5 rounded-xl border border-emerald-400/25 bg-[#04100f] peer-checked:border-amber-400 peer-checked:bg-red-900/50 text-center font-extrabold text-xs text-emerald-100/80 peer-checked:text-amber-200 transition">Grupo C</div>
                 </label>
               </div>
             </div>
             <div>
-              <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Elige tu Casa</span>
+              <span class="block text-[10px] font-bold text-emerald-200/80 uppercase tracking-wider mb-1">Elige tu Casa</span>
               <div class="grid grid-cols-2 gap-1.5">
                 <label class="cursor-pointer">
                   <input type="radio" name="reg-house" value="pardo" required class="peer sr-only">
-                  <div class="px-2.5 py-1.5 rounded-xl border border-slate-800 bg-slate-950 peer-checked:border-amber-600 peer-checked:bg-amber-950/60 flex items-center gap-2 transition">
+                  <div class="px-2.5 py-1.5 rounded-xl border border-emerald-400/20 bg-[#04100f] peer-checked:border-amber-600 peer-checked:bg-amber-950/70 flex items-center gap-2 transition">
                     <span class="w-2.5 h-2.5 rounded-full bg-amber-700 shrink-0"></span>
                     <span class="text-xs font-extrabold text-white">PARDO</span>
                   </div>
                 </label>
                 <label class="cursor-pointer">
                   <input type="radio" name="reg-house" value="polar" required class="peer sr-only">
-                  <div class="px-2.5 py-1.5 rounded-xl border border-slate-800 bg-slate-950 peer-checked:border-sky-500 peer-checked:bg-sky-950/60 flex items-center gap-2 transition">
+                  <div class="px-2.5 py-1.5 rounded-xl border border-emerald-400/20 bg-[#04100f] peer-checked:border-sky-500 peer-checked:bg-sky-950/70 flex items-center gap-2 transition">
                     <span class="w-2.5 h-2.5 rounded-full bg-sky-500 shrink-0"></span>
                     <span class="text-xs font-extrabold text-white">POLAR</span>
                   </div>
                 </label>
                 <label class="cursor-pointer">
                   <input type="radio" name="reg-house" value="kodiak" required class="peer sr-only">
-                  <div class="px-2.5 py-1.5 rounded-xl border border-slate-800 bg-slate-950 peer-checked:border-red-500 peer-checked:bg-red-950/60 flex items-center gap-2 transition">
+                  <div class="px-2.5 py-1.5 rounded-xl border border-emerald-400/20 bg-[#04100f] peer-checked:border-red-500 peer-checked:bg-red-950/70 flex items-center gap-2 transition">
                     <span class="w-2.5 h-2.5 rounded-full bg-red-600 shrink-0"></span>
                     <span class="text-xs font-extrabold text-white">KODIAK</span>
                   </div>
                 </label>
                 <label class="cursor-pointer">
                   <input type="radio" name="reg-house" value="grizzlie" required class="peer sr-only">
-                  <div class="px-2.5 py-1.5 rounded-xl border border-slate-800 bg-slate-950 peer-checked:border-emerald-500 peer-checked:bg-emerald-950/60 flex items-center gap-2 transition">
+                  <div class="px-2.5 py-1.5 rounded-xl border border-emerald-400/20 bg-[#04100f] peer-checked:border-emerald-500 peer-checked:bg-emerald-950/70 flex items-center gap-2 transition">
                     <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0"></span>
                     <span class="text-xs font-extrabold text-white">GRIZZLIE</span>
                   </div>
@@ -319,179 +437,179 @@
               </div>
             </div>
             <div>
-              <label for="reg-pass" class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Crea una Contraseña</label>
-              <input type="password" id="reg-pass" required minlength="4" autocomplete="new-password" placeholder="Mínimo 4 caracteres" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white text-xs sm:text-sm focus:border-amber-500 focus:outline-none">
+              <label for="reg-pass" class="block text-[10px] font-bold text-emerald-200/80 uppercase tracking-wider mb-1">Crea una Contraseña</label>
+              <input type="password" id="reg-pass" required minlength="4" autocomplete="new-password" placeholder="Mínimo 4 caracteres" class="w-full px-3 py-2 rounded-xl xmas-input border text-white text-xs sm:text-sm">
             </div>
-            <button type="submit" id="btn-submit-register" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-60 text-slate-950 font-extrabold text-xs sm:text-sm transition shadow-lg shadow-emerald-500/20 cursor-pointer">
+            <button type="submit" id="btn-submit-register" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 disabled:opacity-60 text-slate-950 font-extrabold text-xs sm:text-sm transition shadow-lg shadow-emerald-950/60 cursor-pointer">
               Crear Cuenta y Generar Usuario
             </button>
           </form>
         </section>
 
         <!-- Cobrar Código de Tarea -->
-        <div id="claim-code-card" class="hidden bg-slate-900/95 border border-slate-800 rounded-3xl p-4 sm:p-5 space-y-3.5 shadow-xl">
+        <div id="claim-code-card" class="hidden xmas-panel backdrop-blur-sm border rounded-3xl p-4 sm:p-5 space-y-3.5">
           <div>
-            <h3 class="text-sm sm:text-base font-extrabold flex items-center gap-2 text-white">
-              <i class="fa-solid fa-ticket text-emerald-400"></i>
+            <h3 class="text-sm sm:text-base font-extrabold flex items-center gap-2 text-amber-100">
+              <i class="fa-solid fa-ticket text-amber-400"></i>
               <span>Cobrar Monedas de Tarea</span>
             </h3>
-            <p class="text-xs text-slate-400 mt-1">Pega aquí el Código Único de Victoria que recibiste al terminar tu tarea matemática.</p>
+            <p class="text-xs text-emerald-200/75 mt-1">Pega aquí el Código Único de Victoria que recibiste al terminar tu tarea matemática.</p>
           </div>
           <form id="form-claim-code" class="flex flex-col sm:flex-row gap-2">
-            <input type="text" id="reward-code-input" required placeholder="Ej. MAT-TAREA01-50-K9P4X2" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white font-mono text-xs sm:text-sm uppercase focus:border-emerald-500 focus:outline-none">
-            <button type="submit" id="btn-claim-submit" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm transition cursor-pointer shrink-0">
+            <input type="text" id="reward-code-input" required placeholder="Ej. MAT-TAREA01-50-K9P4X2" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl xmas-input border text-white font-mono text-xs sm:text-sm uppercase">
+            <button type="submit" id="btn-claim-submit" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-red-950 font-extrabold text-xs sm:text-sm transition cursor-pointer shrink-0">
               Cobrar
             </button>
           </form>
-          <div class="pt-2.5 border-t border-slate-800/80">
-            <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Tareas Cobradas (<span id="claimed-count">0</span>)</p>
+          <div class="pt-2.5 border-t border-amber-400/15">
+            <p class="text-[11px] font-bold text-emerald-200/75 uppercase tracking-wider mb-1.5">Tareas Cobradas (<span id="claimed-count">0</span>)</p>
             <div id="claimed-tasks-list" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto">
-              <span class="text-xs text-slate-500 italic">Aún no has cobrado tareas.</span>
+              <span class="text-xs text-emerald-200/50 italic">Aún no has cobrado tareas.</span>
             </div>
           </div>
         </div>
       </aside>
 
       <!-- Actividad Reciente del Banco -->
-      <div id="recent-activity-section" class="xl:col-span-12 w-full flex flex-col bg-slate-900/85 border border-slate-800/90 rounded-3xl p-4 sm:p-5 shadow-2xl">
-        <div class="flex items-center gap-3 pb-2.5 mb-2.5 border-b border-slate-800/80 shrink-0">
-          <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 text-sm shrink-0">
-            <i class="fa-solid fa-clock-rotate-left"></i>
+      <div id="recent-activity-section" class="xl:col-span-12 w-full flex flex-col xmas-panel backdrop-blur-sm border rounded-3xl p-4 sm:p-5">
+        <div class="flex items-center gap-3 pb-2.5 mb-2.5 border-b border-amber-400/20 shrink-0">
+          <div class="w-9 h-9 rounded-xl bg-red-600/25 border border-amber-400/40 flex items-center justify-center text-amber-300 text-sm shrink-0">
+            <i class="fa-solid fa-bell"></i>
           </div>
           <div class="min-w-0">
-            <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-tight text-white leading-tight">Actividad Reciente</h3>
-            <p class="text-[11px] text-slate-400 leading-tight mt-0.5">Historial cronológico en vivo</p>
+            <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-tight text-amber-100 leading-tight">Crónicas de Invierno</h3>
+            <p class="text-[11px] text-emerald-200/70 leading-tight mt-0.5">Historial cronológico en vivo</p>
           </div>
         </div>
         <div id="recent-activity-list" class="flex flex-col gap-2 overflow-y-auto min-h-[120px] max-h-[175px] pr-1">
-          <div class="py-4 text-center text-slate-500 italic text-xs my-auto">Sin movimientos recientes.</div>
+          <div class="py-4 text-center text-emerald-200/50 italic text-xs my-auto">Sin movimientos recientes.</div>
         </div>
       </div>
     </div>
   </main>
 
   <!-- Modal de Bienvenida con Usuario Generado -->
-  <div id="welcome-modal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-amber-500/50 rounded-2xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl">
-      <div class="w-14 h-14 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-2xl mx-auto">
+  <div id="welcome-modal" class="hidden fixed inset-0 bg-[#030b12]/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-[#091c18] border border-amber-400/50 rounded-2xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl">
+      <div class="w-14 h-14 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-2xl mx-auto">
         <i class="fa-solid fa-check"></i>
       </div>
-      <h3 class="text-xl font-extrabold text-white">¡Cuenta Creada!</h3>
-      <p class="text-sm text-slate-300">Anota muy bien tu usuario generado, lo necesitarás para entrar siempre:</p>
-      <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 flex items-center justify-between gap-2">
-        <span id="generated-username-display" class="font-mono text-base sm:text-lg font-extrabold text-amber-400 truncate"></span>
-        <button type="button" id="btn-copy-username" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs font-bold text-white shrink-0 cursor-pointer">
+      <h3 class="text-xl font-extrabold text-amber-100">¡Cuenta Creada! 🎄</h3>
+      <p class="text-sm text-emerald-100/85">Anota muy bien tu usuario generado, lo necesitarás para entrar siempre:</p>
+      <div class="bg-[#04100f] border border-amber-400/30 rounded-xl p-3 flex items-center justify-between gap-2">
+        <span id="generated-username-display" class="font-mono text-base sm:text-lg font-extrabold text-amber-300 truncate"></span>
+        <button type="button" id="btn-copy-username" class="px-3 py-1.5 bg-red-900/60 hover:bg-red-800/70 rounded-lg text-xs font-bold text-amber-100 shrink-0 cursor-pointer">
           <i class="fa-regular fa-copy mr-1"></i>Copiar
         </button>
       </div>
-      <button type="button" id="btn-close-welcome" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm cursor-pointer">
+      <button type="button" id="btn-close-welcome" class="w-full py-3 rounded-xl bg-gradient-to-r from-red-600 to-amber-500 hover:from-red-500 hover:to-amber-400 text-white font-extrabold text-sm cursor-pointer">
         Entendido, ir a mi cuenta
       </button>
     </div>
   </div>
 
   <!-- Modal de Compra de Monedas Oficiales -->
-  <div id="buy-coin-modal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-md w-full p-6 space-y-5 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3.5">
+  <div id="buy-coin-modal" class="hidden fixed inset-0 bg-[#030b12]/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-[#091c18] border border-amber-400/35 rounded-3xl max-w-md w-full p-6 space-y-5 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-amber-400/20 pb-3.5">
         <div class="flex items-center gap-3">
-          <div id="buy-modal-icon" class="w-11 h-11 rounded-2xl bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center text-xl shrink-0">
+          <div id="buy-modal-icon" class="w-11 h-11 rounded-2xl bg-amber-500/20 border border-amber-400/40 text-amber-300 flex items-center justify-center text-xl shrink-0">
             <i class="fa-solid fa-coins"></i>
           </div>
           <div>
-            <h3 id="buy-modal-title" class="text-lg font-black text-white leading-tight">Comprar Moneda Oficial</h3>
-            <p id="buy-modal-subtitle" class="text-xs text-slate-400">Canje directo para tu Casa</p>
+            <h3 id="buy-modal-title" class="text-lg font-black text-amber-50 leading-tight">Comprar Moneda Oficial</h3>
+            <p id="buy-modal-subtitle" class="text-xs text-emerald-200/75">Canje directo para tu Casa</p>
           </div>
         </div>
-        <button type="button" id="btn-close-buy-modal" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer">
+        <button type="button" id="btn-close-buy-modal" class="w-8 h-8 rounded-xl bg-emerald-950 hover:bg-emerald-900 text-amber-200 flex items-center justify-center cursor-pointer">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
       <div class="grid grid-cols-2 gap-3">
-        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3.5">
-          <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Tu Saldo Actual</p>
-          <p class="text-lg sm:text-xl font-black text-amber-400 mt-0.5"><span id="buy-modal-balance">0</span> <span class="text-xs font-bold text-amber-300">mon.</span></p>
+        <div class="bg-[#04100f] border border-amber-400/20 rounded-2xl p-3.5">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-200/70">Tu Ahorro Actual</p>
+          <p class="text-lg sm:text-xl font-black text-amber-300 mt-0.5"><span id="buy-modal-balance">0</span> <span class="text-xs font-bold text-amber-200">mon.</span></p>
         </div>
-        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3.5">
-          <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Costo Unitario</p>
-          <p class="text-lg sm:text-xl font-black text-white mt-0.5"><span id="buy-modal-unit-cost">0</span> <span class="text-xs font-bold text-slate-400">mon.</span></p>
+        <div class="bg-[#04100f] border border-amber-400/20 rounded-2xl p-3.5">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-200/70">Costo Unitario</p>
+          <p class="text-lg sm:text-xl font-black text-white mt-0.5"><span id="buy-modal-unit-cost">0</span> <span class="text-xs font-bold text-emerald-200/70">mon.</span></p>
         </div>
       </div>
 
       <div class="space-y-2">
         <div class="flex items-center justify-between">
-          <label for="buy-modal-qty" class="block text-xs font-bold uppercase tracking-wider text-slate-300">¿Cuántas deseas comprar?</label>
-          <button type="button" id="btn-buy-max-qty" class="text-[11px] font-extrabold text-amber-400 hover:text-amber-300 cursor-pointer">
+          <label for="buy-modal-qty" class="block text-xs font-bold uppercase tracking-wider text-amber-100">¿Cuántas deseas comprar?</label>
+          <button type="button" id="btn-buy-max-qty" class="text-[11px] font-extrabold text-amber-300 hover:text-amber-200 cursor-pointer">
             Máximo posible (<span id="buy-modal-max-label">0</span>)
           </button>
         </div>
-        <input type="number" id="buy-modal-qty" min="1" step="1" value="1" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono font-black text-lg text-center focus:border-amber-500 focus:outline-none">
+        <input type="number" id="buy-modal-qty" min="1" step="1" value="1" class="w-full px-4 py-3 rounded-xl xmas-input border text-white font-mono font-black text-lg text-center">
       </div>
 
-      <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 space-y-2 text-xs sm:text-sm">
+      <div class="bg-[#04100f]/95 border border-amber-400/20 rounded-2xl p-4 space-y-2 text-xs sm:text-sm">
         <div class="flex items-center justify-between">
-          <span class="text-slate-400">Total a descontar de tu bóveda:</span>
-          <span id="buy-modal-total-cost" class="font-black text-amber-400">0 monedas</span>
+          <span class="text-emerald-200/80">Total a descontar de tu cuenta:</span>
+          <span id="buy-modal-total-cost" class="font-black text-amber-300">0 monedas</span>
         </div>
         <div class="flex items-center justify-between">
-          <span class="text-slate-400">Puntos que sumará a tu Casa:</span>
-          <span id="buy-modal-total-points" class="font-black text-emerald-400">+0 pts</span>
+          <span class="text-emerald-200/80">Puntos que sumará a tu Casa:</span>
+          <span id="buy-modal-total-points" class="font-black text-emerald-300">+0 pts</span>
         </div>
-        <div class="flex items-center justify-between pt-2 border-t border-slate-800/80">
-          <span class="text-slate-400">Saldo restante tras la compra:</span>
+        <div class="flex items-center justify-between pt-2 border-t border-amber-400/15">
+          <span class="text-emerald-200/80">Saldo restante tras la compra:</span>
           <span id="buy-modal-remaining" class="font-extrabold text-white">0 monedas</span>
         </div>
       </div>
 
-      <div id="buy-modal-confirm-box" class="hidden bg-amber-950/50 border border-amber-500/50 rounded-2xl p-4 space-y-3">
+      <div id="buy-modal-confirm-box" class="hidden bg-red-950/65 border border-amber-400/50 rounded-2xl p-4 space-y-3">
         <p id="buy-modal-confirm-question" class="text-xs sm:text-sm text-amber-100 font-bold leading-snug"></p>
         <div class="flex gap-2.5">
-          <button type="button" id="btn-cancel-buy-confirm" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs cursor-pointer">Volver</button>
-          <button type="button" id="btn-execute-buy-confirm" class="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs cursor-pointer shadow-lg shadow-emerald-500/20">Sí, confirmar compra</button>
+          <button type="button" id="btn-cancel-buy-confirm" class="flex-1 py-2.5 rounded-xl bg-emerald-950 hover:bg-emerald-900 text-amber-100 font-bold text-xs cursor-pointer">Volver</button>
+          <button type="button" id="btn-execute-buy-confirm" class="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs cursor-pointer shadow-lg">Sí, confirmar compra</button>
         </div>
       </div>
 
       <div id="buy-modal-actions" class="flex gap-3">
-        <button type="button" id="btn-cancel-buy-modal" class="flex-1 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs sm:text-sm transition cursor-pointer">Cancelar</button>
-        <button type="button" id="btn-trigger-buy-confirm" class="flex-1 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-50 disabled:cursor-not-allowed text-slate-950 font-black text-xs sm:text-sm transition shadow-lg shadow-amber-500/20 cursor-pointer">Comprar</button>
+        <button type="button" id="btn-cancel-buy-modal" class="flex-1 py-3 rounded-xl bg-emerald-950 hover:bg-emerald-900 text-amber-100 font-bold text-xs sm:text-sm transition cursor-pointer">Cancelar</button>
+        <button type="button" id="btn-trigger-buy-confirm" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-red-600 to-amber-500 hover:from-red-500 hover:to-amber-400 disabled:opacity-50 disabled:cursor-not-allowed text-white font-black text-xs sm:text-sm transition shadow-lg cursor-pointer">Comprar</button>
       </div>
     </div>
   </div>
 
   <!-- Modal Panel de Control del Profesor -->
-  <div id="professor-modal" class="hidden fixed inset-0 bg-slate-950/90 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-5xl w-full p-6 space-y-6 my-8 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
-        <h3 class="text-lg sm:text-xl font-extrabold flex items-center gap-2 text-white">
-          <i class="fa-solid fa-chalkboard-user text-amber-400"></i>
+  <div id="professor-modal" class="hidden fixed inset-0 bg-[#030b12]/90 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-[#081916] border border-amber-400/30 rounded-2xl max-w-5xl w-full p-6 space-y-6 my-8 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-amber-400/20 pb-4">
+        <h3 class="text-lg sm:text-xl font-extrabold flex items-center gap-2 text-amber-100">
+          <i class="fa-solid fa-sleigh text-amber-300"></i>
           <span>Panel de Control del Profesor</span>
         </h3>
-        <button type="button" id="btn-close-prof" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer">
+        <button type="button" id="btn-close-prof" class="w-9 h-9 rounded-xl bg-emerald-950 hover:bg-emerald-900 text-amber-200 flex items-center justify-center cursor-pointer">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
       <!-- Acceso Docente Seguro con Firebase Auth -->
       <form id="prof-login-box" class="max-w-xs mx-auto py-6 space-y-4">
-        <p class="text-sm text-slate-400 text-center">Inicia sesión con tu cuenta de administrador para gestionar alumnos, contraseñas y respaldos.</p>
-        <input type="email" id="prof-email-input" required autocomplete="email" placeholder="Correo de administrador" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-amber-500 focus:outline-none">
-        <input type="password" id="prof-password-input" required autocomplete="current-password" placeholder="Contraseña de administrador" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-amber-500 focus:outline-none">
-        <button type="submit" id="btn-prof-submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm cursor-pointer">
+        <p class="text-sm text-emerald-200/80 text-center">Inicia sesión con tu cuenta de administrador para gestionar alumnos, contraseñas y respaldos.</p>
+        <input type="email" id="prof-email-input" required autocomplete="email" placeholder="Correo de administrador" class="w-full px-4 py-3 rounded-xl xmas-input border text-white text-sm">
+        <input type="password" id="prof-password-input" required autocomplete="current-password" placeholder="Contraseña de administrador" class="w-full px-4 py-3 rounded-xl xmas-input border text-white text-sm">
+        <button type="submit" id="btn-prof-submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-red-600 to-amber-500 hover:from-red-500 hover:to-amber-400 text-white font-extrabold text-sm cursor-pointer">
           Desbloquear Panel
         </button>
       </form>
 
       <!-- Contenido del Panel Docente -->
       <div id="prof-content-box" class="hidden space-y-6">
-        <!-- Generador Múltiple de Códigos (Descarga directa en TXT o CSV + Limpieza de Firebase) -->
-        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-3.5">
+        <!-- Generador Múltiple de Códigos -->
+        <div class="bg-[#04100f] border border-amber-400/20 rounded-2xl p-4 space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h4 class="font-extrabold text-xs text-amber-400 uppercase tracking-wider flex items-center gap-2">
+            <h4 class="font-extrabold text-xs text-amber-300 uppercase tracking-wider flex items-center gap-2">
               <i class="fa-solid fa-ticket"></i>
               <span>Generador de Códigos de Recompensa (Lotes o Individuales)</span>
             </h4>
-            <button type="button" id="btn-purge-used-codes" class="px-3 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-[11px] font-bold text-rose-300 border border-rose-500/30 flex items-center gap-1.5 cursor-pointer transition" title="Elimina de Firebase todos los códigos que ya fueron cobrados por los alumnos">
+            <button type="button" id="btn-purge-used-codes" class="px-3 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-[11px] font-bold text-rose-200 border border-rose-400/35 flex items-center gap-1.5 cursor-pointer transition">
               <i class="fa-solid fa-broom"></i>
               <span>Eliminar Códigos Ya Cobrados de Firebase</span>
             </button>
@@ -499,32 +617,31 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
             <div>
-              <label for="gen-task-id" class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">ID Tarea</label>
-              <input type="text" id="gen-task-id" placeholder="Ej. TAREA01" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm uppercase text-white focus:border-amber-500 focus:outline-none">
+              <label for="gen-task-id" class="block text-[10px] font-bold text-emerald-200/75 uppercase tracking-wider mb-1">ID Tarea</label>
+              <input type="text" id="gen-task-id" placeholder="Ej. TAREA01" class="w-full px-3.5 py-2.5 rounded-xl bg-[#091c18] border border-emerald-400/25 text-sm uppercase text-white focus:border-amber-400 focus:outline-none">
             </div>
             <div>
-              <label for="gen-task-coins" class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Monedas por Código</label>
-              <input type="number" id="gen-task-coins" min="1" placeholder="Ej. 50" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm text-white focus:border-amber-500 focus:outline-none">
+              <label for="gen-task-coins" class="block text-[10px] font-bold text-emerald-200/75 uppercase tracking-wider mb-1">Monedas por Código</label>
+              <input type="number" id="gen-task-coins" min="1" placeholder="Ej. 50" class="w-full px-3.5 py-2.5 rounded-xl bg-[#091c18] border border-emerald-400/25 text-sm text-white focus:border-amber-400 focus:outline-none">
             </div>
             <div>
-              <label for="gen-code-qty" class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Cantidad a Generar</label>
-              <input type="number" id="gen-code-qty" min="1" max="100" value="1" placeholder="Ej. 30" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm text-white focus:border-amber-500 focus:outline-none">
+              <label for="gen-code-qty" class="block text-[10px] font-bold text-emerald-200/75 uppercase tracking-wider mb-1">Cantidad a Generar</label>
+              <input type="number" id="gen-code-qty" min="1" max="100" value="1" placeholder="Ej. 30" class="w-full px-3.5 py-2.5 rounded-xl bg-[#091c18] border border-emerald-400/25 text-sm text-white focus:border-amber-400 focus:outline-none">
             </div>
             <div class="flex items-end">
-              <button type="button" id="btn-gen-code" class="w-full px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm cursor-pointer transition shadow-md shadow-emerald-500/15">
+              <button type="button" id="btn-gen-code" class="w-full px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm cursor-pointer transition">
                 Generar y Registrar
               </button>
             </div>
           </div>
 
-          <!-- Barra de Descarga (TXT / CSV) sin vista previa de códigos -->
-          <div id="generated-codes-box" class="hidden pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2.5">
-            <span class="text-xs font-bold text-emerald-400 flex items-center gap-2">
+          <div id="generated-codes-box" class="hidden pt-3 border-t border-amber-400/15 flex flex-wrap items-center justify-between gap-2.5">
+            <span class="text-xs font-bold text-emerald-300 flex items-center gap-2">
               <i class="fa-solid fa-circle-check"></i>
               <span><span id="generated-codes-count" class="font-black">0</span> códigos listos y registrados en Firebase</span>
             </span>
             <div class="flex flex-wrap gap-2">
-              <button type="button" id="btn-copy-all-codes" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 border border-slate-700 flex items-center gap-1.5 cursor-pointer">
+              <button type="button" id="btn-copy-all-codes" class="px-3 py-1.5 rounded-lg bg-emerald-950 hover:bg-emerald-900 text-xs font-bold text-amber-100 border border-amber-400/25 flex items-center gap-1.5 cursor-pointer">
                 <i class="fa-regular fa-copy"></i>
                 <span>Copiar</span>
               </button>
@@ -532,11 +649,11 @@
                 <i class="fa-solid fa-file-lines"></i>
                 <span>Descargar TXT</span>
               </button>
-              <button type="button" id="btn-download-codes-csv" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-xs font-extrabold text-slate-950 flex items-center gap-1.5 cursor-pointer">
+              <button type="button" id="btn-download-codes-csv" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-xs font-extrabold text-slate-950 flex items-center gap-1.5 cursor-pointer">
                 <i class="fa-solid fa-file-csv"></i>
                 <span>Descargar CSV (Excel)</span>
               </button>
-              <button type="button" id="btn-clear-generated-codes" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-xs font-bold text-rose-300 border border-rose-500/30 cursor-pointer" title="Limpiar lote actual">
+              <button type="button" id="btn-clear-generated-codes" class="px-2.5 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-xs font-bold text-rose-200 border border-rose-400/35 cursor-pointer" title="Limpiar lote actual">
                 <i class="fa-solid fa-trash-can"></i>
               </button>
             </div>
@@ -544,37 +661,37 @@
         </div>
 
         <!-- Asignación Directa de Monedas Oficiales a Casas -->
-        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="bg-[#04100f] border border-amber-400/20 rounded-2xl p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h4 class="font-extrabold text-xs text-amber-400 uppercase tracking-wider flex items-center gap-2">
+            <h4 class="font-extrabold text-xs text-amber-300 uppercase tracking-wider flex items-center gap-2">
               <i class="fa-solid fa-trophy"></i>
               <span>Ajustar Monedas Oficiales Directamente en una Casa</span>
             </h4>
-            <span class="text-[11px] text-slate-400">Suma o resta al marcador en vivo</span>
+            <span class="text-[11px] text-emerald-200/70">Suma o resta al marcador en vivo</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <!-- Casa Pardo -->
-            <div class="bg-amber-950/30 border border-amber-700/50 rounded-xl p-3 space-y-2">
+            <div class="bg-amber-950/35 border border-amber-700/50 rounded-xl p-3 space-y-2">
               <div class="flex items-center justify-between">
                 <span class="font-extrabold text-xs text-amber-400 flex items-center gap-1.5"><i class="fa-solid fa-paw"></i> PARDO</span>
                 <span id="prof-house-pts-pardo" class="text-xs font-black text-white">0 pts</span>
               </div>
               <div class="space-y-1.5 text-[11px]">
-                <div class="flex items-center justify-between bg-emerald-950/40 border border-emerald-500/30 rounded-lg px-2 py-1">
+                <div class="flex items-center justify-between bg-emerald-950/50 border border-emerald-500/30 rounded-lg px-2 py-1">
                   <span class="font-bold text-emerald-300">Semilla <span id="prof-house-pardo-semilla" class="text-white">(0)</span></span>
                   <div class="flex items-center gap-1">
                     <button type="button" data-house-key="pardo" data-coin-type="semilla" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer">-1</button>
                     <button type="button" data-house-key="pardo" data-coin-type="semilla" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-emerald-500/25 hover:bg-emerald-500/45 text-emerald-300 font-black cursor-pointer">+1</button>
                   </div>
                 </div>
-                <div class="flex items-center justify-between bg-blue-950/40 border border-blue-500/30 rounded-lg px-2 py-1">
+                <div class="flex items-center justify-between bg-blue-950/50 border border-blue-500/30 rounded-lg px-2 py-1">
                   <span class="font-bold text-blue-300">Virtud <span id="prof-house-pardo-virtud" class="text-white">(0)</span></span>
                   <div class="flex items-center gap-1">
                     <button type="button" data-house-key="pardo" data-coin-type="virtud" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer">-1</button>
                     <button type="button" data-house-key="pardo" data-coin-type="virtud" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-blue-500/25 hover:bg-blue-500/45 text-blue-300 font-black cursor-pointer">+1</button>
                   </div>
                 </div>
-                <div class="flex items-center justify-between bg-amber-950/40 border border-amber-500/30 rounded-lg px-2 py-1">
+                <div class="flex items-center justify-between bg-amber-950/50 border border-amber-500/30 rounded-lg px-2 py-1">
                   <span class="font-bold text-amber-300">Caballero <span id="prof-house-pardo-caballero" class="text-white">(0)</span></span>
                   <div class="flex items-center gap-1">
                     <button type="button" data-house-key="pardo" data-coin-type="caballero" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer">-1</button>
@@ -585,27 +702,27 @@
             </div>
 
             <!-- Casa Polar -->
-            <div class="bg-sky-950/30 border border-sky-700/50 rounded-xl p-3 space-y-2">
+            <div class="bg-sky-950/35 border border-sky-700/50 rounded-xl p-3 space-y-2">
               <div class="flex items-center justify-between">
                 <span class="font-extrabold text-xs text-sky-400 flex items-center gap-1.5"><i class="fa-solid fa-snowflake"></i> POLAR</span>
                 <span id="prof-house-pts-polar" class="text-xs font-black text-white">0 pts</span>
               </div>
               <div class="space-y-1.5 text-[11px]">
-                <div class="flex items-center justify-between bg-emerald-950/40 border border-emerald-500/30 rounded-lg px-2 py-1">
+                <div class="flex items-center justify-between bg-emerald-950/50 border border-emerald-500/30 rounded-lg px-2 py-1">
                   <span class="font-bold text-emerald-300">Semilla <span id="prof-house-polar-semilla" class="text-white">(0)</span></span>
                   <div class="flex items-center gap-1">
                     <button type="button" data-house-key="polar" data-coin-type="semilla" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer">-1</button>
                     <button type="button" data-house-key="polar" data-coin-type="semilla" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-emerald-500/25 hover:bg-emerald-500/45 text-emerald-300 font-black cursor-pointer">+1</button>
                   </div>
                 </div>
-                <div class="flex items-center justify-between bg-blue-950/40 border border-blue-500/30 rounded-lg px-2 py-1">
+                <div class="flex items-center justify-between bg-blue-950/50 border border-blue-500/30 rounded-lg px-2 py-1">
                   <span class="font-bold text-blue-300">Virtud <span id="prof-house-polar-virtud" class="text-white">(0)</span></span>
                   <div class="flex items-center gap-1">
                     <button type="button" data-house-key="polar" data-coin-type="virtud" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer">-1</button>
                     <button type="button" data-house-key="polar" data-coin-type="virtud" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-blue-500/25 hover:bg-blue-500/45 text-blue-300 font-black cursor-pointer">+1</button>
                   </div>
                 </div>
-                <div class="flex items-center justify-between bg-amber-950/40 border border-amber-500/30 rounded-lg px-2 py-1">
+                <div class="flex items-center justify-between bg-amber-950/50 border border-amber-500/30 rounded-lg px-2 py-1">
                   <span class="font-bold text-amber-300">Caballero <span id="prof-house-polar-caballero" class="text-white">(0)</span></span>
                   <div class="flex items-center gap-1">
                     <button type="button" data-house-key="polar" data-coin-type="caballero" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer">-1</button>
@@ -616,27 +733,27 @@
             </div>
 
             <!-- Casa Kodiak -->
-            <div class="bg-red-950/30 border border-red-700/50 rounded-xl p-3 space-y-2">
+            <div class="bg-red-950/35 border border-red-700/50 rounded-xl p-3 space-y-2">
               <div class="flex items-center justify-between">
                 <span class="font-extrabold text-xs text-red-400 flex items-center gap-1.5"><i class="fa-solid fa-fire"></i> KODIAK</span>
                 <span id="prof-house-pts-kodiak" class="text-xs font-black text-white">0 pts</span>
               </div>
               <div class="space-y-1.5 text-[11px]">
-                <div class="flex items-center justify-between bg-emerald-950/40 border border-emerald-500/30 rounded-lg px-2 py-1">
+                <div class="flex items-center justify-between bg-emerald-950/50 border border-emerald-500/30 rounded-lg px-2 py-1">
                   <span class="font-bold text-emerald-300">Semilla <span id="prof-house-kodiak-semilla" class="text-white">(0)</span></span>
                   <div class="flex items-center gap-1">
                     <button type="button" data-house-key="kodiak" data-coin-type="semilla" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer">-1</button>
                     <button type="button" data-house-key="kodiak" data-coin-type="semilla" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-emerald-500/25 hover:bg-emerald-500/45 text-emerald-300 font-black cursor-pointer">+1</button>
                   </div>
                 </div>
-                <div class="flex items-center justify-between bg-blue-950/40 border border-blue-500/30 rounded-lg px-2 py-1">
+                <div class="flex items-center justify-between bg-blue-950/50 border border-blue-500/30 rounded-lg px-2 py-1">
                   <span class="font-bold text-blue-300">Virtud <span id="prof-house-kodiak-virtud" class="text-white">(0)</span></span>
                   <div class="flex items-center gap-1">
                     <button type="button" data-house-key="kodiak" data-coin-type="virtud" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer">-1</button>
                     <button type="button" data-house-key="kodiak" data-coin-type="virtud" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-blue-500/25 hover:bg-blue-500/45 text-blue-300 font-black cursor-pointer">+1</button>
                   </div>
                 </div>
-                <div class="flex items-center justify-between bg-amber-950/40 border border-amber-500/30 rounded-lg px-2 py-1">
+                <div class="flex items-center justify-between bg-amber-950/50 border border-amber-500/30 rounded-lg px-2 py-1">
                   <span class="font-bold text-amber-300">Caballero <span id="prof-house-kodiak-caballero" class="text-white">(0)</span></span>
                   <div class="flex items-center gap-1">
                     <button type="button" data-house-key="kodiak" data-coin-type="caballero" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer">-1</button>
@@ -647,27 +764,27 @@
             </div>
 
             <!-- Casa Grizzlie -->
-            <div class="bg-emerald-950/30 border border-emerald-700/50 rounded-xl p-3 space-y-2">
+            <div class="bg-emerald-950/35 border border-emerald-700/50 rounded-xl p-3 space-y-2">
               <div class="flex items-center justify-between">
                 <span class="font-extrabold text-xs text-emerald-400 flex items-center gap-1.5"><i class="fa-solid fa-tree"></i> GRIZZLIE</span>
                 <span id="prof-house-pts-grizzlie" class="text-xs font-black text-white">0 pts</span>
               </div>
               <div class="space-y-1.5 text-[11px]">
-                <div class="flex items-center justify-between bg-emerald-950/40 border border-emerald-500/30 rounded-lg px-2 py-1">
+                <div class="flex items-center justify-between bg-emerald-950/50 border border-emerald-500/30 rounded-lg px-2 py-1">
                   <span class="font-bold text-emerald-300">Semilla <span id="prof-house-grizzlie-semilla" class="text-white">(0)</span></span>
                   <div class="flex items-center gap-1">
                     <button type="button" data-house-key="grizzlie" data-coin-type="semilla" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer">-1</button>
                     <button type="button" data-house-key="grizzlie" data-coin-type="semilla" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-emerald-500/25 hover:bg-emerald-500/45 text-emerald-300 font-black cursor-pointer">+1</button>
                   </div>
                 </div>
-                <div class="flex items-center justify-between bg-blue-950/40 border border-blue-500/30 rounded-lg px-2 py-1">
+                <div class="flex items-center justify-between bg-blue-950/50 border border-blue-500/30 rounded-lg px-2 py-1">
                   <span class="font-bold text-blue-300">Virtud <span id="prof-house-grizzlie-virtud" class="text-white">(0)</span></span>
                   <div class="flex items-center gap-1">
                     <button type="button" data-house-key="grizzlie" data-coin-type="virtud" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer">-1</button>
                     <button type="button" data-house-key="grizzlie" data-coin-type="virtud" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-blue-500/25 hover:bg-blue-500/45 text-blue-300 font-black cursor-pointer">+1</button>
                   </div>
                 </div>
-                <div class="flex items-center justify-between bg-amber-950/40 border border-amber-500/30 rounded-lg px-2 py-1">
+                <div class="flex items-center justify-between bg-amber-950/50 border border-amber-500/30 rounded-lg px-2 py-1">
                   <span class="font-bold text-amber-300">Caballero <span id="prof-house-grizzlie-caballero" class="text-white">(0)</span></span>
                   <div class="flex items-center gap-1">
                     <button type="button" data-house-key="grizzlie" data-coin-type="caballero" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer">-1</button>
@@ -677,7 +794,7 @@
               </div>
             </div>
           </div>
-          <p class="text-[11px] text-slate-400">
+          <p class="text-[11px] text-emerald-200/75">
             <strong class="text-emerald-300">Semilla</strong> = 1 pt &bull;
             <strong class="text-blue-300">Virtud</strong> = 50 pts &bull;
             <strong class="text-amber-300">Caballero</strong> = 150 pts
@@ -687,64 +804,64 @@
         <!-- Gestión de Alumnos -->
         <div class="space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <h4 class="font-extrabold text-base text-white">Alumnos Registrados (<span id="prof-students-count">0</span>)</h4>
+            <h4 class="font-extrabold text-base text-amber-100">Alumnos Registrados (<span id="prof-students-count">0</span>)</h4>
             <div class="flex flex-wrap gap-2">
               <button type="button" id="btn-export-csv" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-2 transition cursor-pointer">
                 <i class="fa-solid fa-file-excel"></i>
                 <span>Descargar Excel (CSV)</span>
               </button>
-              <button type="button" id="btn-ask-clear-activity" class="px-4 py-2 rounded-xl bg-amber-600/20 hover:bg-amber-600/35 text-amber-300 border border-amber-500/30 font-bold text-xs transition cursor-pointer">
+              <button type="button" id="btn-ask-clear-activity" class="px-4 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 text-amber-200 border border-amber-400/35 font-bold text-xs transition cursor-pointer">
                 Limpiar Historial
               </button>
-              <button type="button" id="btn-ask-reset-houses" class="px-4 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600/35 text-rose-400 border border-rose-500/30 font-bold text-xs transition cursor-pointer">
+              <button type="button" id="btn-ask-reset-houses" class="px-4 py-2 rounded-xl bg-rose-600/25 hover:bg-rose-600/40 text-rose-300 border border-rose-400/35 font-bold text-xs transition cursor-pointer">
                 Reiniciar Puntos de Casas
               </button>
             </div>
           </div>
 
-          <div id="confirm-clear-activity-banner" class="hidden bg-amber-950/60 border border-amber-500/40 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
-            <p class="text-xs sm:text-sm text-amber-200 font-semibold">¿Confirmas que deseas borrar todo el registro de actividad reciente del banco?</p>
+          <div id="confirm-clear-activity-banner" class="hidden bg-amber-950/75 border border-amber-400/40 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+            <p class="text-xs sm:text-sm text-amber-100 font-semibold">¿Confirmas que deseas borrar todo el registro de actividad reciente del banco?</p>
             <div class="flex gap-2">
-              <button type="button" id="btn-confirm-clear-activity" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-slate-950 text-xs font-extrabold cursor-pointer">Sí, limpiar historial</button>
-              <button type="button" id="btn-cancel-clear-activity" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold cursor-pointer">Cancelar</button>
+              <button type="button" id="btn-confirm-clear-activity" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold cursor-pointer">Sí, limpiar historial</button>
+              <button type="button" id="btn-cancel-clear-activity" class="px-3 py-1.5 rounded-lg bg-emerald-950 hover:bg-emerald-900 text-amber-100 text-xs font-bold cursor-pointer">Cancelar</button>
             </div>
           </div>
 
-          <div id="confirm-reset-banner" class="hidden bg-rose-950/60 border border-rose-500/40 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
-            <p class="text-xs sm:text-sm text-rose-200 font-semibold">¿Confirmas que deseas poner en 0 los puntos y monedas oficiales de las 4 casas?</p>
+          <div id="confirm-reset-banner" class="hidden bg-rose-950/75 border border-rose-400/40 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+            <p class="text-xs sm:text-sm text-rose-100 font-semibold">¿Confirmas que deseas poner en 0 los puntos y monedas oficiales de las 4 casas?</p>
             <div class="flex gap-2">
               <button type="button" id="btn-confirm-reset" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold cursor-pointer">Sí, reiniciar</button>
-              <button type="button" id="btn-cancel-reset" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold cursor-pointer">Cancelar</button>
+              <button type="button" id="btn-cancel-reset" class="px-3 py-1.5 rounded-lg bg-emerald-950 hover:bg-emerald-900 text-amber-100 text-xs font-bold cursor-pointer">Cancelar</button>
             </div>
           </div>
 
-          <div id="confirm-delete-user-banner" class="hidden bg-rose-950/60 border border-rose-500/40 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
-            <p id="confirm-delete-user-text" class="text-xs sm:text-sm text-rose-200 font-semibold"></p>
+          <div id="confirm-delete-user-banner" class="hidden bg-rose-950/75 border border-rose-400/40 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+            <p id="confirm-delete-user-text" class="text-xs sm:text-sm text-rose-100 font-semibold"></p>
             <div class="flex gap-2">
               <button type="button" id="btn-confirm-delete-user" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold cursor-pointer">Sí, eliminar alumno</button>
-              <button type="button" id="btn-cancel-delete-user" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold cursor-pointer">Cancelar</button>
+              <button type="button" id="btn-cancel-delete-user" class="px-3 py-1.5 rounded-lg bg-emerald-950 hover:bg-emerald-900 text-amber-100 text-xs font-bold cursor-pointer">Cancelar</button>
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center justify-between gap-2.5 bg-slate-950/70 border border-slate-800 rounded-xl p-3">
+          <div class="flex flex-wrap items-center justify-between gap-2.5 bg-[#04100f] border border-amber-400/20 rounded-xl p-3">
             <div class="relative flex-1 min-w-[200px]">
-              <i class="fa-solid fa-magnifying-glass text-slate-500 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-              <input type="text" id="prof-search-student" placeholder="Buscar por apellido, nombre o usuario..." class="w-full pl-9 pr-3.5 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs sm:text-sm text-white focus:border-amber-500 focus:outline-none">
+              <i class="fa-solid fa-magnifying-glass text-emerald-300/60 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input type="text" id="prof-search-student" placeholder="Buscar por apellido, nombre o usuario..." class="w-full pl-9 pr-3.5 py-2 rounded-lg bg-[#091c18] border border-emerald-400/25 text-xs sm:text-sm text-white focus:border-amber-400 focus:outline-none">
             </div>
             <div class="flex items-center gap-2">
-              <select id="prof-filter-group" class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs sm:text-sm text-white font-semibold focus:border-amber-500 focus:outline-none cursor-pointer">
+              <select id="prof-filter-group" class="px-3 py-2 rounded-lg bg-[#091c18] border border-emerald-400/25 text-xs sm:text-sm text-white font-semibold focus:border-amber-400 focus:outline-none cursor-pointer">
                 <option value="ALL">Todos los grupos</option>
                 <option value="A">Grupo A</option>
                 <option value="B">Grupo B</option>
                 <option value="C">Grupo C</option>
               </select>
-              <button type="button" id="prof-clear-filters" class="hidden px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300 cursor-pointer">Limpiar</button>
+              <button type="button" id="prof-clear-filters" class="hidden px-3 py-2 rounded-lg bg-emerald-950 hover:bg-emerald-900 text-xs font-bold text-amber-100 cursor-pointer">Limpiar</button>
             </div>
           </div>
 
-          <div class="overflow-x-auto max-h-80 border border-slate-800 rounded-xl bg-slate-950">
+          <div class="overflow-x-auto max-h-80 border border-amber-400/20 rounded-xl bg-[#04100f]">
             <table class="w-full text-left text-xs sm:text-sm">
-              <thead class="bg-slate-900 text-slate-400 text-xs uppercase sticky top-0 z-10">
+              <thead class="bg-[#091c18] text-amber-200/80 text-xs uppercase sticky top-0 z-10">
                 <tr>
                   <th class="p-3">Alumno</th>
                   <th class="p-3">Grupo</th>
@@ -757,9 +874,9 @@
                   <th class="p-3 text-right">Acciones</th>
                 </tr>
               </thead>
-              <tbody id="prof-students-table" class="divide-y divide-slate-800/80">
+              <tbody id="prof-students-table" class="divide-y divide-amber-400/10">
                 <tr>
-                  <td colspan="9" class="p-6 text-center text-slate-500 italic">Aún no hay alumnos registrados.</td>
+                  <td colspan="9" class="p-6 text-center text-emerald-200/50 italic">Aún no hay alumnos registrados.</td>
                 </tr>
               </tbody>
             </table>
@@ -812,6 +929,7 @@
 
     const appId = "banco-matematico";
 
+    /* COLORES OFICIALES DE LAS 4 CASAS CONSERVADOS INTACTOS */
     const HOUSES_META = {
       pardo: {
         name: "PARDO",
@@ -865,33 +983,58 @@
       caballero: { label: "Caballero Cedros", cost: 1500, points: 150 }
     };
 
-    // NIEVE DECORATIVA CON BOTÓN DE CONTROL
-    let snowEnabled = localStorage.getItem("bm_snow") !== "false";
+    // AMBIENTE DECORATIVO NAVIDEÑO + RÁFAGA FESTIVA
+    let xmasEnabled = localStorage.getItem("bm_xmas") !== "false";
 
-    function initSnowEffect() {
-      const container = document.getElementById("snow-container");
-      const toggleBtn = document.getElementById("btn-toggle-snow");
+    function triggerXmasBurst() {
+      if (!xmasEnabled) return;
+      const icons = ["🎄", "🎁", "❄️", "⭐", "🔔"];
+      const centerX = window.innerWidth / 2;
+      const centerY = window.innerHeight / 2;
+
+      for (let i = 0; i < 16; i++) {
+        const el = document.createElement("span");
+        el.className = "xmas-burst";
+        el.textContent = icons[i % icons.length];
+        const angle = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.4;
+        const dist = 110 + Math.random() * 140;
+        el.style.left = `${centerX}px`;
+        el.style.top = `${centerY}px`;
+        el.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
+        el.style.setProperty("--ty", `${Math.sin(angle) * dist - 60}px`);
+        el.style.setProperty("--rot", `${(Math.random() - 0.5) * 90}deg`);
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1450);
+      }
+    }
+
+    function initXmasEffect() {
+      const container = document.getElementById("xmas-container");
+      const scenery = document.getElementById("xmas-scenery");
+      const toggleBtn = document.getElementById("btn-toggle-xmas");
       if (!container) return;
 
       function renderSnow() {
         container.innerHTML = "";
-        if (!snowEnabled) {
+        if (scenery) scenery.classList.toggle("hidden", !xmasEnabled);
+
+        if (!xmasEnabled) {
           if (toggleBtn) toggleBtn.classList.add("opacity-50");
           return;
         }
         if (toggleBtn) toggleBtn.classList.remove("opacity-50");
 
-        const flakesCount = 24;
-        const symbols = ["❄", "❅", "❆", "•"];
-        for (let i = 0; i < flakesCount; i++) {
-          const flake = document.createElement("span");
-          flake.className = "snowflake";
-          flake.textContent = symbols[i % symbols.length];
-          flake.style.left = `${Math.random() * 100}vw`;
-          flake.style.fontSize = `${Math.random() * 10 + 9}px`;
-          flake.style.animationDuration = `${Math.random() * 10 + 10}s`;
-          flake.style.animationDelay = `${Math.random() * 10}s`;
-          container.appendChild(flake);
+        const count = 28;
+        const symbols = ["❄", "❅", "❆", "✨", "•"];
+        for (let i = 0; i < count; i++) {
+          const el = document.createElement("span");
+          el.className = "xmas-snowflake";
+          el.textContent = symbols[i % symbols.length];
+          el.style.left = `${Math.random() * 100}vw`;
+          el.style.fontSize = `${Math.random() * 9 + 10}px`;
+          el.style.animationDuration = `${Math.random() * 10 + 10}s`;
+          el.style.animationDelay = `${Math.random() * 10}s`;
+          container.appendChild(el);
         }
       }
 
@@ -899,8 +1042,8 @@
 
       if (toggleBtn) {
         toggleBtn.addEventListener("click", () => {
-          snowEnabled = !snowEnabled;
-          localStorage.setItem("bm_snow", String(snowEnabled));
+          xmasEnabled = !xmasEnabled;
+          localStorage.setItem("bm_xmas", String(xmasEnabled));
           renderSnow();
         });
       }
@@ -965,7 +1108,7 @@
       if (!activitySection || !activityList || !rightSidebar || !mainGrid) return;
 
       if (isLoggedIn) {
-        activitySection.className = "w-full flex flex-col bg-slate-900/85 border border-slate-800/90 rounded-3xl p-4 sm:p-5 shadow-2xl";
+        activitySection.className = "w-full flex flex-col xmas-panel backdrop-blur-sm border rounded-3xl p-4 sm:p-5";
         activityList.className = "flex flex-col gap-2 overflow-y-auto max-h-[230px] pr-1";
         if (claimCard) {
           rightSidebar.insertBefore(activitySection, claimCard);
@@ -973,7 +1116,7 @@
           rightSidebar.appendChild(activitySection);
         }
       } else {
-        activitySection.className = "xl:col-span-12 w-full flex flex-col bg-slate-900/85 border border-slate-800/90 rounded-3xl p-4 sm:p-5 shadow-2xl";
+        activitySection.className = "xl:col-span-12 w-full flex flex-col xmas-panel backdrop-blur-sm border rounded-3xl p-4 sm:p-5";
         activityList.className = "flex flex-col gap-2 overflow-y-auto min-h-[120px] max-h-[175px] pr-1";
         mainGrid.appendChild(activitySection);
       }
@@ -985,8 +1128,8 @@
       toast.textContent = msg;
       toast.className = `fixed bottom-5 right-5 z-50 px-5 py-3.5 rounded-xl font-bold text-xs sm:text-sm shadow-2xl border transition-all max-w-sm ${
         type === "error"
-          ? "bg-rose-950 border-rose-500 text-rose-200"
-          : "bg-emerald-950 border-emerald-500 text-emerald-200"
+          ? "bg-rose-950 border-rose-400 text-rose-100"
+          : "bg-[#092922] border-amber-400 text-amber-100"
       }`;
       toast.classList.remove("hidden");
       clearTimeout(toast._timer);
@@ -1087,8 +1230,8 @@
         const isLeader = h.points > 0 && h.points === leaderPoints;
         const membersLabel = `${h.members} ${h.members === 1 ? "integrante" : "integrantes"}`;
         return `
-          <div class="house-card bg-slate-950/90 border ${isLeader ? "border-amber-400 shadow-lg shadow-amber-500/15" : h.border} rounded-2xl p-4 sm:p-5 relative overflow-hidden flex flex-col justify-between gap-3">
-            ${isLeader ? '<div class="absolute top-2.5 right-2.5 text-amber-400 text-xs flex items-center gap-1" title="Casa Líder"><span>⭐</span><i class="fa-solid fa-crown"></i></div>' : `<div class="absolute top-2.5 right-2.5 text-xs opacity-65" aria-hidden="true">${h.festiveBadge}</div>`}
+          <div class="house-card bg-[#051214]/95 border ${isLeader ? "border-amber-300 leader-xmas-glow" : h.border} rounded-2xl p-4 sm:p-5 relative overflow-hidden flex flex-col justify-between gap-3">
+            ${isLeader ? '<div class="absolute top-2.5 right-2.5 text-amber-300 text-xs flex items-center gap-1 star-twinkle" title="Casa Líder"><span class="text-sm">⭐</span><i class="fa-solid fa-crown text-amber-300"></i></div>' : `<div class="absolute top-2.5 right-2.5 text-xs opacity-75" aria-hidden="true">${h.festiveBadge}</div>`}
             <div>
               <div class="flex items-center justify-between gap-2.5">
                 <div class="flex items-center gap-3 min-w-0">
@@ -1096,8 +1239,8 @@
                     <i class="fa-solid ${h.icon}"></i>
                   </div>
                   <div class="min-w-0">
-                    <h3 class="font-extrabold text-sm sm:text-base tracking-wide ${h.text} truncate">${h.name}</h3>
-                    <p class="text-xs text-slate-400">${membersLabel}</p>
+                    <h3 class="font-festive font-black text-sm sm:text-base tracking-wide ${h.text} truncate">${h.name}</h3>
+                    <p class="text-xs text-slate-300/80">${membersLabel}</p>
                   </div>
                 </div>
                 <div class="text-right shrink-0">
@@ -1109,16 +1252,16 @@
                 <div class="h-full ${h.bar} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
               </div>
             </div>
-            <div class="grid grid-cols-3 gap-2 pt-3 border-t border-slate-800/80 text-center">
-              <div class="bg-emerald-950/40 border border-emerald-700/40 rounded-xl py-1.5 px-2" title="Monedas Semilla Cedros (1 pt c/u)">
+            <div class="grid grid-cols-3 gap-2 pt-3 border-t border-amber-400/15 text-center">
+              <div class="bg-emerald-950/50 border border-emerald-700/45 rounded-xl py-1.5 px-2" title="Monedas Semilla Cedros (1 pt c/u)">
                 <p class="text-[9px] font-bold text-emerald-400 uppercase tracking-wide">Semilla</p>
                 <p class="text-xs sm:text-sm font-black text-white">${h.semilla}</p>
               </div>
-              <div class="bg-blue-950/40 border border-blue-700/40 rounded-xl py-1.5 px-2" title="Monedas Virtud Cedros (50 pts c/u)">
+              <div class="bg-blue-950/50 border border-blue-700/45 rounded-xl py-1.5 px-2" title="Monedas Virtud Cedros (50 pts c/u)">
                 <p class="text-[9px] font-bold text-blue-400 uppercase tracking-wide">Virtud</p>
                 <p class="text-xs sm:text-sm font-black text-white">${h.virtud}</p>
               </div>
-              <div class="bg-amber-950/40 border border-amber-600/40 rounded-xl py-1.5 px-2" title="Monedas Caballero Cedros (150 pts c/u)">
+              <div class="bg-amber-950/50 border border-amber-600/45 rounded-xl py-1.5 px-2" title="Monedas Caballero Cedros (150 pts c/u)">
                 <p class="text-[9px] font-bold text-amber-400 uppercase tracking-wide">Caballero</p>
                 <p class="text-xs sm:text-sm font-black text-white">${h.caballero}</p>
               </div>
@@ -1140,7 +1283,7 @@
       const items = rawItems.sort((a, b) => (Number(b.timestamp) || 0) - (Number(a.timestamp) || 0));
 
       if (!items || items.length === 0) {
-        container.innerHTML = '<div class="py-8 text-center text-slate-500 italic text-xs col-span-full">Sin movimientos recientes.</div>';
+        container.innerHTML = '<div class="py-8 text-center text-emerald-200/50 italic text-xs col-span-full">Sin movimientos recientes.</div>';
         return;
       }
 
@@ -1175,18 +1318,18 @@
         if (isCompactSidebarActivity) {
           const cleanTxt = txt.replace(/\s*\([A-Z]+\)\s*$/i, "");
           return `
-            <div class="bg-slate-950/90 hover:bg-slate-950 border border-slate-800/90 hover:border-slate-700 rounded-xl px-3 py-2.5 flex items-start gap-2.5 transition shadow-sm">
+            <div class="bg-[#051412]/90 hover:bg-[#071c19] border border-amber-400/15 hover:border-amber-400/35 rounded-xl px-3 py-2.5 flex items-start gap-2.5 transition shadow-sm">
               <div class="w-7 h-7 rounded-lg ${meta.bg} border ${meta.border} flex items-center justify-center ${meta.text} text-xs shrink-0 mt-0.5">
                 <i class="fa-solid ${actionIcon}"></i>
               </div>
               <div class="min-w-0 flex-1">
-                <p class="text-xs text-slate-100 font-medium leading-snug break-words">${escapeHtml(cleanTxt)}</p>
+                <p class="text-xs text-amber-50 font-medium leading-snug break-words">${escapeHtml(cleanTxt)}</p>
                 <div class="flex items-center justify-between gap-2 mt-1.5">
                   <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-extrabold uppercase tracking-wider ${meta.bg} ${meta.text} border ${meta.border}">
                     <i class="fa-solid ${meta.icon} text-[8px]"></i>
                     ${meta.name}
                   </span>
-                  ${dateLabel ? `<span class="text-[10px] font-mono text-slate-400 shrink-0">${escapeHtml(dateLabel)}</span>` : ""}
+                  ${dateLabel ? `<span class="text-[10px] font-mono text-emerald-200/60 shrink-0">${escapeHtml(dateLabel)}</span>` : ""}
                 </div>
               </div>
             </div>
@@ -1194,19 +1337,19 @@
         }
 
         return `
-          <div class="group bg-slate-950/90 hover:bg-slate-950 border border-slate-800/90 hover:border-slate-700 rounded-xl px-3 py-2 flex items-center justify-between gap-3 transition shadow-sm">
+          <div class="group bg-[#051412]/90 hover:bg-[#071c19] border border-amber-400/15 hover:border-amber-400/35 rounded-xl px-3 py-2 flex items-center justify-between gap-3 transition shadow-sm">
             <div class="flex items-center gap-2.5 min-w-0">
               <div class="w-7 h-7 rounded-lg ${meta.bg} border ${meta.border} flex items-center justify-center ${meta.text} text-xs shrink-0">
                 <i class="fa-solid ${actionIcon}"></i>
               </div>
-              <p class="text-xs text-slate-200 font-medium truncate">${escapeHtml(txt)}</p>
+              <p class="text-xs text-amber-50 font-medium truncate">${escapeHtml(txt)}</p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
               <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider ${meta.bg} ${meta.text} border ${meta.border}">
                 <i class="fa-solid ${meta.icon} text-[9px]"></i>
                 ${meta.name}
               </span>
-              ${dateLabel ? `<span class="hidden sm:inline text-[11px] font-mono text-slate-500">${escapeHtml(dateLabel)}</span>` : ""}
+              ${dateLabel ? `<span class="hidden sm:inline text-[11px] font-mono text-emerald-200/60">${escapeHtml(dateLabel)}</span>` : ""}
             </div>
           </div>
         `;
@@ -1285,7 +1428,7 @@
       useLocalFallback = true;
       const badge = document.getElementById("connection-badge");
       if (badge) {
-        badge.className = "text-[11px] font-semibold text-amber-400 bg-amber-950/60 px-2.5 py-0.5 rounded-full border border-amber-500/30 flex items-center gap-1.5";
+        badge.className = "text-[11px] font-semibold text-amber-300 bg-amber-950/75 px-2.5 py-0.5 rounded-full border border-amber-400/35 flex items-center gap-1.5";
         badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span>Modo Local${reason ? ` (${escapeHtml(reason)})` : ""}</span>`;
       }
       const savedHouses = localStorage.getItem("bm_houses");
@@ -1327,7 +1470,7 @@
     }
 
     async function initApp() {
-      initSnowEffect();
+      initXmasEffect();
       renderHouses();
       try {
         const activeConfig = getActiveFirebaseConfig();
@@ -1445,11 +1588,11 @@
       document.getElementById("form-login").classList.toggle("hidden", !isLogin);
       document.getElementById("form-register").classList.toggle("hidden", isLogin);
       document.getElementById("tab-login").className = isLogin
-        ? "py-3.5 text-xs sm:text-sm font-extrabold text-amber-400 border-b-2 border-amber-400 bg-slate-900 transition flex items-center justify-center gap-2 cursor-pointer"
-        : "py-3.5 text-xs sm:text-sm font-extrabold text-slate-400 hover:text-slate-200 border-b-2 border-transparent transition flex items-center justify-center gap-2 cursor-pointer";
+        ? "py-3.5 text-xs sm:text-sm font-extrabold text-amber-300 border-b-2 border-amber-400 bg-[#091a17] transition flex items-center justify-center gap-2 cursor-pointer"
+        : "py-3.5 text-xs sm:text-sm font-extrabold text-emerald-200/70 hover:text-amber-100 border-b-2 border-transparent transition flex items-center justify-center gap-2 cursor-pointer";
       document.getElementById("tab-register").className = !isLogin
-        ? "py-3.5 text-xs sm:text-sm font-extrabold text-emerald-400 border-b-2 border-emerald-400 bg-slate-900 transition flex items-center justify-center gap-2 cursor-pointer"
-        : "py-3.5 text-xs sm:text-sm font-extrabold text-slate-400 hover:text-slate-200 border-b-2 border-transparent transition flex items-center justify-center gap-2 cursor-pointer";
+        ? "py-3.5 text-xs sm:text-sm font-extrabold text-emerald-300 border-b-2 border-emerald-400 bg-[#091a17] transition flex items-center justify-center gap-2 cursor-pointer"
+        : "py-3.5 text-xs sm:text-sm font-extrabold text-emerald-200/70 hover:text-amber-100 border-b-2 border-transparent transition flex items-center justify-center gap-2 cursor-pointer";
     }
 
     document.getElementById("tab-login").addEventListener("click", () => switchAuthTab("login"));
@@ -1517,6 +1660,7 @@
         document.getElementById("generated-username-display").textContent = generatedUsername;
         document.getElementById("welcome-modal").classList.remove("hidden");
         loadStudentDashboard();
+        triggerXmasBurst();
       } catch (err) {
         showToast("Ocurrió un problema al registrar. Intenta de nuevo.", "error");
       } finally {
@@ -1542,7 +1686,7 @@
       const pass = document.getElementById("login-pass").value;
 
       submitBtn.disabled = true;
-      submitBtn.textContent = "Verificando...";
+      submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Verificando...</span>';
 
       try {
         const userObj = await getStudentByUsername(username);
@@ -1555,10 +1699,10 @@
         await subscribeToCurrentStudent(username);
         document.getElementById("form-login").reset();
         loadStudentDashboard();
-        showToast(`¡Bienvenido de nuevo, ${currentUser.nombre}!`, "success");
+        showToast(`¡Feliz Navidad, ${currentUser.nombre}! 🎄`, "success");
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = "Entrar a mi Bóveda";
+        submitBtn.innerHTML = '<i class="fa-solid fa-gift"></i><span>Entrar a mi Cuenta</span>';
       }
     });
 
@@ -1658,10 +1802,10 @@
       document.getElementById("claimed-count").textContent = claimed.length;
       const listEl = document.getElementById("claimed-tasks-list");
       if (claimed.length === 0) {
-        listEl.innerHTML = '<span class="text-xs text-slate-500 italic">Aún no has cobrado tareas.</span>';
+        listEl.innerHTML = '<span class="text-xs text-emerald-200/50 italic">Aún no has cobrado tareas.</span>';
       } else {
         listEl.innerHTML = claimed.map((t) => `
-          <span class="px-3 py-1 rounded-lg bg-emerald-950/60 border border-emerald-500/30 text-emerald-300 font-mono text-xs font-bold">
+          <span class="px-3 py-1 rounded-lg bg-emerald-950/75 border border-emerald-400/35 text-emerald-200 font-mono text-xs font-bold">
             <i class="fa-solid fa-circle-check mr-1"></i>${escapeHtml(t)}
           </span>
         `).join("");
@@ -1786,7 +1930,8 @@
 
         document.getElementById("reward-code-input").value = "";
         loadStudentDashboard();
-        showToast(`¡Cobro exitoso! +${creditedCoins} monedas añadidas a tu bóveda`, "success");
+        triggerXmasBurst();
+        showToast(`¡Cobro exitoso! +${creditedCoins} monedas añadidas a tu cuenta 🎄`, "success");
       } catch (err) {
         if (err && err.message === "CODE_NOT_FOUND") {
           showToast("Código inexistente o no autorizado por el profesor", "error");
@@ -1851,13 +1996,13 @@
       const iconBox = document.getElementById("buy-modal-icon");
 
       if (coinType === "semilla") {
-        iconBox.className = "w-11 h-11 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-xl shrink-0";
+        iconBox.className = "w-11 h-11 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center text-xl shrink-0";
         iconBox.innerHTML = '<i class="fa-solid fa-seedling"></i>';
       } else if (coinType === "virtud") {
-        iconBox.className = "w-11 h-11 rounded-2xl bg-blue-500/20 border border-blue-500/40 text-blue-400 flex items-center justify-center text-xl shrink-0";
+        iconBox.className = "w-11 h-11 rounded-2xl bg-blue-500/20 border border-blue-400/40 text-blue-300 flex items-center justify-center text-xl shrink-0";
         iconBox.innerHTML = '<i class="fa-solid fa-tree"></i>';
       } else {
-        iconBox.className = "w-11 h-11 rounded-2xl bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center text-xl shrink-0";
+        iconBox.className = "w-11 h-11 rounded-2xl bg-amber-500/20 border border-amber-400/40 text-amber-300 flex items-center justify-center text-xl shrink-0";
         iconBox.innerHTML = '<i class="fa-solid fa-shield-halved"></i>';
       }
 
@@ -1975,7 +2120,8 @@
 
         closeBuyCoinModal();
         loadStudentDashboard();
-        showToast(`¡Compraste ${qty} ${coinMeta.label}! +${totalPoints} pts para ${houseName}`, "success");
+        triggerXmasBurst();
+        showToast(`¡Compraste ${qty} ${coinMeta.label}! +${totalPoints} pts para ${houseName} 🎁`, "success");
       } catch (err) {
         showToast("No se pudo completar la compra. Intenta de nuevo.", "error");
       } finally {
@@ -2038,7 +2184,7 @@
       }
     });
 
-    // GENERADOR MÚLTIPLE DE CÓDIGOS, DESCARGA (TXT / CSV) Y PURGA DE USADOS
+    // GENERADOR MÚLTIPLE DE CÓDIGOS
     function updateGeneratedCodesBar() {
       const box = document.getElementById("generated-codes-box");
       const countEl = document.getElementById("generated-codes-count");
@@ -2311,7 +2457,7 @@
       }
 
       if (!allStudentsCache || allStudentsCache.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="9" class="p-6 text-center text-slate-500 italic">Aún no hay alumnos registrados.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="9" class="p-6 text-center text-emerald-200/50 italic">Aún no hay alumnos registrados.</td></tr>';
         return;
       }
 
@@ -2328,7 +2474,7 @@
       });
 
       if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="9" class="p-6 text-center text-slate-500 italic">No se encontraron alumnos con ese filtro.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="9" class="p-6 text-center text-emerald-200/50 italic">No se encontraron alumnos con ese filtro.</td></tr>';
         return;
       }
 
@@ -2338,13 +2484,13 @@
         const pc = st.purchasedCoins || { semilla: 0, virtud: 0, caballero: 0 };
 
         return `
-          <tr class="hover:bg-slate-900/70">
+          <tr class="hover:bg-emerald-950/50">
             <td class="p-3 font-bold text-white whitespace-nowrap">${escapeHtml(st.apellido)} ${escapeHtml(st.nombre)}</td>
             <td class="p-3 font-extrabold text-amber-300 text-center">${st.group ? escapeHtml(st.group) : "-"}</td>
-            <td class="p-3 font-mono text-amber-400 text-xs">${escapeHtml(st.username)}</td>
+            <td class="p-3 font-mono text-amber-300 text-xs">${escapeHtml(st.username)}</td>
             <td class="p-3 font-mono text-xs whitespace-nowrap">
               <span class="text-slate-300">${isRevealed ? escapeHtml(st.pass) : "••••••"}</span>
-              <button type="button" data-user="${escapeHtml(st.username)}" class="btn-toggle-pass ml-2 text-slate-400 hover:text-white cursor-pointer" title="Ver/Ocultar contraseña">
+              <button type="button" data-user="${escapeHtml(st.username)}" class="btn-toggle-pass ml-2 text-emerald-200/60 hover:text-white cursor-pointer" title="Ver/Ocultar contraseña">
                 <i class="fa-solid ${isRevealed ? "fa-eye-slash" : "fa-eye"}"></i>
               </button>
             </td>
@@ -2357,12 +2503,12 @@
               <span class="text-blue-400 font-bold" title="Virtud Cedros">V:${pc.virtud || 0}</span> &bull;
               <span class="text-amber-400 font-bold" title="Caballero Cedros">C:${pc.caballero || 0}</span>
             </td>
-            <td class="p-3 text-slate-400 text-xs">${(st.claimedTasks || []).length}</td>
+            <td class="p-3 text-emerald-200/70 text-xs">${(st.claimedTasks || []).length}</td>
             <td class="p-3 text-right whitespace-nowrap">
               <div class="inline-flex items-center justify-end gap-1">
-                <button type="button" data-user="${escapeHtml(st.username)}" data-delta="-1" class="btn-adj-coins px-2 py-1 rounded bg-rose-500/20 hover:bg-rose-500/35 text-rose-400 font-bold text-xs cursor-pointer">-1</button>
-                <button type="button" data-user="${escapeHtml(st.username)}" data-delta="1" class="btn-adj-coins px-2 py-1 rounded bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-400 font-bold text-xs cursor-pointer">+1</button>
-                <div class="inline-flex items-center bg-slate-900 border border-slate-700 rounded-lg p-0.5 ml-1">
+                <button type="button" data-user="${escapeHtml(st.username)}" data-delta="-1" class="btn-adj-coins px-2 py-1 rounded bg-rose-500/20 hover:bg-rose-500/35 text-rose-300 font-bold text-xs cursor-pointer">-1</button>
+                <button type="button" data-user="${escapeHtml(st.username)}" data-delta="1" class="btn-adj-coins px-2 py-1 rounded bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 font-bold text-xs cursor-pointer">+1</button>
+                <div class="inline-flex items-center bg-[#091c18] border border-emerald-400/25 rounded-lg p-0.5 ml-1">
                   <input type="number" min="1" placeholder="Cant." data-user-input="${escapeHtml(st.username)}" class="input-custom-coins w-14 px-1.5 py-0.5 bg-transparent text-white text-xs font-mono text-center focus:outline-none">
                   <button type="button" data-user="${escapeHtml(st.username)}" data-mode="sub" class="btn-custom-coins px-1.5 py-0.5 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-extrabold text-[11px] cursor-pointer">-Quitar</button>
                   <button type="button" data-user="${escapeHtml(st.username)}" data-mode="add" class="btn-custom-coins ml-0.5 px-1.5 py-0.5 rounded bg-emerald-500/25 hover:bg-emerald-500/45 text-emerald-300 font-extrabold text-[11px] cursor-pointer">+Dar</button>
