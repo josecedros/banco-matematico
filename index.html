@@ -428,18 +428,61 @@
 
       <!-- Contenido del Panel Docente -->
       <div id="prof-content-box" class="hidden space-y-6">
-        <!-- Generador Manual de Códigos (Validados en la Nube) -->
-        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-3">
-          <h4 class="font-extrabold text-xs text-amber-400 uppercase tracking-wider">Generador de Código de Recompensa (Validado en Firebase)</h4>
-          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
-            <input type="text" id="gen-task-id" placeholder="ID Tarea (ej. TAREA01)" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm uppercase text-white focus:border-amber-500 focus:outline-none">
-            <input type="number" id="gen-task-coins" min="1" placeholder="Monedas (ej. 50)" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm text-white focus:border-amber-500 focus:outline-none">
-            <button type="button" id="btn-gen-code" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm cursor-pointer">
-              Generar y Registrar
-            </button>
-            <input type="text" id="gen-code-result" readonly placeholder="Código generado..." class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm font-mono text-amber-400">
+        <!-- Generador Múltiple de Códigos (Validados en la Nube) -->
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-extrabold text-xs text-amber-400 uppercase tracking-wider flex items-center gap-2">
+              <i class="fa-solid fa-ticket"></i>
+              <span>Generador de Códigos de Recompensa (Lotes o Individuales)</span>
+            </h4>
+            <span class="text-[11px] text-slate-400">Cada código es único, de un solo uso y se registra en Firebase</span>
           </div>
-          <p class="text-xs text-slate-400">Cada código se registra automáticamente en Firebase y es de un solo uso.</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <div>
+              <label for="gen-task-id" class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">ID Tarea</label>
+              <input type="text" id="gen-task-id" placeholder="Ej. TAREA01" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm uppercase text-white focus:border-amber-500 focus:outline-none">
+            </div>
+            <div>
+              <label for="gen-task-coins" class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Monedas por Código</label>
+              <input type="number" id="gen-task-coins" min="1" placeholder="Ej. 50" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm text-white focus:border-amber-500 focus:outline-none">
+            </div>
+            <div>
+              <label for="gen-code-qty" class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Cantidad a Generar</label>
+              <input type="number" id="gen-code-qty" min="1" max="100" value="1" placeholder="Ej. 30" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm text-white focus:border-amber-500 focus:outline-none">
+            </div>
+            <div class="flex items-end">
+              <button type="button" id="btn-gen-code" class="w-full px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm cursor-pointer transition shadow-md shadow-emerald-500/15">
+                Generar y Registrar
+              </button>
+            </div>
+          </div>
+
+          <!-- Lista de Códigos Generados y Botones de Descarga -->
+          <div id="generated-codes-box" class="hidden pt-3 border-t border-slate-800/80 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-300">
+                Códigos generados en esta sesión (<span id="generated-codes-count" class="text-amber-400">0</span>):
+              </span>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" id="btn-copy-all-codes" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 border border-slate-700 flex items-center gap-1.5 cursor-pointer">
+                  <i class="fa-regular fa-copy"></i>
+                  <span>Copiar Todos</span>
+                </button>
+                <button type="button" id="btn-download-codes-csv" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-xs font-extrabold text-slate-950 flex items-center gap-1.5 cursor-pointer">
+                  <i class="fa-solid fa-file-csv"></i>
+                  <span>Descargar Lista (Excel/CSV)</span>
+                </button>
+                <button type="button" id="btn-clear-generated-codes" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-xs font-bold text-rose-300 border border-rose-500/30 cursor-pointer" title="Limpiar lista visual">
+                  <i class="fa-solid fa-trash-can"></i>
+                </button>
+              </div>
+            </div>
+
+            <div id="generated-codes-list" class="max-h-44 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 pr-1">
+              <!-- Códigos generados dinámicamente -->
+            </div>
+          </div>
         </div>
 
         <!-- Asignación Directa de Monedas Oficiales a Casas -->
@@ -797,6 +840,7 @@
     let currentUser = null;
     let housesData = createDefaultHousesState();
     let allStudentsCache = [];
+    let generatedCodesBatch = [];
     let pendingUrlCode = null;
     let userPendingDeletion = null;
     let unsubscribeStudentsListener = null;
@@ -1840,7 +1884,7 @@
       document.getElementById("professor-modal").classList.remove("hidden");
     });
 
-   document.getElementById("btn-close-prof").addEventListener("click", async () => {
+    document.getElementById("btn-close-prof").addEventListener("click", async () => {
       if (unsubscribeStudentsListener) {
         unsubscribeStudentsListener();
         unsubscribeStudentsListener = null;
@@ -1888,42 +1932,147 @@
       }
     });
 
+    // GENERADOR MÚLTIPLE DE CÓDIGOS Y DESCARGA DE LISTA
+    function renderGeneratedCodesList() {
+      const box = document.getElementById("generated-codes-box");
+      const listEl = document.getElementById("generated-codes-list");
+      const countEl = document.getElementById("generated-codes-count");
+
+      if (!generatedCodesBatch || generatedCodesBatch.length === 0) {
+        box.classList.add("hidden");
+        listEl.innerHTML = "";
+        countEl.textContent = "0";
+        return;
+      }
+
+      box.classList.remove("hidden");
+      countEl.textContent = String(generatedCodesBatch.length);
+
+      listEl.innerHTML = generatedCodesBatch.map((item, idx) => `
+        <div class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="font-mono text-xs font-extrabold text-amber-400 truncate">${escapeHtml(item.code)}</p>
+            <p class="text-[10px] text-slate-400">#${idx + 1} &bull; ${escapeHtml(item.taskId)} &bull; <span class="text-emerald-400 font-bold">${item.coins} mon.</span></p>
+          </div>
+          <button type="button" data-single-code="${escapeHtml(item.code)}" class="btn-copy-single-code px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs shrink-0 cursor-pointer" title="Copiar este código">
+            <i class="fa-regular fa-copy"></i>
+          </button>
+        </div>
+      `).join("");
+
+      document.querySelectorAll(".btn-copy-single-code").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          copyTextFallback(btn.dataset.singleCode);
+          showToast(`Código ${btn.dataset.singleCode} copiado`, "success");
+        });
+      });
+    }
+
     document.getElementById("btn-gen-code").addEventListener("click", async () => {
       const taskId = document.getElementById("gen-task-id").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
       const coins = parseInt(document.getElementById("gen-task-coins").value, 10);
+      const qty = parseInt(document.getElementById("gen-code-qty").value, 10) || 1;
+
       if (!taskId || isNaN(coins) || coins <= 0) {
         showToast("Ingresa un ID de tarea válido y cantidad de monedas", "error");
+        return;
+      }
+      if (qty < 1 || qty > 100) {
+        showToast("Puedes generar entre 1 y 100 códigos a la vez", "error");
         return;
       }
 
       const btn = document.getElementById("btn-gen-code");
       btn.disabled = true;
-      btn.textContent = "Guardando...";
+      btn.textContent = qty > 1 ? `Generando (${qty})...` : "Guardando...";
 
       try {
-        const nonce = generateUniqueNonce();
-        const code = `MAT-${taskId}-${coins}-${nonce}`;
+        const newItems = [];
+        const usedNonces = new Set();
 
-        if (db && auth && auth.currentUser && !auth.currentUser.isAnonymous) {
-          await setDoc(doc(db, "artifacts", appId, "public", "data", "valid_codes", code), {
+        for (let i = 0; i < qty; i++) {
+          let nonce = generateUniqueNonce();
+          while (usedNonces.has(nonce)) {
+            nonce = generateUniqueNonce();
+          }
+          usedNonces.add(nonce);
+
+          const code = `MAT-${taskId}-${coins}-${nonce}`;
+          const record = {
             code,
             taskId,
             coins,
             used: false,
             createdAt: Date.now()
-          });
+          };
+          newItems.push(record);
         }
 
-        document.getElementById("gen-code-result").value = code;
-        copyTextFallback(code);
-        showToast("Código único registrado en Firebase y copiado", "success");
+        if (db && auth && auth.currentUser && !auth.currentUser.isAnonymous) {
+          await Promise.all(
+            newItems.map((item) =>
+              setDoc(doc(db, "artifacts", appId, "public", "data", "valid_codes", item.code), item)
+            )
+          );
+        }
+
+        generatedCodesBatch = [...newItems, ...generatedCodesBatch];
+        renderGeneratedCodesList();
+
+        if (qty === 1) {
+          copyTextFallback(newItems[0].code);
+          showToast("Código único registrado en Firebase y copiado", "success");
+        } else {
+          showToast(`¡${qty} códigos únicos registrados en Firebase!`, "success");
+        }
       } catch (err) {
-        console.error("Error registrando código:", err);
-        showToast("Error al guardar código en Firebase. Revisa tus Reglas.", "error");
+        console.error("Error registrando códigos:", err);
+        showToast("Error al guardar códigos en Firebase. Revisa tus Reglas.", "error");
       } finally {
         btn.disabled = false;
         btn.textContent = "Generar y Registrar";
       }
+    });
+
+    document.getElementById("btn-copy-all-codes").addEventListener("click", () => {
+      if (!generatedCodesBatch.length) return;
+      const text = generatedCodesBatch.map((item) => item.code).join("\n");
+      copyTextFallback(text);
+      showToast(`${generatedCodesBatch.length} códigos copiados al portapapeles`, "success");
+    });
+
+    document.getElementById("btn-download-codes-csv").addEventListener("click", () => {
+      if (!generatedCodesBatch.length) return;
+      const headers = ["Numero", "Codigo_Unico", "ID_Tarea", "Monedas", "Estado", "Fecha_Creacion"];
+      const rows = generatedCodesBatch.map((item, index) => {
+        const fecha = new Date(item.createdAt).toLocaleString("es-MX");
+        return [
+          index + 1,
+          `"${item.code}"`,
+          `"${item.taskId}"`,
+          item.coins,
+          `"Disponible (1 uso)"`,
+          `"${fecha}"`
+        ];
+      });
+      const csvContent = "\uFEFF" + [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const firstTask = generatedCodesBatch[0]?.taskId || "TAREA";
+      a.href = url;
+      a.download = `Codigos_${firstTask}_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Lista de códigos descargada en CSV (Excel)", "success");
+    });
+
+    document.getElementById("btn-clear-generated-codes").addEventListener("click", () => {
+      generatedCodesBatch = [];
+      renderGeneratedCodesList();
+      showToast("Lista visual limpiada (los códigos siguen activos en Firebase)", "success");
     });
 
     document.querySelectorAll(".btn-prof-house-coin").forEach((btn) => {
@@ -1998,7 +2147,6 @@
           renderStudentsTable();
           renderHouses();
 
-          // Sincroniza el conteo exacto de integrantes en el documento público
           try {
             const housesRef = doc(db, "artifacts", appId, "public", "data", "houses", "scores");
             await setDoc(housesRef, { members: counts }, { merge: true });
