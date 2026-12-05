@@ -428,7 +428,7 @@
 
       <!-- Contenido del Panel Docente -->
       <div id="prof-content-box" class="hidden space-y-6">
-        <!-- Generador Múltiple de Códigos (Validados en la Nube) -->
+        <!-- Generador Múltiple de Códigos (Descarga directa en TXT o CSV sin lista visual) -->
         <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h4 class="font-extrabold text-xs text-amber-400 uppercase tracking-wider flex items-center gap-2">
@@ -458,29 +458,28 @@
             </div>
           </div>
 
-          <!-- Lista de Códigos Generados y Botones de Descarga -->
-          <div id="generated-codes-box" class="hidden pt-3 border-t border-slate-800/80 space-y-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-bold text-slate-300">
-                Códigos generados en esta sesión (<span id="generated-codes-count" class="text-amber-400">0</span>):
-              </span>
-              <div class="flex flex-wrap gap-2">
-                <button type="button" id="btn-copy-all-codes" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 border border-slate-700 flex items-center gap-1.5 cursor-pointer">
-                  <i class="fa-regular fa-copy"></i>
-                  <span>Copiar Todos</span>
-                </button>
-                <button type="button" id="btn-download-codes-csv" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-xs font-extrabold text-slate-950 flex items-center gap-1.5 cursor-pointer">
-                  <i class="fa-solid fa-file-csv"></i>
-                  <span>Descargar Lista (Excel/CSV)</span>
-                </button>
-                <button type="button" id="btn-clear-generated-codes" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-xs font-bold text-rose-300 border border-rose-500/30 cursor-pointer" title="Limpiar lista visual">
-                  <i class="fa-solid fa-trash-can"></i>
-                </button>
-              </div>
-            </div>
-
-            <div id="generated-codes-list" class="max-h-44 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 pr-1">
-              <!-- Códigos generados dinámicamente -->
+          <!-- Barra de Descarga (TXT / CSV) sin vista previa de códigos -->
+          <div id="generated-codes-box" class="hidden pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2.5">
+            <span class="text-xs font-bold text-emerald-400 flex items-center gap-2">
+              <i class="fa-solid fa-circle-check"></i>
+              <span><span id="generated-codes-count" class="font-black">0</span> códigos listos y registrados en Firebase</span>
+            </span>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="btn-copy-all-codes" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 border border-slate-700 flex items-center gap-1.5 cursor-pointer">
+                <i class="fa-regular fa-copy"></i>
+                <span>Copiar</span>
+              </button>
+              <button type="button" id="btn-download-codes-txt" class="px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-xs font-extrabold text-slate-950 flex items-center gap-1.5 cursor-pointer">
+                <i class="fa-solid fa-file-lines"></i>
+                <span>Descargar TXT</span>
+              </button>
+              <button type="button" id="btn-download-codes-csv" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-xs font-extrabold text-slate-950 flex items-center gap-1.5 cursor-pointer">
+                <i class="fa-solid fa-file-csv"></i>
+                <span>Descargar CSV (Excel)</span>
+              </button>
+              <button type="button" id="btn-clear-generated-codes" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-xs font-bold text-rose-300 border border-rose-500/30 cursor-pointer" title="Limpiar lote actual">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
             </div>
           </div>
         </div>
@@ -1932,40 +1931,19 @@
       }
     });
 
-    // GENERADOR MÚLTIPLE DE CÓDIGOS Y DESCARGA DE LISTA
-    function renderGeneratedCodesList() {
+    // GENERADOR MÚLTIPLE DE CÓDIGOS Y DESCARGA (TXT / CSV)
+    function updateGeneratedCodesBar() {
       const box = document.getElementById("generated-codes-box");
-      const listEl = document.getElementById("generated-codes-list");
       const countEl = document.getElementById("generated-codes-count");
 
       if (!generatedCodesBatch || generatedCodesBatch.length === 0) {
         box.classList.add("hidden");
-        listEl.innerHTML = "";
         countEl.textContent = "0";
         return;
       }
 
       box.classList.remove("hidden");
       countEl.textContent = String(generatedCodesBatch.length);
-
-      listEl.innerHTML = generatedCodesBatch.map((item, idx) => `
-        <div class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
-          <div class="min-w-0">
-            <p class="font-mono text-xs font-extrabold text-amber-400 truncate">${escapeHtml(item.code)}</p>
-            <p class="text-[10px] text-slate-400">#${idx + 1} &bull; ${escapeHtml(item.taskId)} &bull; <span class="text-emerald-400 font-bold">${item.coins} mon.</span></p>
-          </div>
-          <button type="button" data-single-code="${escapeHtml(item.code)}" class="btn-copy-single-code px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs shrink-0 cursor-pointer" title="Copiar este código">
-            <i class="fa-regular fa-copy"></i>
-          </button>
-        </div>
-      `).join("");
-
-      document.querySelectorAll(".btn-copy-single-code").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          copyTextFallback(btn.dataset.singleCode);
-          showToast(`Código ${btn.dataset.singleCode} copiado`, "success");
-        });
-      });
     }
 
     document.getElementById("btn-gen-code").addEventListener("click", async () => {
@@ -2017,13 +1995,13 @@
         }
 
         generatedCodesBatch = [...newItems, ...generatedCodesBatch];
-        renderGeneratedCodesList();
+        updateGeneratedCodesBar();
 
         if (qty === 1) {
           copyTextFallback(newItems[0].code);
           showToast("Código único registrado en Firebase y copiado", "success");
         } else {
-          showToast(`¡${qty} códigos únicos registrados en Firebase!`, "success");
+          showToast(`¡${qty} códigos registrados! Listos para descargar en TXT o CSV`, "success");
         }
       } catch (err) {
         console.error("Error registrando códigos:", err);
@@ -2039,6 +2017,22 @@
       const text = generatedCodesBatch.map((item) => item.code).join("\n");
       copyTextFallback(text);
       showToast(`${generatedCodesBatch.length} códigos copiados al portapapeles`, "success");
+    });
+
+    document.getElementById("btn-download-codes-txt").addEventListener("click", () => {
+      if (!generatedCodesBatch.length) return;
+      const txtContent = generatedCodesBatch.map((item) => item.code).join("\r\n");
+      const blob = new Blob([txtContent], { type: "text/plain;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const firstTask = generatedCodesBatch[0]?.taskId || "TAREA";
+      a.href = url;
+      a.download = `Codigos_${firstTask}_${new Date().toISOString().slice(0, 10)}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Archivo TXT descargado correctamente", "success");
     });
 
     document.getElementById("btn-download-codes-csv").addEventListener("click", () => {
@@ -2066,13 +2060,13 @@
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast("Lista de códigos descargada en CSV (Excel)", "success");
+      showToast("Archivo CSV (Excel) descargado correctamente", "success");
     });
 
     document.getElementById("btn-clear-generated-codes").addEventListener("click", () => {
       generatedCodesBatch = [];
-      renderGeneratedCodesList();
-      showToast("Lista visual limpiada (los códigos siguen activos en Firebase)", "success");
+      updateGeneratedCodesBar();
+      showToast("Lote limpiado (los códigos siguen activos en Firebase)", "success");
     });
 
     document.querySelectorAll(".btn-prof-house-coin").forEach((btn) => {
