@@ -6,59 +6,58 @@
   <title>Banco Matemático y Copa de Casas</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body {
-      font-family: 'Inter', sans-serif;
-      background-color: #050c0a;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #091322;
       background-image:
-        radial-gradient(circle at 14% 8%, rgba(220, 38, 38, 0.22), transparent 38%),
-        radial-gradient(circle at 86% 10%, rgba(245, 158, 11, 0.22), transparent 40%),
-        radial-gradient(circle at 50% 50%, rgba(6, 78, 59, 0.18), transparent 65%),
-        radial-gradient(circle at 50% 96%, rgba(16, 185, 129, 0.16), transparent 48%),
-        linear-gradient(180deg, #040a08 0%, #091512 52%, #050c0a 100%);
+        radial-gradient(circle at 14% 8%, rgba(225, 29, 72, 0.28), transparent 40%),
+        radial-gradient(circle at 86% 10%, rgba(56, 189, 248, 0.26), transparent 42%),
+        radial-gradient(circle at 50% 42%, rgba(186, 230, 253, 0.12), transparent 60%),
+        radial-gradient(circle at 50% 96%, rgba(255, 255, 255, 0.16), transparent 46%),
+        linear-gradient(180deg, #07101e 0%, #0d1d35 50%, #07101c 100%);
     }
     .font-festive {
-      font-family: 'Cinzel Decorative', Georgia, serif;
+      font-family: 'Mountains of Christmas', cursive, Georgia, serif;
+      letter-spacing: 0.03em;
     }
     .house-card {
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
       position: relative;
-      background-image: linear-gradient(155deg, rgba(15, 29, 25, 0.94) 0%, rgba(7, 15, 13, 0.98) 100%);
+      background-image: linear-gradient(155deg, rgba(15, 31, 56, 0.94) 0%, rgba(8, 17, 32, 0.98) 100%);
     }
     .house-card:hover {
       transform: translateY(-5px) scale(1.01);
-      box-shadow: 0 18px 38px -10px rgba(245, 158, 11, 0.32), 0 0 18px rgba(251, 191, 36, 0.15);
+      box-shadow: 0 18px 38px -10px rgba(56, 189, 248, 0.35), 0 0 22px rgba(255, 255, 255, 0.2);
     }
     .luxury-gold-border {
       box-shadow:
-        0 0 0 1px rgba(251, 191, 36, 0.32),
-        inset 0 1px 0 0 rgba(254, 240, 138, 0.14),
+        0 0 0 1.5px rgba(186, 230, 253, 0.32),
+        0 0 0 3px rgba(255, 255, 255, 0.06),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
         0 22px 48px -14px rgba(0, 0, 0, 0.85);
     }
     .luxury-crimson-gold {
-      background: linear-gradient(135deg, rgba(127, 29, 29, 0.42) 0%, rgba(11, 23, 20, 0.95) 55%, rgba(120, 53, 15, 0.35) 100%);
-      border: 1px solid rgba(251, 191, 36, 0.42);
-      box-shadow: 0 12px 30px -10px rgba(220, 38, 38, 0.28), inset 0 1px 0 rgba(253, 224, 71, 0.2);
+      background: linear-gradient(135deg, rgba(190, 18, 60, 0.45) 0%, rgba(12, 26, 48, 0.96) 55%, rgba(2, 132, 199, 0.38) 100%);
+      border: 1.5px solid rgba(186, 230, 253, 0.48);
+      box-shadow: 0 12px 30px -10px rgba(56, 189, 248, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.24);
     }
+    /* Barra estilo Candy Cane Americano Puro (Rojo Caramelo y Blanco Nieve) */
     .festive-garland-bar {
-      height: 6px;
+      height: 8px;
       background: repeating-linear-gradient(
-        90deg,
-        #7f1d1d 0px,
-        #dc2626 16px,
-        #f59e0b 16px,
-        #fef08a 24px,
-        #064e3b 24px,
-        #10b981 40px,
-        #f59e0b 40px,
-        #fef08a 48px
+        -45deg,
+        #e11d48 0px,
+        #e11d48 14px,
+        #ffffff 14px,
+        #ffffff 28px
       );
-      box-shadow: 0 2px 12px rgba(245, 158, 11, 0.35);
+      box-shadow: 0 2px 14px rgba(225, 29, 72, 0.45);
     }
     @keyframes twinkleGlow {
-      0%, 100% { opacity: 0.4; transform: scale(0.9); }
-      50% { opacity: 1; transform: scale(1.22); }
+      0%, 100% { opacity: 0.35; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.35); }
     }
     @keyframes goldShimmer {
       0% { background-position: 0% 50%; }
@@ -67,27 +66,31 @@
     }
     .gold-shimmer-text {
       background-size: 200% auto;
-      animation: goldShimmer 5s ease-in-out infinite;
+      animation: goldShimmer 4.5s ease-in-out infinite;
     }
+    /* Luces navideñas estilo bulbos C9 multicolor de casa americana */
     .fairy-light {
-      animation: twinkleGlow 2.2s ease-in-out infinite;
+      width: 9px;
+      height: 12px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      animation: twinkleGlow 1.8s ease-in-out infinite;
     }
-    .fairy-light:nth-child(2n) { animation-delay: 0.55s; }
-    .fairy-light:nth-child(3n) { animation-delay: 1.1s; }
-    .fairy-light:nth-child(4n) { animation-delay: 1.65s; }
+    .fairy-light:nth-child(2n) { animation-delay: 0.45s; }
+    .fairy-light:nth-child(3n) { animation-delay: 0.9s; }
+    .fairy-light:nth-child(4n) { animation-delay: 1.35s; }
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: #06100d;
+      background: #091511;
     }
     ::-webkit-scrollbar-thumb {
-      background: linear-gradient(180deg, #991b1b, #d97706);
+      background: linear-gradient(180deg, #dc2626, #16a34a);
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #fbbf24;
+      background: #f87171;
     }
   </style>
 </head>
@@ -96,44 +99,46 @@
   <canvas id="christmas-snow-canvas" class="fixed inset-0 pointer-events-none z-[60]" aria-hidden="true"></canvas>
 
   <!-- Barra de Navegación Edición Gala Navideña -->
-  <nav class="bg-[#0b1714]/90 backdrop-blur-md border-b border-amber-500/30 sticky top-0 z-40 shadow-lg shadow-black/40">
+  <nav class="bg-[#0b182c]/90 backdrop-blur-md border-b border-sky-300/30 sticky top-0 z-40 shadow-lg shadow-black/40">
     <div class="festive-garland-bar w-full"></div>
-    <!-- Serie de luces navideñas cálidas -->
-    <div class="max-w-7xl mx-auto px-6 flex justify-between items-center h-1.5 overflow-hidden opacity-85 pointer-events-none" aria-hidden="true">
-      <span class="fairy-light w-1.5 h-1.5 rounded-full bg-amber-300 shadow-[0_0_8px_#fcd34d]"></span>
-      <span class="fairy-light w-1.5 h-1.5 rounded-full bg-rose-500 shadow-[0_0_8px_#f43f5e]"></span>
-      <span class="fairy-light w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
-      <span class="fairy-light w-1.5 h-1.5 rounded-full bg-amber-300 shadow-[0_0_8px_#fcd34d]"></span>
-      <span class="fairy-light w-1.5 h-1.5 rounded-full bg-rose-500 shadow-[0_0_8px_#f43f5e]"></span>
-      <span class="fairy-light w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
-      <span class="fairy-light w-1.5 h-1.5 rounded-full bg-amber-300 shadow-[0_0_8px_#fcd34d]"></span>
-      <span class="fairy-light w-1.5 h-1.5 rounded-full bg-rose-500 shadow-[0_0_8px_#f43f5e]"></span>
-      <span class="fairy-light w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
-      <span class="fairy-light w-1.5 h-1.5 rounded-full bg-amber-300 shadow-[0_0_8px_#fcd34d]"></span>
-      <span class="fairy-light w-1.5 h-1.5 rounded-full bg-rose-500 shadow-[0_0_8px_#f43f5e]"></span>
-      <span class="fairy-light w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+    <!-- Serie de focos navideños estilo North Pole Ice & Candy Cane (Blanco Cálido, Azul Hielo y Rojo Caramelo) -->
+    <div class="max-w-7xl mx-auto px-4 flex justify-between items-center h-3.5 overflow-hidden opacity-95 pointer-events-none" aria-hidden="true">
+      <span class="fairy-light bg-white shadow-[0_0_10px_#ffffff]"></span>
+      <span class="fairy-light bg-rose-500 shadow-[0_0_10px_#f43f5e]"></span>
+      <span class="fairy-light bg-sky-300 shadow-[0_0_10px_#7dd3fc]"></span>
+      <span class="fairy-light bg-amber-200 shadow-[0_0_10px_#fde68a]"></span>
+      <span class="fairy-light bg-white shadow-[0_0_10px_#ffffff]"></span>
+      <span class="fairy-light bg-rose-500 shadow-[0_0_10px_#f43f5e]"></span>
+      <span class="fairy-light bg-sky-300 shadow-[0_0_10px_#7dd3fc]"></span>
+      <span class="fairy-light bg-amber-200 shadow-[0_0_10px_#fde68a]"></span>
+      <span class="fairy-light bg-white shadow-[0_0_10px_#ffffff]"></span>
+      <span class="fairy-light bg-rose-500 shadow-[0_0_10px_#f43f5e]"></span>
+      <span class="fairy-light bg-sky-300 shadow-[0_0_10px_#7dd3fc]"></span>
+      <span class="fairy-light bg-amber-200 shadow-[0_0_10px_#fde68a]"></span>
+      <span class="fairy-light bg-white shadow-[0_0_10px_#ffffff]"></span>
+      <span class="fairy-light bg-rose-500 shadow-[0_0_10px_#f43f5e]"></span>
     </div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3.5">
-        <div class="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-rose-800 via-red-900 to-amber-900 border border-amber-400/60 flex items-center justify-center text-amber-300 text-lg shrink-0 shadow-md shadow-amber-500/20">
-          <i class="fa-solid fa-sleigh"></i>
-          <span class="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-amber-400 text-slate-950 text-[9px] flex items-center justify-center shadow">
-            <i class="fa-solid fa-star"></i>
+        <div class="relative w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-600 via-red-600 to-sky-700 border-2 border-white/85 flex items-center justify-center text-white text-xl shrink-0 shadow-lg shadow-sky-500/30">
+          <i class="fa-solid fa-candy-cane"></i>
+          <span class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-white text-red-600 text-[10px] flex items-center justify-center shadow border border-red-400">
+            <i class="fa-solid fa-snowflake"></i>
           </span>
         </div>
         <div>
           <div class="flex items-center gap-2 flex-wrap">
-            <h1 class="font-festive font-black text-base sm:text-lg tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-200 to-amber-400 gold-shimmer-text leading-tight drop-shadow-[0_2px_10px_rgba(251,191,36,0.35)]">Banco Matemático</h1>
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-rose-950/90 text-amber-300 border border-amber-400/40 flex items-center gap-1">
-              <i class="fa-solid fa-holly-berry text-rose-400 text-[9px]"></i> Gala Navideña
+            <h1 class="font-festive font-bold text-xl sm:text-2xl tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-white via-sky-200 to-rose-200 gold-shimmer-text leading-tight drop-shadow-[0_2px_10px_rgba(125,211,252,0.45)]">MathBank</h1>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-red-600/90 text-white border border-white/60 flex items-center gap-1 shadow-sm">
+              <i class="fa-solid fa-chalkboard-user text-amber-200 text-[9px]"></i> Edición Navidad
             </span>
           </div>
-          <p class="text-xs text-emerald-200/75">Copa de Casas &bull; Pardo, Polar, Kodiak y Grizzlie</p>
+          <p class="text-xs text-sky-100/85 font-semibold">Copa de Casas Navideña &bull; Pardo, Polar, Kodiak y Grizzlie</p>
         </div>
       </div>
       <div class="flex items-center gap-2.5">
-        <button type="button" id="btn-profesor" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-950 to-slate-900 hover:from-emerald-900 hover:to-slate-800 text-xs sm:text-sm font-bold text-amber-200 border border-amber-500/40 transition flex items-center gap-2 cursor-pointer shadow-md">
-          <i class="fa-solid fa-hat-wizard text-amber-400"></i>
+        <button type="button" id="btn-profesor" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-rose-600 to-sky-700 hover:from-rose-500 hover:to-sky-600 text-xs sm:text-sm font-extrabold text-white border border-white/60 transition flex items-center gap-2 cursor-pointer shadow-md shadow-sky-900/40">
+          <i class="fa-solid fa-chalkboard-user text-amber-200"></i>
           <span>Profesor</span>
         </button>
         <button type="button" id="btn-logout" class="hidden px-3.5 py-2 rounded-xl bg-rose-950/70 hover:bg-rose-900/80 text-xs sm:text-sm font-bold text-rose-200 border border-rose-500/40 transition flex items-center gap-2 cursor-pointer">
@@ -150,14 +155,14 @@
       <!-- Columna Principal -->
       <div class="xl:col-span-8 min-w-0 w-full flex flex-col gap-5">
         <!-- Marcador en Vivo de las 4 Casas -->
-        <section class="bg-[#0b1714]/85 backdrop-blur-md border border-amber-500/30 luxury-gold-border rounded-3xl p-5 sm:p-6 flex flex-col justify-between flex-1 relative overflow-hidden">
-          <div class="absolute -top-10 -right-10 text-amber-500/5 text-9xl pointer-events-none select-none" aria-hidden="true">
-            <i class="fa-solid fa-snowflake"></i>
+        <section class="bg-[#0b182c]/85 backdrop-blur-md border border-sky-300/30 luxury-gold-border rounded-3xl p-5 sm:p-6 flex flex-col justify-between flex-1 relative overflow-hidden">
+          <div class="absolute -top-8 -right-8 text-white/5 text-9xl pointer-events-none select-none" aria-hidden="true">
+            <i class="fa-solid fa-snowman"></i>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4 relative z-10">
-            <h2 class="text-sm sm:text-base font-extrabold flex items-center gap-2 tracking-wide text-amber-100">
-              <i class="fa-solid fa-trophy text-amber-400 text-base drop-shadow-[0_0_8px_rgba(251,191,36,0.6)]"></i>
-              <span>MARCADOR OFICIAL &bull; COPA NAVIDEÑA DE CASAS</span>
+            <h2 class="text-sm sm:text-base font-extrabold flex items-center gap-2 tracking-wide text-white">
+              <i class="fa-solid fa-bells text-red-400 text-base drop-shadow-[0_0_8px_rgba(248,113,113,0.75)]"></i>
+              <span>MARCADOR EN VIVO &bull; COPA NAVIDEÑA DE CASAS</span>
             </h2>
             <span id="connection-badge" class="text-[11px] font-semibold text-emerald-300 bg-emerald-950/80 px-2.5 py-0.5 rounded-full border border-amber-400/30 flex items-center gap-1.5">
               <span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span>
@@ -172,13 +177,13 @@
         <!-- Panel del Alumno (Sesión Iniciada) -->
         <section id="student-dashboard" class="hidden space-y-6">
           <div class="grid grid-cols-1 gap-6">
-            <div class="bg-[#0b1714]/90 backdrop-blur-md border border-amber-500/30 luxury-gold-border rounded-3xl p-5 sm:p-6 space-y-4">
+            <div class="bg-[#0b182c]/90 backdrop-blur-md border border-sky-300/30 luxury-gold-border rounded-3xl p-5 sm:p-6 space-y-4">
               <div>
-                <h3 class="text-lg font-extrabold flex items-center gap-2 text-amber-100">
-                  <i class="fa-solid fa-gifts text-rose-400"></i>
-                  <span>Monedas Oficiales del Colegio</span>
+                <h3 class="text-lg font-extrabold flex items-center gap-2 text-white">
+                  <i class="fa-solid fa-stocking text-red-400"></i>
+                  <span>Tienda de la Copa &bull; Monedas Oficiales</span>
                 </h3>
-                <p class="text-xs sm:text-sm text-emerald-100/75 mt-1">Canjea tus monedas de matemáticas por monedas oficiales para <strong id="shop-house-name" class="text-amber-300">tu casa</strong>. <span class="text-amber-300/95 font-semibold">El profesor entregará tus monedas físicas en el próximo corte de pagos en clase.</span></p>
+                <p class="text-xs sm:text-sm text-sky-100/75 mt-1">Canjea tus monedas de matemáticas por monedas oficiales para <strong id="shop-house-name" class="text-amber-300">tu casa</strong>. <span class="text-amber-300/95 font-semibold">El profesor entregará tus monedas físicas en el próximo corte de pagos en clase.</span></p>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <!-- Semilla Cedros -->
@@ -254,7 +259,7 @@
       <!-- Barra Lateral Derecha -->
       <aside id="right-sidebar" class="xl:col-span-4 w-full flex flex-col gap-4">
         <!-- Encabezado de Perfil y Saldo del Alumno -->
-        <div id="student-profile-card" class="hidden bg-[#0b1714]/90 backdrop-blur-md border border-amber-500/35 luxury-gold-border rounded-3xl p-4 sm:p-5 flex flex-col gap-3.5">
+        <div id="student-profile-card" class="hidden bg-[#0b182c]/90 backdrop-blur-md border border-sky-300/35 luxury-gold-border rounded-3xl p-4 sm:p-5 flex flex-col gap-3.5">
           <div class="flex items-center gap-3.5">
             <div id="student-house-badge" class="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl text-white shadow-lg shrink-0">
               <i class="fa-solid fa-paw"></i>
@@ -268,7 +273,7 @@
               <p class="text-xs text-slate-400 font-mono mt-1.5 truncate">Usuario: <span id="student-username" class="text-amber-300 font-bold"></span></p>
             </div>
           </div>
-          <div class="w-full flex items-center justify-between gap-4 bg-slate-950 px-5 py-3.5 rounded-2xl border border-amber-500/30">
+          <div class="w-full flex items-center justify-between gap-4 bg-slate-950 px-5 py-3.5 rounded-2xl border border-sky-300/30">
             <div class="text-left">
               <p class="text-[11px] uppercase font-bold text-slate-400 tracking-wider">Saldo Disponible</p>
               <p class="text-2xl sm:text-3xl font-black text-amber-400 leading-tight mt-0.5"><span id="student-balance">0</span> <span class="text-xs sm:text-sm font-bold text-amber-300">monedas</span></p>
@@ -277,7 +282,7 @@
           </div>
 
           <!-- Monedas por Cobrar en Físico (Se reinicia al hacer corte el profesor) -->
-          <div class="bg-slate-950/90 border border-amber-500/35 rounded-2xl p-3">
+          <div class="bg-slate-950/90 border border-sky-300/35 rounded-2xl p-3">
             <div class="flex items-center justify-between gap-2 mb-2">
               <p class="text-[10px] uppercase font-extrabold text-amber-300 tracking-wider flex items-center gap-1.5">
                 <i class="fa-solid fa-hand-holding-dollar text-amber-400"></i>
@@ -294,7 +299,7 @@
                 <p class="text-[9px] font-bold text-blue-300 uppercase tracking-wide">Virtud</p>
                 <p id="student-pending-virtud" class="text-sm sm:text-base font-black text-white mt-0.5">0</p>
               </div>
-              <div class="bg-amber-950/50 border border-amber-500/35 rounded-xl py-1.5 px-1">
+              <div class="bg-amber-950/50 border border-sky-300/35 rounded-xl py-1.5 px-1">
                 <p class="text-[9px] font-bold text-amber-300 uppercase tracking-wide">Caballero</p>
                 <p id="student-pending-caballero" class="text-sm sm:text-base font-black text-white mt-0.5">0</p>
               </div>
@@ -331,7 +336,7 @@
         </div>
 
         <!-- Sección de Acceso / Registro del Alumno -->
-        <section id="auth-section" class="w-full flex-1 bg-[#0b1714]/90 backdrop-blur-md border border-amber-500/35 luxury-gold-border rounded-3xl overflow-hidden flex flex-col">
+        <section id="auth-section" class="w-full flex-1 bg-[#0b182c]/90 backdrop-blur-md border border-sky-300/35 luxury-gold-border rounded-3xl overflow-hidden flex flex-col">
           <div class="grid grid-cols-2 border-b border-slate-800 bg-slate-950/60 shrink-0">
             <button type="button" id="tab-login" class="py-3.5 text-xs sm:text-sm font-extrabold text-amber-400 border-b-2 border-amber-400 bg-slate-900 transition flex items-center justify-center gap-2 cursor-pointer">
               <i class="fa-solid fa-key"></i>
@@ -431,11 +436,11 @@
         </section>
 
         <!-- Cobrar Código de Tarea -->
-        <div id="claim-code-card" class="hidden bg-[#0b1714]/90 backdrop-blur-md border border-amber-500/35 luxury-gold-border rounded-3xl p-4 sm:p-5 space-y-3.5">
+        <div id="claim-code-card" class="hidden bg-[#0b182c]/90 backdrop-blur-md border border-sky-300/35 luxury-gold-border rounded-3xl p-4 sm:p-5 space-y-3.5">
           <div>
-            <h3 class="text-sm sm:text-base font-extrabold flex items-center gap-2 text-amber-100">
-              <i class="fa-solid fa-candy-cane text-rose-400"></i>
-              <span>Cobrar Monedas de Tarea</span>
+            <h3 class="text-sm sm:text-base font-extrabold flex items-center gap-2 text-white">
+              <i class="fa-solid fa-candy-cane text-red-400"></i>
+              <span>Canjear Código de Tarea</span>
             </h3>
             <p class="text-xs text-slate-400 mt-1">Pega aquí el Código Único de Victoria que recibiste al terminar tu tarea matemática.</p>
           </div>
@@ -455,14 +460,14 @@
       </aside>
 
       <!-- Actividad Reciente del Banco -->
-      <div id="recent-activity-section" class="xl:col-span-12 w-full flex flex-col bg-[#0b1714]/90 backdrop-blur-md border border-amber-500/30 luxury-gold-border rounded-3xl p-4 sm:p-5">
+      <div id="recent-activity-section" class="xl:col-span-12 w-full flex flex-col bg-[#0b182c]/90 backdrop-blur-md border border-sky-300/30 luxury-gold-border rounded-3xl p-4 sm:p-5">
         <div class="flex items-center gap-3 pb-2.5 mb-2.5 border-b border-amber-500/20 shrink-0">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-900/70 to-amber-900/70 border border-amber-400/40 flex items-center justify-center text-amber-300 text-sm shrink-0">
-            <i class="fa-solid fa-bell"></i>
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-600/85 to-sky-700/85 border border-white/55 flex items-center justify-center text-white text-sm shrink-0">
+            <i class="fa-solid fa-chalkboard-user"></i>
           </div>
           <div class="min-w-0">
-            <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-tight text-amber-100 leading-tight">Actividad Reciente</h3>
-            <p class="text-[11px] text-emerald-200/70 leading-tight mt-0.5">Historial cronológico en vivo</p>
+            <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-tight text-white leading-tight">Actividad Reciente del Banco</h3>
+            <p class="text-[11px] text-sky-200/80 leading-tight mt-0.5">Historial cronológico en vivo</p>
           </div>
         </div>
         <div id="recent-activity-list" class="flex flex-col gap-2 overflow-y-auto min-h-[120px] max-h-[175px] pr-1">
@@ -473,8 +478,8 @@
   </main>
 
   <!-- Modal de Bienvenida con Usuario Generado -->
-  <div id="welcome-modal" class="hidden fixed inset-0 bg-[#040a08]/90 backdrop-blur-md z-50 flex items-center justify-center p-4">
-    <div class="bg-[#0b1714] border border-amber-400/60 luxury-gold-border rounded-3xl max-w-sm w-full overflow-hidden text-center shadow-2xl">
+  <div id="welcome-modal" class="hidden fixed inset-0 bg-[#040a14]/90 backdrop-blur-md z-50 flex items-center justify-center p-4">
+    <div class="bg-[#0b182c] border border-amber-400/60 luxury-gold-border rounded-3xl max-w-sm w-full overflow-hidden text-center shadow-2xl">
       <div class="festive-garland-bar w-full"></div>
       <div class="p-6 space-y-4">
       <div class="w-14 h-14 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-2xl mx-auto">
@@ -496,8 +501,8 @@
   </div>
 
   <!-- Modal de Compra de Monedas Oficiales -->
-  <div id="buy-coin-modal" class="hidden fixed inset-0 bg-[#040a08]/90 backdrop-blur-md z-50 flex items-center justify-center p-4">
-    <div class="bg-[#0b1714] border border-amber-500/45 luxury-gold-border rounded-3xl max-w-md w-full overflow-hidden shadow-2xl">
+  <div id="buy-coin-modal" class="hidden fixed inset-0 bg-[#040a14]/90 backdrop-blur-md z-50 flex items-center justify-center p-4">
+    <div class="bg-[#0b182c] border border-sky-300/45 luxury-gold-border rounded-3xl max-w-md w-full overflow-hidden shadow-2xl">
       <div class="festive-garland-bar w-full"></div>
       <div class="p-6 space-y-5">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3.5">
@@ -568,33 +573,33 @@
   </div>
 
   <!-- Modal Panel de Control del Profesor (Edición Gala Navideña) -->
-  <div id="professor-modal" class="hidden fixed inset-0 bg-[#030806]/92 backdrop-blur-md z-50 flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-[#0b1714] border border-amber-500/45 luxury-gold-border rounded-3xl max-w-5xl w-full overflow-hidden my-8 shadow-2xl relative">
+  <div id="professor-modal" class="hidden fixed inset-0 bg-[#030812]/92 backdrop-blur-md z-50 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-[#0b182c] border border-sky-300/45 luxury-gold-border rounded-3xl max-w-5xl w-full overflow-hidden my-8 shadow-2xl relative">
       <div class="festive-garland-bar w-full"></div>
-      <!-- Serie de luces navideñas dentro del panel docente -->
-      <div class="px-6 flex justify-between items-center h-1.5 overflow-hidden opacity-80 pointer-events-none" aria-hidden="true">
-        <span class="fairy-light w-1.5 h-1.5 rounded-full bg-amber-300 shadow-[0_0_8px_#fcd34d]"></span>
-        <span class="fairy-light w-1.5 h-1.5 rounded-full bg-rose-500 shadow-[0_0_8px_#f43f5e]"></span>
-        <span class="fairy-light w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
-        <span class="fairy-light w-1.5 h-1.5 rounded-full bg-amber-300 shadow-[0_0_8px_#fcd34d]"></span>
-        <span class="fairy-light w-1.5 h-1.5 rounded-full bg-rose-500 shadow-[0_0_8px_#f43f5e]"></span>
-        <span class="fairy-light w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
-        <span class="fairy-light w-1.5 h-1.5 rounded-full bg-amber-300 shadow-[0_0_8px_#fcd34d]"></span>
-        <span class="fairy-light w-1.5 h-1.5 rounded-full bg-rose-500 shadow-[0_0_8px_#f43f5e]"></span>
+      <!-- Serie de focos navideños C9 dentro del taller -->
+      <div class="px-6 flex justify-between items-center h-3.5 overflow-hidden opacity-95 pointer-events-none" aria-hidden="true">
+        <span class="fairy-light bg-red-500 shadow-[0_0_10px_#ef4444]"></span>
+        <span class="fairy-light bg-emerald-400 shadow-[0_0_10px_#34d399]"></span>
+        <span class="fairy-light bg-amber-300 shadow-[0_0_10px_#fcd34d]"></span>
+        <span class="fairy-light bg-sky-400 shadow-[0_0_10px_#38bdf8]"></span>
+        <span class="fairy-light bg-red-500 shadow-[0_0_10px_#ef4444]"></span>
+        <span class="fairy-light bg-emerald-400 shadow-[0_0_10px_#34d399]"></span>
+        <span class="fairy-light bg-amber-300 shadow-[0_0_10px_#fcd34d]"></span>
+        <span class="fairy-light bg-sky-400 shadow-[0_0_10px_#38bdf8]"></span>
       </div>
       <div class="p-6 space-y-6">
       <div class="flex items-center justify-between border-b border-amber-500/25 pb-4">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-rose-900 to-amber-900 border border-amber-400/50 flex items-center justify-center text-amber-300 text-lg shadow-md">
-            <i class="fa-solid fa-sleigh"></i>
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-rose-600 to-sky-700 border-2 border-white/80 flex items-center justify-center text-white text-xl shadow-md">
+            <i class="fa-solid fa-chalkboard-user"></i>
           </div>
           <div>
-            <h3 class="font-festive text-base sm:text-xl font-black flex items-center gap-2 text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-200 to-amber-400">
+            <h3 class="font-festive text-xl sm:text-2xl font-bold flex items-center gap-2 text-transparent bg-clip-text bg-gradient-to-r from-white via-sky-200 to-rose-200">
               <span>Panel de Control del Profesor</span>
             </h3>
-            <p class="text-[11px] text-emerald-200/75 flex items-center gap-1.5">
-              <i class="fa-solid fa-holly-berry text-rose-400 text-[10px]"></i>
-              <span>Taller Central de Recompensas &bull; Edición Gala Navideña</span>
+            <p class="text-[11px] text-sky-100/80 flex items-center gap-1.5 font-semibold">
+              <i class="fa-solid fa-candy-cane text-red-400 text-[10px]"></i>
+              <span>Gestión de Alumnos, Códigos y Monedas Oficiales &bull; Edición Navidad</span>
             </p>
           </div>
         </div>
@@ -610,10 +615,10 @@
             <i class="fa-solid fa-key"></i>
           </div>
           <h4 class="font-extrabold text-amber-100 text-base">Acceso Exclusivo Docente</h4>
-          <p class="text-xs text-emerald-100/75">Inicia sesión con tu cuenta de administrador para gestionar alumnos, códigos y cortes navideños.</p>
+          <p class="text-xs text-sky-100/75">Inicia sesión con tu cuenta de administrador para gestionar alumnos, códigos y cortes navideños.</p>
         </div>
-        <input type="email" id="prof-email-input" required autocomplete="email" placeholder="Correo de administrador" class="w-full px-4 py-3 rounded-xl bg-[#060e0c] border border-amber-500/30 text-white text-sm focus:border-amber-400 focus:outline-none">
-        <input type="password" id="prof-password-input" required autocomplete="current-password" placeholder="Contraseña de administrador" class="w-full px-4 py-3 rounded-xl bg-[#060e0c] border border-amber-500/30 text-white text-sm focus:border-amber-400 focus:outline-none">
+        <input type="email" id="prof-email-input" required autocomplete="email" placeholder="Correo de administrador" class="w-full px-4 py-3 rounded-xl bg-[#071120] border border-sky-300/30 text-white text-sm focus:border-amber-400 focus:outline-none">
+        <input type="password" id="prof-password-input" required autocomplete="current-password" placeholder="Contraseña de administrador" class="w-full px-4 py-3 rounded-xl bg-[#071120] border border-sky-300/30 text-white text-sm focus:border-amber-400 focus:outline-none">
         <button type="submit" id="btn-prof-submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 hover:from-amber-400 hover:to-yellow-300 text-slate-950 font-black text-sm cursor-pointer shadow-lg shadow-amber-500/25">
           <i class="fa-solid fa-star mr-1.5"></i>Desbloquear Panel Navideño
         </button>
@@ -622,7 +627,7 @@
       <!-- Contenido del Panel Docente -->
       <div id="prof-content-box" class="hidden space-y-6">
         <!-- Generador Múltiple de Códigos (Descarga directa en TXT o CSV + Limpieza de Firebase) -->
-        <div class="bg-[#07110e]/95 border border-amber-500/30 rounded-2xl p-4 space-y-3.5 shadow-inner">
+        <div class="bg-[#081222]/95 border border-sky-300/30 rounded-2xl p-4 space-y-3.5 shadow-inner">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h4 class="font-extrabold text-xs text-amber-400 uppercase tracking-wider flex items-center gap-2">
               <i class="fa-solid fa-ticket"></i>
@@ -681,7 +686,7 @@
         </div>
 
         <!-- Asignación Directa de Monedas Oficiales a Casas -->
-        <div class="bg-[#07110e]/95 border border-amber-500/30 rounded-2xl p-4 space-y-3 shadow-inner">
+        <div class="bg-[#081222]/95 border border-sky-300/30 rounded-2xl p-4 space-y-3 shadow-inner">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h4 class="font-extrabold text-xs text-amber-400 uppercase tracking-wider flex items-center gap-2">
               <i class="fa-solid fa-trophy"></i>
@@ -711,7 +716,7 @@
                     <button type="button" data-house-key="pardo" data-coin-type="virtud" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-blue-500/25 hover:bg-blue-500/45 text-blue-300 font-black cursor-pointer">+1</button>
                   </div>
                 </div>
-                <div class="flex items-center justify-between bg-amber-950/40 border border-amber-500/30 rounded-lg px-2 py-1">
+                <div class="flex items-center justify-between bg-amber-950/40 border border-sky-300/30 rounded-lg px-2 py-1">
                   <span class="font-bold text-amber-300">Caballero <span id="prof-house-pardo-caballero" class="text-white">(0)</span></span>
                   <div class="flex items-center gap-1">
                     <button type="button" data-house-key="pardo" data-coin-type="caballero" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer">-1</button>
@@ -742,7 +747,7 @@
                     <button type="button" data-house-key="polar" data-coin-type="virtud" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-blue-500/25 hover:bg-blue-500/45 text-blue-300 font-black cursor-pointer">+1</button>
                   </div>
                 </div>
-                <div class="flex items-center justify-between bg-amber-950/40 border border-amber-500/30 rounded-lg px-2 py-1">
+                <div class="flex items-center justify-between bg-amber-950/40 border border-sky-300/30 rounded-lg px-2 py-1">
                   <span class="font-bold text-amber-300">Caballero <span id="prof-house-polar-caballero" class="text-white">(0)</span></span>
                   <div class="flex items-center gap-1">
                     <button type="button" data-house-key="polar" data-coin-type="caballero" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer">-1</button>
@@ -773,7 +778,7 @@
                     <button type="button" data-house-key="kodiak" data-coin-type="virtud" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-blue-500/25 hover:bg-blue-500/45 text-blue-300 font-black cursor-pointer">+1</button>
                   </div>
                 </div>
-                <div class="flex items-center justify-between bg-amber-950/40 border border-amber-500/30 rounded-lg px-2 py-1">
+                <div class="flex items-center justify-between bg-amber-950/40 border border-sky-300/30 rounded-lg px-2 py-1">
                   <span class="font-bold text-amber-300">Caballero <span id="prof-house-kodiak-caballero" class="text-white">(0)</span></span>
                   <div class="flex items-center gap-1">
                     <button type="button" data-house-key="kodiak" data-coin-type="caballero" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer">-1</button>
@@ -804,7 +809,7 @@
                     <button type="button" data-house-key="grizzlie" data-coin-type="virtud" data-delta="1" class="btn-prof-house-coin w-6 h-6 rounded bg-blue-500/25 hover:bg-blue-500/45 text-blue-300 font-black cursor-pointer">+1</button>
                   </div>
                 </div>
-                <div class="flex items-center justify-between bg-amber-950/40 border border-amber-500/30 rounded-lg px-2 py-1">
+                <div class="flex items-center justify-between bg-amber-950/40 border border-sky-300/30 rounded-lg px-2 py-1">
                   <span class="font-bold text-amber-300">Caballero <span id="prof-house-grizzlie-caballero" class="text-white">(0)</span></span>
                   <div class="flex items-center gap-1">
                     <button type="button" data-house-key="grizzlie" data-coin-type="caballero" data-delta="-1" class="btn-prof-house-coin w-6 h-6 rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-300 font-black cursor-pointer">-1</button>
@@ -826,10 +831,23 @@
           <div class="flex flex-wrap items-center justify-between gap-3">
             <h4 class="font-extrabold text-base text-white">Alumnos Registrados (<span id="prof-students-count">0</span>)</h4>
             <div class="flex flex-wrap gap-2">
-              <button type="button" id="btn-export-weekly-payout" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs flex items-center gap-2 transition cursor-pointer shadow-md shadow-amber-500/15">
-                <i class="fa-solid fa-hand-holding-dollar"></i>
-                <span>Generar Reporte de Pagos (CSV)</span>
-              </button>
+              <div class="relative inline-block" id="payout-report-dropdown-container">
+                <button type="button" id="btn-toggle-payout-menu" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs flex items-center gap-2 transition cursor-pointer shadow-md shadow-amber-500/15">
+                  <i class="fa-solid fa-hand-holding-dollar"></i>
+                  <span>Generar Reporte de Pagos</span>
+                  <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                </button>
+                <div id="payout-report-menu" class="hidden absolute left-0 mt-1.5 w-52 rounded-xl bg-[#0b182c] border border-sky-300/45 shadow-2xl z-30 overflow-hidden">
+                  <button type="button" id="btn-export-weekly-payout" class="w-full px-3.5 py-2.5 text-left text-xs font-extrabold text-amber-300 hover:bg-amber-500/15 flex items-center gap-2.5 transition cursor-pointer">
+                    <i class="fa-solid fa-file-csv text-amber-400 text-sm"></i>
+                    <span>Descargar en CSV</span>
+                  </button>
+                  <button type="button" id="btn-export-weekly-payout-txt" class="w-full px-3.5 py-2.5 text-left text-xs font-extrabold text-sky-300 hover:bg-sky-500/15 flex items-center gap-2.5 border-t border-slate-800/80 transition cursor-pointer">
+                    <i class="fa-solid fa-file-lines text-sky-400 text-sm"></i>
+                    <span>Descargar en TXT</span>
+                  </button>
+                </div>
+              </div>
               <button type="button" id="btn-ask-clear-payouts" class="px-4 py-2 rounded-xl bg-sky-600/20 hover:bg-sky-600/35 text-sky-300 border border-sky-500/30 font-bold text-xs transition cursor-pointer">
                 Marcar Corte de Pagos
               </button>
@@ -840,7 +858,7 @@
                 <i class="fa-solid fa-file-excel"></i>
                 <span>Respaldo Completo (CSV)</span>
               </button>
-              <button type="button" id="btn-ask-clear-activity" class="px-4 py-2 rounded-xl bg-amber-600/20 hover:bg-amber-600/35 text-amber-300 border border-amber-500/30 font-bold text-xs transition cursor-pointer">
+              <button type="button" id="btn-ask-clear-activity" class="px-4 py-2 rounded-xl bg-amber-600/20 hover:bg-amber-600/35 text-amber-300 border border-sky-300/30 font-bold text-xs transition cursor-pointer">
                 Limpiar Historial
               </button>
               <button type="button" id="btn-ask-reset-houses" class="px-4 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600/35 text-rose-400 border border-rose-500/30 font-bold text-xs transition cursor-pointer">
@@ -894,7 +912,14 @@
               <i class="fa-solid fa-magnifying-glass text-slate-500 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
               <input type="text" id="prof-search-student" placeholder="Buscar por apellido, nombre o usuario..." class="w-full pl-9 pr-3.5 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs sm:text-sm text-white focus:border-amber-500 focus:outline-none">
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="prof-filter-house" class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs sm:text-sm text-white font-semibold focus:border-amber-500 focus:outline-none cursor-pointer">
+                <option value="ALL">Todas las casas</option>
+                <option value="pardo">Pardo</option>
+                <option value="polar">Polar</option>
+                <option value="kodiak">Kodiak</option>
+                <option value="grizzlie">Grizzlie</option>
+              </select>
               <select id="prof-filter-group" class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs sm:text-sm text-white font-semibold focus:border-amber-500 focus:outline-none cursor-pointer">
                 <option value="ALL">Todos los grupos</option>
                 <option value="A">Grupo A</option>
@@ -905,7 +930,7 @@
             </div>
           </div>
 
-          <div class="overflow-x-auto max-h-80 border border-amber-500/30 rounded-2xl bg-[#07110e]/95 shadow-inner">
+          <div class="overflow-x-auto max-h-80 border border-sky-300/30 rounded-2xl bg-[#081222]/95 shadow-inner">
             <table class="w-full text-left text-xs sm:text-sm">
               <thead class="bg-gradient-to-r from-[#13241f] via-[#1c1414] to-[#13241f] text-amber-200/90 text-xs uppercase sticky top-0 z-10 border-b border-amber-500/25">
                 <tr>
@@ -1085,7 +1110,7 @@
       if (!activitySection || !activityList || !rightSidebar || !mainGrid) return;
 
       if (isLoggedIn) {
-        activitySection.className = "w-full flex flex-col bg-[#0b1714]/90 backdrop-blur-md border border-amber-500/30 luxury-gold-border rounded-3xl p-4 sm:p-5";
+        activitySection.className = "w-full flex flex-col bg-[#0b182c]/90 backdrop-blur-md border border-sky-300/30 luxury-gold-border rounded-3xl p-4 sm:p-5";
         activityList.className = "flex flex-col gap-2 overflow-y-auto max-h-[230px] pr-1";
         if (claimCard) {
           rightSidebar.insertBefore(activitySection, claimCard);
@@ -1093,7 +1118,7 @@
           rightSidebar.appendChild(activitySection);
         }
       } else {
-        activitySection.className = "xl:col-span-12 w-full flex flex-col bg-[#0b1714]/90 backdrop-blur-md border border-amber-500/30 luxury-gold-border rounded-3xl p-4 sm:p-5";
+        activitySection.className = "xl:col-span-12 w-full flex flex-col bg-[#0b182c]/90 backdrop-blur-md border border-sky-300/30 luxury-gold-border rounded-3xl p-4 sm:p-5";
         activityList.className = "flex flex-col gap-2 overflow-y-auto min-h-[120px] max-h-[175px] pr-1";
         mainGrid.appendChild(activitySection);
       }
@@ -1405,7 +1430,7 @@
       useLocalFallback = true;
       const badge = document.getElementById("connection-badge");
       if (badge) {
-        badge.className = "text-[11px] font-semibold text-amber-400 bg-amber-950/60 px-2.5 py-0.5 rounded-full border border-amber-500/30 flex items-center gap-1.5";
+        badge.className = "text-[11px] font-semibold text-amber-400 bg-amber-950/60 px-2.5 py-0.5 rounded-full border border-sky-300/30 flex items-center gap-1.5";
         badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span>Modo Local${reason ? ` (${escapeHtml(reason)})` : ""}</span>`;
       }
       const savedHouses = localStorage.getItem("bm_houses");
@@ -2186,7 +2211,7 @@
         showToast("Correo o contraseña de administrador incorrectos", "error");
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = "Desbloquear Panel";
+        submitBtn.innerHTML = '<i class="fa-solid fa-star mr-1.5"></i>Desbloquear Panel Navideño';
       }
     });
 
@@ -2452,14 +2477,16 @@
     function renderStudentsTable() {
       const tbody = document.getElementById("prof-students-table");
       const searchInput = document.getElementById("prof-search-student");
+      const houseSelect = document.getElementById("prof-filter-house");
       const groupSelect = document.getElementById("prof-filter-group");
       const clearBtn = document.getElementById("prof-clear-filters");
 
       const queryStr = (searchInput ? searchInput.value : "").trim().toLowerCase();
+      const houseFilter = houseSelect ? houseSelect.value : "ALL";
       const groupFilter = groupSelect ? groupSelect.value : "ALL";
 
       if (clearBtn) {
-        clearBtn.classList.toggle("hidden", !queryStr && groupFilter === "ALL");
+        clearBtn.classList.toggle("hidden", !queryStr && houseFilter === "ALL" && groupFilter === "ALL");
       }
 
       if (!allStudentsCache || allStudentsCache.length === 0) {
@@ -2469,6 +2496,8 @@
 
       const sorted = [...allStudentsCache].sort((a, b) => (a.apellido || "").localeCompare(b.apellido || ""));
       const filtered = sorted.filter((st) => {
+        const stHouse = String(st.house || "").toLowerCase();
+        if (houseFilter !== "ALL" && stHouse !== houseFilter) return false;
         const stGroup = String(st.group || "").toUpperCase();
         if (groupFilter !== "ALL" && stGroup !== groupFilter) return false;
         if (!queryStr) return true;
@@ -2514,7 +2543,7 @@
             <td class="p-3 text-xs whitespace-nowrap">
               ${
                 hasPending
-                  ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/35 text-amber-200 font-extrabold">
+                  ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-500/15 border border-sky-300/35 text-amber-200 font-extrabold">
                       S:${pp.semilla || 0} &bull; V:${pp.virtud || 0} &bull; C:${pp.caballero || 0}
                     </span>`
                   : `<span class="text-slate-500 font-mono">0</span>`
@@ -2590,9 +2619,11 @@
     }
 
     document.getElementById("prof-search-student").addEventListener("input", renderStudentsTable);
+    document.getElementById("prof-filter-house").addEventListener("change", renderStudentsTable);
     document.getElementById("prof-filter-group").addEventListener("change", renderStudentsTable);
     document.getElementById("prof-clear-filters").addEventListener("click", () => {
       document.getElementById("prof-search-student").value = "";
+      document.getElementById("prof-filter-house").value = "ALL";
       document.getElementById("prof-filter-group").value = "ALL";
       renderStudentsTable();
     });
@@ -2689,7 +2720,112 @@
     }
 
     // DESCARGA DE LISTA DE PAGOS FÍSICOS DE LA SEMANA (SOLO ALUMNOS CON MONEDAS PENDIENTES)
+    const payoutMenuBtn = document.getElementById("btn-toggle-payout-menu");
+    const payoutMenu = document.getElementById("payout-report-menu");
+    const payoutDropdownContainer = document.getElementById("payout-report-dropdown-container");
+
+    if (payoutMenuBtn && payoutMenu) {
+      payoutMenuBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        payoutMenu.classList.toggle("hidden");
+      });
+      document.addEventListener("click", (e) => {
+        if (payoutDropdownContainer && !payoutDropdownContainer.contains(e.target)) {
+          payoutMenu.classList.add("hidden");
+        }
+      });
+    }
+
+    document.getElementById("btn-export-weekly-payout-txt").addEventListener("click", () => {
+      if (payoutMenu) payoutMenu.classList.add("hidden");
+      if (!allStudentsCache || allStudentsCache.length === 0) {
+        showToast("No hay alumnos registrados", "error");
+        return;
+      }
+
+      const pendingStudents = allStudentsCache
+        .filter((st) => {
+          const pp = st.pendingPayout || { semilla: 0, virtud: 0, caballero: 0 };
+          return (Number(pp.semilla) || 0) + (Number(pp.virtud) || 0) + (Number(pp.caballero) || 0) > 0;
+        })
+        .sort((a, b) => {
+          const groupCmp = (a.group || "").localeCompare(b.group || "");
+          if (groupCmp !== 0) return groupCmp;
+          return (a.apellido || "").localeCompare(b.apellido || "");
+        });
+
+      if (pendingStudents.length === 0) {
+        showToast("Ningún alumno tiene monedas pendientes de entrega en este corte", "error");
+        return;
+      }
+
+      let totalSemillas = 0;
+      let totalVirtudes = 0;
+      let totalCaballeros = 0;
+
+      const grouped = {};
+      pendingStudents.forEach((st) => {
+        const pp = st.pendingPayout || { semilla: 0, virtud: 0, caballero: 0 };
+        const s = Number(pp.semilla) || 0;
+        const v = Number(pp.virtud) || 0;
+        const c = Number(pp.caballero) || 0;
+
+        totalSemillas += s;
+        totalVirtudes += v;
+        totalCaballeros += c;
+
+        const grp = (st.group || "SIN GRUPO").toUpperCase();
+        if (!grouped[grp]) grouped[grp] = [];
+        grouped[grp].push({ st, s, v, c });
+      });
+
+      const now = new Date();
+      const dateStr = `${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()}`;
+      const sepEq = "==========================================================================";
+      const sepDash = "--------------------------------------------------------------------------";
+
+      const lines = [
+        sepEq,
+        `  REPORTE DE PAGOS FISICOS - BANCO MATEMATICO (${dateStr})`,
+        sepEq,
+        `TOTAL A LLEVAR AL SALON: Semillas: ${totalSemillas} | Virtudes: ${totalVirtudes} | Caballeros: ${totalCaballeros}`,
+        sepDash
+      ];
+
+      Object.keys(grouped).sort().forEach((grp) => {
+        lines.push("");
+        lines.push("");
+        lines.push(`>>> GRUPO ${grp} <<<`);
+        grouped[grp].forEach(({ st, s, v, c }) => {
+          const parts = [];
+          if (s > 0) parts.push(`${s} ${s === 1 ? "Semilla" : "Semillas"}`);
+          if (v > 0) parts.push(`${v} ${v === 1 ? "Virtud" : "Virtudes"}`);
+          if (c > 0) parts.push(`${c} ${c === 1 ? "Caballero" : "Caballeros"}`);
+          const houseUpper = (st.house || "").toUpperCase();
+          lines.push(`${st.apellido || ""} ${st.nombre || ""} (${houseUpper}) -> ${parts.join(", ")}`);
+        });
+      });
+
+      lines.push("");
+      lines.push("");
+      lines.push(sepEq);
+
+      const txtContent = lines.join("\r\n");
+      const blob = new Blob([txtContent], { type: "text/plain;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Reporte_Pagos_Corte_${now.toISOString().slice(0, 10)}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showToast(`Reporte TXT descargado: ${pendingStudents.length} alumnos por pagar`, "success");
+    });
+
     document.getElementById("btn-export-weekly-payout").addEventListener("click", () => {
+      if (payoutMenu) payoutMenu.classList.add("hidden");
       if (!allStudentsCache || allStudentsCache.length === 0) {
         showToast("No hay alumnos registrados", "error");
         return;
@@ -3000,33 +3136,33 @@
         height = canvas.height = window.innerHeight;
       });
 
-      const flakeCount = Math.min(72, Math.floor(width / 18));
+      const flakeCount = Math.min(95, Math.floor(width / 14));
       const flakes = Array.from({ length: flakeCount }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        r: Math.random() * 2.6 + 0.9,
-        speedY: Math.random() * 0.72 + 0.28,
-        speedX: (Math.random() - 0.5) * 0.38,
-        alpha: Math.random() * 0.6 + 0.25,
-        isGold: Math.random() < 0.36,
+        r: Math.random() * 3.1 + 1.1,
+        speedY: Math.random() * 0.85 + 0.35,
+        speedX: (Math.random() - 0.5) * 0.48,
+        alpha: Math.random() * 0.65 + 0.3,
+        tint: Math.random(),
         twinklePhase: Math.random() * Math.PI * 2
       }));
 
       function drawSnow() {
         ctx.clearRect(0, 0, width, height);
         for (const f of flakes) {
-          f.twinklePhase += 0.03;
-          const pulseAlpha = Math.max(0.15, Math.min(0.95, f.alpha + Math.sin(f.twinklePhase) * 0.18));
+          f.twinklePhase += 0.035;
+          const pulseAlpha = Math.max(0.2, Math.min(0.98, f.alpha + Math.sin(f.twinklePhase) * 0.18));
 
           ctx.beginPath();
           ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          if (f.isGold) {
+          if (f.tint < 0.25) {
             ctx.shadowBlur = 8;
-            ctx.shadowColor = "rgba(251, 191, 36, 0.75)";
-            ctx.fillStyle = `rgba(253, 224, 71, ${pulseAlpha})`;
+            ctx.shadowColor = "rgba(125, 211, 252, 0.85)";
+            ctx.fillStyle = `rgba(186, 230, 253, ${pulseAlpha})`;
           } else {
-            ctx.shadowBlur = 4;
-            ctx.shadowColor = "rgba(255, 255, 255, 0.45)";
+            ctx.shadowBlur = 7;
+            ctx.shadowColor = "rgba(255, 255, 255, 0.8)";
             ctx.fillStyle = `rgba(255, 255, 255, ${pulseAlpha})`;
           }
           ctx.fill();
