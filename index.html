@@ -573,8 +573,8 @@
   </div>
 
   <!-- Modal Panel de Control del Profesor (Edición Gala Navideña) -->
-  <div id="professor-modal" class="hidden fixed inset-0 bg-[#030812]/92 backdrop-blur-md z-50 flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-[#0b182c] border border-sky-300/45 luxury-gold-border rounded-3xl max-w-5xl w-full overflow-hidden my-8 shadow-2xl relative">
+  <div id="professor-modal" class="hidden fixed inset-0 bg-[#030812]/92 backdrop-blur-md z-50 flex items-start justify-center p-2 sm:p-4 overflow-y-auto">
+    <div class="bg-[#0b182c] border border-sky-300/45 luxury-gold-border rounded-3xl max-w-[96vw] 2xl:max-w-[1720px] w-full overflow-hidden my-3 sm:my-5 shadow-2xl relative">
       <div class="festive-garland-bar w-full"></div>
       <!-- Serie de focos navideños C9 dentro del taller -->
       <div class="px-6 flex justify-between items-center h-3.5 overflow-hidden opacity-95 pointer-events-none" aria-hidden="true">
@@ -587,7 +587,7 @@
         <span class="fairy-light bg-amber-300 shadow-[0_0_10px_#fcd34d]"></span>
         <span class="fairy-light bg-sky-400 shadow-[0_0_10px_#38bdf8]"></span>
       </div>
-      <div class="p-6 space-y-6">
+      <div class="p-4 sm:p-6 lg:p-8 space-y-6">
       <div class="flex items-center justify-between border-b border-amber-500/25 pb-4">
         <div class="flex items-center gap-3">
           <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-rose-600 to-sky-700 border-2 border-white/80 flex items-center justify-center text-white text-xl shadow-md">
@@ -626,8 +626,20 @@
 
       <!-- Contenido del Panel Docente -->
       <div id="prof-content-box" class="hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-950/60 border border-sky-300/20 rounded-2xl px-4 py-2.5">
+          <span class="text-xs font-bold text-sky-200/80 flex items-center gap-2">
+            <i class="fa-solid fa-up-right-and-down-left-from-center text-amber-400"></i>
+            <span>Vista amplia activada &bull; Usa el botón para ocultar o mostrar las herramientas superiores y ver la tabla completa</span>
+          </span>
+          <button type="button" id="btn-toggle-prof-tools" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-extrabold text-amber-300 border border-slate-700 flex items-center gap-1.5 cursor-pointer transition">
+            <i class="fa-solid fa-eye-slash" id="icon-toggle-prof-tools"></i>
+            <span id="label-toggle-prof-tools">Ocultar herramientas superiores</span>
+          </button>
+        </div>
+
+        <div id="prof-top-tools-wrapper" class="grid grid-cols-1 2xl:grid-cols-12 gap-5 items-start">
         <!-- Generador Múltiple de Códigos (Descarga directa en TXT o CSV + Limpieza de Firebase) -->
-        <div class="bg-[#081222]/95 border border-sky-300/30 rounded-2xl p-4 space-y-3.5 shadow-inner">
+        <div class="2xl:col-span-5 bg-[#081222]/95 border border-sky-300/30 rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-inner h-full flex flex-col justify-between">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h4 class="font-extrabold text-xs text-amber-400 uppercase tracking-wider flex items-center gap-2">
               <i class="fa-solid fa-ticket"></i>
@@ -686,7 +698,7 @@
         </div>
 
         <!-- Asignación Directa de Monedas Oficiales a Casas -->
-        <div class="bg-[#081222]/95 border border-sky-300/30 rounded-2xl p-4 space-y-3 shadow-inner">
+        <div class="2xl:col-span-7 bg-[#081222]/95 border border-sky-300/30 rounded-2xl p-4 sm:p-5 space-y-3 shadow-inner h-full flex flex-col justify-between">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h4 class="font-extrabold text-xs text-amber-400 uppercase tracking-wider flex items-center gap-2">
               <i class="fa-solid fa-trophy"></i>
@@ -826,8 +838,10 @@
           </p>
         </div>
 
+        </div>
+
         <!-- Gestión de Alumnos -->
-        <div class="space-y-3">
+        <div class="space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <h4 class="font-extrabold text-base text-white">Alumnos Registrados (<span id="prof-students-count">0</span>)</h4>
             <div class="flex flex-wrap gap-2">
@@ -930,20 +944,20 @@
             </div>
           </div>
 
-          <div class="overflow-x-auto max-h-80 border border-sky-300/30 rounded-2xl bg-[#081222]/95 shadow-inner">
+          <div class="overflow-x-auto max-h-[65vh] border border-sky-300/30 rounded-2xl bg-[#081222]/95 shadow-inner">
             <table class="w-full text-left text-xs sm:text-sm">
               <thead class="bg-gradient-to-r from-[#13241f] via-[#1c1414] to-[#13241f] text-amber-200/90 text-xs uppercase sticky top-0 z-10 border-b border-amber-500/25">
                 <tr>
-                  <th class="p-3">Alumno</th>
-                  <th class="p-3">Grupo</th>
-                  <th class="p-3">Usuario</th>
-                  <th class="p-3">Contraseña</th>
-                  <th class="p-3">Casa</th>
-                  <th class="p-3">Saldo Mat.</th>
-                  <th class="p-3">Historial Total</th>
-                  <th class="p-3">Por Pagar Corte</th>
-                  <th class="p-3">Tareas</th>
-                  <th class="p-3 text-right">Acciones</th>
+                  <th class="px-4 py-3.5 whitespace-nowrap">Alumno</th>
+                  <th class="px-4 py-3.5 whitespace-nowrap">Grupo</th>
+                  <th class="px-4 py-3.5 whitespace-nowrap">Usuario</th>
+                  <th class="px-4 py-3.5 whitespace-nowrap">Contraseña</th>
+                  <th class="px-4 py-3.5 whitespace-nowrap">Casa</th>
+                  <th class="px-4 py-3.5 whitespace-nowrap">Saldo Mat.</th>
+                  <th class="px-4 py-3.5 whitespace-nowrap">Historial Total</th>
+                  <th class="px-4 py-3.5 whitespace-nowrap">Por Pagar Corte</th>
+                  <th class="px-4 py-3.5 whitespace-nowrap">Tareas</th>
+                  <th class="px-4 py-3.5 text-right whitespace-nowrap">Acciones</th>
                 </tr>
               </thead>
               <tbody id="prof-students-table" class="divide-y divide-slate-800/80">
@@ -2166,6 +2180,19 @@
       document.getElementById("professor-modal").classList.remove("hidden");
     });
 
+    const toggleProfToolsBtn = document.getElementById("btn-toggle-prof-tools");
+    if (toggleProfToolsBtn) {
+      toggleProfToolsBtn.addEventListener("click", () => {
+        const wrapper = document.getElementById("prof-top-tools-wrapper");
+        const icon = document.getElementById("icon-toggle-prof-tools");
+        const label = document.getElementById("label-toggle-prof-tools");
+        if (!wrapper) return;
+        const isHidden = wrapper.classList.toggle("hidden");
+        if (icon) icon.className = isHidden ? "fa-solid fa-eye" : "fa-solid fa-eye-slash";
+        if (label) label.textContent = isHidden ? "Mostrar herramientas superiores" : "Ocultar herramientas superiores";
+      });
+    }
+
     document.getElementById("btn-close-prof").addEventListener("click", async () => {
       if (unsubscribeStudentsListener) {
         unsubscribeStudentsListener();
@@ -2522,25 +2549,25 @@
 
         return `
           <tr class="hover:bg-slate-900/70">
-            <td class="p-3 font-bold text-white whitespace-nowrap">${escapeHtml(st.apellido)} ${escapeHtml(st.nombre)}</td>
-            <td class="p-3 font-extrabold text-amber-300 text-center">${st.group ? escapeHtml(st.group) : "-"}</td>
-            <td class="p-3 font-mono text-amber-400 text-xs">${escapeHtml(st.username)}</td>
-            <td class="p-3 font-mono text-xs whitespace-nowrap">
+            <td class="px-4 py-3.5 font-bold text-white whitespace-nowrap">${escapeHtml(st.apellido)} ${escapeHtml(st.nombre)}</td>
+            <td class="px-4 py-3.5 font-extrabold text-amber-300 text-center">${st.group ? escapeHtml(st.group) : "-"}</td>
+            <td class="px-4 py-3.5 font-mono text-amber-400 text-xs">${escapeHtml(st.username)}</td>
+            <td class="px-4 py-3.5 font-mono text-xs whitespace-nowrap">
               <span class="text-slate-300">${isRevealed ? escapeHtml(st.pass) : "••••••"}</span>
               <button type="button" data-user="${escapeHtml(st.username)}" class="btn-toggle-pass ml-2 text-slate-400 hover:text-white cursor-pointer" title="Ver/Ocultar contraseña">
                 <i class="fa-solid ${isRevealed ? "fa-eye-slash" : "fa-eye"}"></i>
               </button>
             </td>
-            <td class="p-3">
+            <td class="px-4 py-3.5 whitespace-nowrap">
               <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold ${meta.bg} ${meta.text} border ${meta.border}">${meta.name}</span>
             </td>
-            <td class="p-3 font-extrabold text-white">${st.balance || 0}</td>
-            <td class="p-3 text-xs text-slate-300 whitespace-nowrap">
+            <td class="px-4 py-3.5 font-extrabold text-white">${st.balance || 0}</td>
+            <td class="px-4 py-3.5 text-xs text-slate-300 whitespace-nowrap">
               <span class="text-emerald-400 font-bold" title="Semilla Cedros">S:${pc.semilla || 0}</span> &bull;
               <span class="text-blue-400 font-bold" title="Virtud Cedros">V:${pc.virtud || 0}</span> &bull;
               <span class="text-amber-400 font-bold" title="Caballero Cedros">C:${pc.caballero || 0}</span>
             </td>
-            <td class="p-3 text-xs whitespace-nowrap">
+            <td class="px-4 py-3.5 text-xs whitespace-nowrap">
               ${
                 hasPending
                   ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-500/15 border border-sky-300/35 text-amber-200 font-extrabold">
@@ -2549,8 +2576,8 @@
                   : `<span class="text-slate-500 font-mono">0</span>`
               }
             </td>
-            <td class="p-3 text-slate-400 text-xs">${(st.claimedTasks || []).length}</td>
-            <td class="p-3 text-right whitespace-nowrap">
+            <td class="px-4 py-3.5 text-slate-400 text-xs">${(st.claimedTasks || []).length}</td>
+            <td class="px-4 py-3.5 text-right whitespace-nowrap">
               <div class="inline-flex items-center justify-end gap-1">
                 <button type="button" data-user="${escapeHtml(st.username)}" data-delta="-1" class="btn-adj-coins px-2 py-1 rounded bg-rose-500/20 hover:bg-rose-500/35 text-rose-400 font-bold text-xs cursor-pointer">-1</button>
                 <button type="button" data-user="${escapeHtml(st.username)}" data-delta="1" class="btn-adj-coins px-2 py-1 rounded bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-400 font-bold text-xs cursor-pointer">+1</button>
