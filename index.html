@@ -1732,26 +1732,12 @@
         const housesRef = doc(db, "artifacts", appId, "public", "data", "houses", "scores");
         onSnapshot(
           housesRef,
-          async (snap) => {
+          (snap) => {
             if (snap.exists()) {
               housesData = normalizeHousesState(snap.data());
               localStorage.setItem("bm_houses", JSON.stringify(housesData));
-            } else if (!snap.metadata.fromCache) {
-              try {
-                const serverCheck = await getDoc(housesRef);
-                if (!serverCheck.exists()) {
-                  housesData = createDefaultHousesState();
-                  await setDoc(housesRef, housesData);
-                  localStorage.setItem("bm_houses", JSON.stringify(housesData));
-                } else {
-                  housesData = normalizeHousesState(serverCheck.data());
-                  localStorage.setItem("bm_houses", JSON.stringify(housesData));
-                }
-              } catch (err) {
-                console.warn("No se pudo verificar el estado inicial del marcador:", err);
-              }
+              renderHouses();
             }
-            renderHouses();
           },
           (err) => {
             console.warn("Error en listener de casas:", err);
@@ -2640,7 +2626,7 @@
         if (lookup && lookup.status === "PERMISSION_ERROR") {
           coopFriendData = null;
           document.getElementById("buy-coop-friend-box").classList.add("hidden");
-          showToast("Firebase bloqueó la lectura del código en modo alumno. Pide a tu amigo abrir su sesión o revisa las Reglas de Firestore.", "error");
+          showToast("Permiso denegado en Firestore (permission-denied). Actualiza las Reglas de Seguridad de Firebase para permitir lectura a usuarios autenticados.", "error");
           updateBuyModalPreview();
           return;
         }
