@@ -1399,6 +1399,10 @@
     let userPendingDeletion = null;
     let unsubscribeStudentsListener = null;
     let unsubscribeCurrentStudentListener = null;
+    let unsubscribeHousesListener = null;
+    let unsubscribeActivityListener = null;
+    let inactivityTimerId = null;
+    const INACTIVITY_LIMIT_MS = 10 * 60 * 1000; // 10 minutos sin actividad
     let isCompactSidebarActivity = true;
     let latestActivityCache = null;
     let isClaimingCode = false;
@@ -1827,45 +1831,120 @@
         enableLocalFallbackMode(err.code || "error auth");
       }
 
-      if (!useLocalFallback && db && auth && auth.currentUser) {
-        const housesRef = doc(db, "artifacts", appId, "public", "data", "houses", "scores");
-        onSnapshot(
-          housesRef,
-          (snap) => {
-            if (snap.exists()) {
-              housesData = normalizeHousesState(snap.data());
-              localStorage.setItem("bm_houses", JSON.stringify(housesData));
-              renderHouses();
-            }
-          },
-          (err) => {
-            console.warn("Error en listener de casas:", err);
-            enableLocalFallbackMode();
-          }
-        );
-
-        const actQuery = query(
-          collection(db, "artifacts", appId, "public", "data", "activity"),
-          orderBy("timestamp", "desc"),
-          limit(20)
-        );
-        onSnapshot(
-          actQuery,
-          (snap) => {
-            const list = [];
-            snap.forEach((d) => list.push(d.data()));
-            list.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-            renderRecentActivity(list);
-          },
-          (err) => {
-            console.warn("Error en listener de actividad:", err);
-          }
-        );
-      }
+      startPublicRealtimeListeners();
 
       await checkSavedSession();
       checkUrlReward();
     }
+
+    function stopPublicRealtimeListeners() {
+      if (unsubscribeHousesListener) {
+        unsubscribeHousesListener();
+        unsubscribeHousesListener = null;
+      }
+      if (unsubscribeActivityListener) {
+        unsubscribeActivityListener();
+        unsubscribeActivityListener = null;
+      }
+    }
+
+    function startPublicRealtimeListeners() {
+      stopPublicRealtimeListeners();
+      if (document.hidden) return;
+      if (useLocalFallback || !db || !auth || !auth.currentUser) return;
+
+      const housesRef = doc(db, "artifacts", appId, "public", "data", "houses", "scores");
+      unsubscribeHousesListener = onSnapshot(
+        housesRef,
+        (snap) => {
+          if (snap.exists()) {
+            housesData = normalizeHousesState(snap.data());
+            localStorage.setItem("bm_houses", JSON.stringify(housesData));
+            renderHouses();
+          }
+        },
+        (err) => {
+          console.warn("Error en listener de casas:", err);
+          enableLocalFallbackMode();
+        }
+      );
+
+      const actQuery = query(
+        collection(db, "artifacts", appId, "public", "data", "activity"),
+        orderBy("timestamp", "desc"),
+        limit(20)
+      );
+      unsubscribeActivityListener = onSnapshot(
+        actQuery,
+        (snap) => {
+          const list = [];
+          snap.forEach((d) => list.push(d.data()));
+          list.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+          renderRecentActivity(list);
+        },
+        (err) => {
+          console.warn("Error en listener de actividad:", err);
+        }
+      );
+    }
+
+    function stopStudentRealtimeListener() {
+      if (unsubscribeCurrentStudentListener) {
+        unsubscribeCurrentStudentListener();
+        unsubscribeCurrentStudentListener = null;
+      }
+    }
+
+    function clearInactivityTimer() {
+      if (inactivityTimerId) {
+        clearTimeout(inactivityTimerId);
+        inactivityTimerId = null;
+      }
+    }
+
+    function performStudentLogout(reasonMsg = "Sesión cerrada correctamente", toastType = "success") {
+      clearInactivityTimer();
+      stopStudentRealtimeListener();
+      currentUser = null;
+      localStorage.removeItem("bm_session");
+      document.getElementById("auth-section").classList.remove("hidden");
+      document.getElementById("student-profile-card").classList.add("hidden");
+      document.getElementById("student-dashboard").classList.add("hidden");
+      document.getElementById("claim-code-card").classList.add("hidden");
+      document.getElementById("btn-logout").classList.add("hidden");
+      syncActivityLayout(false);
+      if (reasonMsg) showToast(reasonMsg, toastType);
+    }
+
+    function resetInactivityTimer() {
+      clearInactivityTimer();
+      if (!currentUser) return;
+      inactivityTimerId = setTimeout(() => {
+        if (!currentUser) return;
+        closeBuyCoinModal();
+        performStudentLogout("Sesión cerrada automáticamente por 10 minutos de inactividad.", "error");
+      }, INACTIVITY_LIMIT_MS);
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        // Pausar listeners en tiempo real cuando cambian de pestaña o minimizan para ahorrar lecturas
+        stopPublicRealtimeListeners();
+        stopStudentRealtimeListener();
+      } else {
+        // Reactivar listeners únicamente cuando vuelven a ver la página
+        startPublicRealtimeListeners();
+        if (currentUser && currentUser.username) {
+          subscribeToCurrentStudent(currentUser.username);
+        }
+      }
+    });
+
+    ["pointerdown", "keydown", "touchstart", "scroll"].forEach((evtName) => {
+      document.addEventListener(evtName, () => {
+        if (currentUser) resetInactivityTimer();
+      }, { passive: true });
+    });
 
     async function getStudentByUsername(username) {
       const cleanUser = username.trim().toLowerCase();
@@ -2048,11 +2127,8 @@
     }
 
     async function subscribeToCurrentStudent(username) {
-      if (unsubscribeCurrentStudentListener) {
-        unsubscribeCurrentStudentListener();
-        unsubscribeCurrentStudentListener = null;
-      }
-      if (!username) return;
+      stopStudentRealtimeListener();
+      if (!username || document.hidden) return;
       const cloudOk = await ensureCloudReady();
       if (!cloudOk || !db) return;
 
@@ -2101,6 +2177,7 @@
       document.getElementById("student-dashboard").classList.remove("hidden");
       document.getElementById("claim-code-card").classList.remove("hidden");
       document.getElementById("btn-logout").classList.remove("hidden");
+      resetInactivityTimer();
       syncActivityLayout(true);
 
       const meta = HOUSES_META[currentUser.house] || HOUSES_META.pardo;
@@ -2161,19 +2238,7 @@
     }
 
     document.getElementById("btn-logout").addEventListener("click", () => {
-      if (unsubscribeCurrentStudentListener) {
-        unsubscribeCurrentStudentListener();
-        unsubscribeCurrentStudentListener = null;
-      }
-      currentUser = null;
-      localStorage.removeItem("bm_session");
-      document.getElementById("auth-section").classList.remove("hidden");
-      document.getElementById("student-profile-card").classList.add("hidden");
-      document.getElementById("student-dashboard").classList.add("hidden");
-      document.getElementById("claim-code-card").classList.add("hidden");
-      document.getElementById("btn-logout").classList.add("hidden");
-      syncActivityLayout(false);
-      showToast("Sesión cerrada correctamente", "success");
+      performStudentLogout("Sesión cerrada correctamente", "success");
     });
 
     // COBRO DE CÓDIGOS DE TAREAS
