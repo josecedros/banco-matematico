@@ -1091,6 +1091,7 @@
       signOut
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import {
+      initializeFirestore,
       getFirestore,
       doc,
       getDoc,
@@ -1705,7 +1706,11 @@
         const activeConfig = getActiveFirebaseConfig();
         if (activeConfig) {
           const app = initializeApp(activeConfig);
-          db = getFirestore(app);
+          // Modo compatible con redes escolares y firewalls que bloquean WebSockets/gRPC
+          db = initializeFirestore(app, {
+            experimentalForceLongPolling: true,
+            useFetchStreams: false
+          });
           auth = getAuth(app);
           authReadyPromise = (async () => {
             if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
@@ -2283,8 +2288,17 @@
         return { status: "OK", friend: data };
       };
 
-      const cloudOk = await ensureCloudReady();
+      let cloudOk = await ensureCloudReady();
+      if (!cloudOk && auth && db && !useLocalFallback) {
+        try {
+          await signInAnonymously(auth);
+          cloudOk = Boolean(auth.currentUser);
+        } catch (reAuthErr) {
+          console.warn("Reintento de sesión anónima falló:", reAuthErr);
+        }
+      }
       let hadPermissionError = false;
+      let hadNetworkError = false;
 
       if (cloudOk && db) {
         // 1) Búsqueda directa por ID de documento en `coop_codes/{cleanCode}` (no requiere permiso `list`)
@@ -2303,6 +2317,7 @@
         } catch (err) {
           console.warn("Error leyendo índice coop_codes:", err);
           if (err && err.code === "permission-denied") hadPermissionError = true;
+          else hadNetworkError = true;
         }
 
         // 2) Consulta en la colección `students`
@@ -2332,6 +2347,7 @@
         } catch (err) {
           console.warn("Error buscando código de amigo en Firestore:", err);
           if (err && err.code === "permission-denied") hadPermissionError = true;
+          else hadNetworkError = true;
         }
       }
 
@@ -2343,6 +2359,9 @@
 
       if (hadPermissionError) {
         return { status: "PERMISSION_ERROR" };
+      }
+      if (hadNetworkError || !cloudOk) {
+        return { status: "NETWORK_ERROR" };
       }
       return { status: "NOT_FOUND" };
     }
@@ -2611,6 +2630,13 @@
       verifyBtn.textContent = "...";
       try {
         const lookup = await findFriendByCoopCode(rawCode);
+        if (lookup && lookup.status === "NETWORK_ERROR") {
+          coopFriendData = null;
+          document.getElementById("buy-coop-friend-box").classList.add("hidden");
+          showToast("La red o firewall bloqueó temporalmente la conexión con Firebase. Revisa el internet o intenta de nuevo.", "error");
+          updateBuyModalPreview();
+          return;
+        }
         if (lookup && lookup.status === "PERMISSION_ERROR") {
           coopFriendData = null;
           document.getElementById("buy-coop-friend-box").classList.add("hidden");
@@ -2821,7 +2847,13 @@
             return;
           }
 
-          const cloudOk = await ensureCloudReady();
+          let cloudOk = await ensureCloudReady();
+          if (!cloudOk && auth && db && !useLocalFallback) {
+            try {
+              await signInAnonymously(auth);
+              cloudOk = Boolean(auth.currentUser);
+            } catch (e) {}
+          }
           if (cloudOk && db) {
             const myRef = doc(db, "artifacts", appId, "public", "data", "students", currentUser.username);
             const friendRef = doc(db, "artifacts", appId, "public", "data", "students", coopFriendData.username);
@@ -3920,9 +3952,9 @@
           `"${(st.apellido || "").replace(/"/g, '""')}"`,
           `"${(st.nombre || "").replace(/"/g, '""')}"`,
           `"${(st.group || "").replace(/"/g, '""')}"`,
-          `"${(st.username || "").replace(/"/g, '""')}"`,
+          `"${st.username}"`,
           `"${(st.pass || "").replace(/"/g, '""')}"`,
-          `"${(st.house || "").toUpperCase()}"`,
+          `"${(HOUSES_META[st.house]?.name || st.house).toUpperCase()}"`,
           st.balance || 0,
           st.totalEarned || 0,
           pc.semilla || 0,
@@ -3931,7 +3963,7 @@
           pp.semilla || 0,
           pp.virtud || 0,
           pp.caballero || 0,
-          `"${(st.claimedTasks || []).join(", ")}"`
+          `"${(st.claimedTasks || []).join("; ")}"`
         ];
       });
       const csvContent = "\uFEFF" + [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
@@ -3939,18 +3971,19 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `Banco_Matematico_Respaldo_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.download = `Respaldo_Banco_Matematico_${new Date().toISOString().slice(0, 10)}.csv`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast("Archivo CSV descargado correctamente", "success");
+      showToast("Respaldo CSV descargado correctamente", "success");
     });
 
     document.getElementById("btn-ask-clear-activity").addEventListener("click", () => {
       document.getElementById("confirm-reset-banner").classList.add("hidden");
       document.getElementById("confirm-delete-user-banner").classList.add("hidden");
       document.getElementById("confirm-clear-payouts-banner").classList.add("hidden");
+      document.getElementById("confirm-enable-weekly-coop-banner").classList.add("hidden");
       document.getElementById("confirm-clear-activity-banner").classList.remove("hidden");
     });
 
@@ -3960,23 +3993,26 @@
 
     document.getElementById("btn-confirm-clear-activity").addEventListener("click", async () => {
       document.getElementById("confirm-clear-activity-banner").classList.add("hidden");
-      try {
-        localStorage.setItem("bm_activity", "[]");
-        renderRecentActivity([]);
-        const cloudOk = await ensureCloudReady();
-        if (cloudOk && db) {
+      localStorage.removeItem("bm_activity");
+      latestActivityCache = [];
+      renderRecentActivity([]);
+
+      const cloudOk = await ensureCloudReady();
+      if (cloudOk && db) {
+        try {
           const actSnap = await getDocs(collection(db, "artifacts", appId, "public", "data", "activity"));
           const deletions = [];
           actSnap.forEach((docItem) => {
             deletions.push(deleteDoc(doc(db, "artifacts", appId, "public", "data", "activity", docItem.id)));
           });
           await Promise.all(deletions);
+        } catch (err) {
+          console.warn("Error borrando historial en la nube:", err);
+          showToast("No se pudo limpiar el historial en Firebase. Revisa tus Reglas.", "error");
+          return;
         }
-        showToast("Historial de actividad reciente limpiado por completo", "success");
-      } catch (err) {
-        console.error("Error limpiando historial:", err);
-        showToast("No se pudo limpiar el historial en la nube. Revisa permisos en Firebase.", "error");
       }
+      showToast("Registro de actividad reciente limpiado correctamente", "success");
     });
 
     document.getElementById("btn-ask-enable-weekly-coop").addEventListener("click", () => {
@@ -3994,72 +4030,79 @@
 
     document.getElementById("btn-confirm-enable-weekly-coop").addEventListener("click", async () => {
       document.getElementById("confirm-enable-weekly-coop-banner").classList.add("hidden");
-      const currentWeek = getCurrentMondayWeekKey();
-      const btn = document.getElementById("btn-ask-enable-weekly-coop");
-      btn.disabled = true;
       try {
+        const currentWeek = getCurrentMondayWeekKey();
+        const usedCodes = new Set();
         const localUsers = JSON.parse(localStorage.getItem("bm_users") || "{}");
-        const updates = [];
 
-        allStudentsCache.forEach((st) => {
-          const validCode = st.coopCode && String(st.coopCode).trim().length === 6
-            ? String(st.coopCode).trim().toUpperCase()
-            : generateRandomCoopCode();
+        const updates = allStudentsCache.map((st) => {
+          let code = generateRandomCoopCode();
+          while (usedCodes.has(code)) {
+            code = generateRandomCoopCode();
+          }
+          usedCodes.add(code);
 
-          st.coopCode = validCode;
+          st.coopCode = code;
           st.coopCodeWeek = currentWeek;
           st.coopCodeUsed = false;
           st.coopJoinWeek = "";
 
           if (localUsers[st.username]) {
-            localUsers[st.username].coopCode = validCode;
+            localUsers[st.username].coopCode = code;
             localUsers[st.username].coopCodeWeek = currentWeek;
             localUsers[st.username].coopCodeUsed = false;
             localUsers[st.username].coopJoinWeek = "";
           }
+          return {
+            username: st.username,
+            nombre: st.nombre || "",
+            apellido: st.apellido || "",
+            house: st.house || "",
+            code
+          };
+        });
 
-          if (currentUser && currentUser.username === st.username) {
-            currentUser.coopCode = validCode;
+        localStorage.setItem("bm_users", JSON.stringify(localUsers));
+
+        if (currentUser && currentUser.username) {
+          const found = updates.find((u) => u.username === currentUser.username);
+          if (found) {
+            currentUser.coopCode = found.code;
             currentUser.coopCodeWeek = currentWeek;
             currentUser.coopCodeUsed = false;
             currentUser.coopJoinWeek = "";
+            renderStudentCoopCodeUI();
           }
+        }
 
-          if (db && auth && auth.currentUser && !auth.currentUser.isAnonymous) {
-            updates.push(
-              updateDoc(doc(db, "artifacts", appId, "public", "data", "students", st.username), {
-                coopCode: validCode,
+        const cloudOk = await ensureCloudReady();
+        if (cloudOk && db && updates.length > 0) {
+          await Promise.all(
+            updates.flatMap((u) => [
+              updateDoc(doc(db, "artifacts", appId, "public", "data", "students", u.username), {
+                coopCode: u.code,
                 coopCodeWeek: currentWeek,
                 coopCodeUsed: false,
                 coopJoinWeek: ""
               }),
-              setDoc(doc(db, "artifacts", appId, "public", "data", "coop_codes", validCode), {
-                code: validCode,
-                username: st.username,
-                nombre: st.nombre || "",
-                apellido: st.apellido || "",
-                house: st.house || "",
+              setDoc(doc(db, "artifacts", appId, "public", "data", "coop_codes", u.code), {
+                code: u.code,
+                username: u.username,
+                nombre: u.nombre,
+                apellido: u.apellido,
+                house: u.house,
                 coopCodeWeek: currentWeek,
                 coopCodeUsed: false
               })
-            );
-          }
-        });
+            ])
+          );
+        }
 
-        localStorage.setItem("bm_users", JSON.stringify(localUsers));
-        if (updates.length > 0) {
-          await Promise.all(updates);
-        }
-        if (currentUser) {
-          loadStudentDashboard();
-        }
         renderStudentsTable();
-        showToast(`¡Listo! Se habilitaron los códigos semanales de ${allStudentsCache.length} alumnos`, "success");
+        showToast(`¡Códigos semanales habilitados y renovados para ${updates.length} alumnos!`, "success");
       } catch (err) {
         console.error("Error habilitando códigos semanales:", err);
-        showToast("No se pudieron actualizar algunos códigos en Firebase", "error");
-      } finally {
-        btn.disabled = false;
+        showToast("No se pudieron habilitar los códigos en Firebase. Revisa tus Reglas.", "error");
       }
     });
 
@@ -4076,23 +4119,29 @@
     });
 
     document.getElementById("btn-confirm-reset").addEventListener("click", async () => {
+      document.getElementById("confirm-reset-banner").classList.add("hidden");
       const currentMembers = housesData.members || { pardo: 0, polar: 0, kodiak: 0, grizzlie: 0 };
-      housesData = createDefaultHousesState();
-      housesData.members = currentMembers;
+      const resetObj = createDefaultHousesState();
+      resetObj.members = { ...currentMembers };
+
+      housesData = resetObj;
       localStorage.setItem("bm_houses", JSON.stringify(housesData));
       renderHouses();
+
       const cloudOk = await ensureCloudReady();
       if (cloudOk) {
-        const housesRef = doc(db, "artifacts", appId, "public", "data", "houses", "scores");
-        await setDoc(housesRef, housesData);
+        await setDoc(doc(db, "artifacts", appId, "public", "data", "houses", "scores"), resetObj);
       }
-      await logBankActivity("pardo", "El profesor reinició el marcador de las 4 casas a 0 puntos");
-      document.getElementById("confirm-reset-banner").classList.add("hidden");
-      showToast("Marcador de las 4 casas reiniciado a 0", "success");
+      await logBankActivity("pardo", "El profesor reinició a 0 el marcador de las 4 casas");
+      showToast("Marcador y monedas oficiales de las 4 casas reiniciados a 0", "success");
     });
 
-    // Animación ambiental de copos de nieve blancos y destellos dorados
-    (function initChristmasSnowfall() {
+    initApp();
+  </script>
+
+  <!-- Efecto ambiental sutil de copos de nieve navideños -->
+  <script>
+    (function initChristmasSnow() {
       const canvas = document.getElementById("christmas-snow-canvas");
       if (!canvas) return;
       const ctx = canvas.getContext("2d");
@@ -4104,55 +4153,39 @@
         height = canvas.height = window.innerHeight;
       });
 
-      const flakeCount = Math.min(95, Math.floor(width / 14));
-      const flakes = Array.from({ length: flakeCount }, () => ({
+      const flakes = Array.from({ length: 42 }, (_, i) => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        r: Math.random() * 3.1 + 1.1,
-        speedY: Math.random() * 0.85 + 0.35,
-        speedX: (Math.random() - 0.5) * 0.48,
-        alpha: Math.random() * 0.65 + 0.3,
-        tint: Math.random(),
-        twinklePhase: Math.random() * Math.PI * 2
+        r: Math.random() * 2.2 + 0.9,
+        speedY: Math.random() * 0.55 + 0.25,
+        speedX: (Math.random() - 0.5) * 0.35,
+        phase: Math.random() * Math.PI * 2,
+        isGold: i % 5 === 0
       }));
 
       function drawSnow() {
         ctx.clearRect(0, 0, width, height);
         for (const f of flakes) {
-          f.twinklePhase += 0.035;
-          const pulseAlpha = Math.max(0.2, Math.min(0.98, f.alpha + Math.sin(f.twinklePhase) * 0.18));
+          f.y += f.speedY;
+          f.phase += 0.015;
+          f.x += f.speedX + Math.sin(f.phase) * 0.22;
+
+          if (f.y > height + 8) {
+            f.y = -8;
+            f.x = Math.random() * width;
+          }
+          if (f.x > width + 8) f.x = -8;
+          if (f.x < -8) f.x = width + 8;
 
           ctx.beginPath();
           ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          if (f.tint < 0.25) {
-            ctx.shadowBlur = 8;
-            ctx.shadowColor = "rgba(125, 211, 252, 0.85)";
-            ctx.fillStyle = `rgba(186, 230, 253, ${pulseAlpha})`;
-          } else {
-            ctx.shadowBlur = 7;
-            ctx.shadowColor = "rgba(255, 255, 255, 0.8)";
-            ctx.fillStyle = `rgba(255, 255, 255, ${pulseAlpha})`;
-          }
+          ctx.fillStyle = f.isGold ? "rgba(253, 224, 71, 0.38)" : "rgba(241, 245, 249, 0.32)";
           ctx.fill();
-          ctx.shadowBlur = 0;
-
-          f.y += f.speedY;
-          f.x += f.speedX + Math.sin(f.y * 0.015) * 0.2;
-
-          if (f.y > height + 5) {
-            f.y = -5;
-            f.x = Math.random() * width;
-          }
-          if (f.x > width + 5) f.x = -5;
-          if (f.x < -5) f.x = width + 5;
         }
         requestAnimationFrame(drawSnow);
       }
       drawSnow();
     })();
-
-    // Arrancar aplicación
-    initApp();
   </script>
 </body>
 </html>
