@@ -184,6 +184,13 @@
                   <span>Tienda de la Copa &bull; Monedas Oficiales</span>
                 </h3>
                 <p class="text-xs sm:text-sm text-sky-100/75 mt-1">Canjea tus monedas de matemáticas por monedas oficiales para <strong id="shop-house-name" class="text-amber-300">tu casa</strong>. <span class="text-amber-300/95 font-semibold">El profesor entregará tus monedas físicas al embajador de tu casa en el próximo corte de pagos.</span></p>
+                <div id="shop-schedule-banner" class="mt-2.5 rounded-xl px-3 py-2 text-xs font-bold flex items-center justify-between gap-2 bg-emerald-950/60 border border-emerald-500/35 text-emerald-200">
+                  <span id="shop-schedule-status-text" class="flex items-center gap-2">
+                    <i class="fa-solid fa-clock text-emerald-400"></i>
+                    <span>Tienda abierta &bull; Lun-Jue 7:00–14:00 | Vie 7:00–12:00</span>
+                  </span>
+                  <span id="shop-schedule-badge" class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 shrink-0">Abierta</span>
+                </div>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 lg:gap-4 flex-1">
                 <!-- Semilla Cedros -->
@@ -1183,6 +1190,80 @@
       caballero: { label: "Caballero Cedros", cost: 1500, points: 150, coopMaxQty: 1 }
     };
 
+    // Horario de transacciones de la Tienda:
+    // Lunes a Jueves: 07:00 a 14:00 hrs | Viernes: 07:00 a 12:00 hrs | Sábado y Domingo: Cerrado
+    function getShopScheduleStatus(now = new Date()) {
+      const day = now.getDay(); // 0=Dom, 1=Lun, 2=Mar, 3=Mié, 4=Jue, 5=Vie, 6=Sáb
+      const minutes = now.getHours() * 60 + now.getMinutes();
+      const openMin = 7 * 60; // 07:00 (420)
+
+      if (day >= 1 && day <= 4) {
+        const closeMin = 14 * 60; // 14:00 (840)
+        if (minutes >= openMin && minutes < closeMin) {
+          return {
+            open: true,
+            reason: "Horario activo: Lunes a Jueves de 7:00 a 14:00 hrs."
+          };
+        }
+        return {
+          open: false,
+          reason: "Tienda cerrada. Horario de compra: Lunes a Jueves de 7:00 a 14:00 hrs y Viernes de 7:00 a 12:00 hrs."
+        };
+      }
+
+      if (day === 5) {
+        const closeMin = 12 * 60; // 12:00 (720)
+        if (minutes >= openMin && minutes < closeMin) {
+          return {
+            open: true,
+            reason: "Horario activo: Viernes de 7:00 a 12:00 hrs."
+          };
+        }
+        return {
+          open: false,
+          reason: "Tienda cerrada. Los viernes solo se pueden comprar monedas de 7:00 a 12:00 hrs (Sábados y Domingos cerrado)."
+        };
+      }
+
+      return {
+        open: false,
+        reason: "Tienda cerrada los fines de semana. Abre el lunes a las 7:00 hrs."
+      };
+    }
+
+    function updateShopScheduleUI() {
+      const status = getShopScheduleStatus();
+      const banner = document.getElementById("shop-schedule-banner");
+      const textEl = document.getElementById("shop-schedule-status-text");
+      const badgeEl = document.getElementById("shop-schedule-badge");
+
+      if (banner && textEl && badgeEl) {
+        if (status.open) {
+          banner.className = "mt-2.5 rounded-xl px-3 py-2 text-xs font-bold flex items-center justify-between gap-2 bg-emerald-950/60 border border-emerald-500/35 text-emerald-200";
+          textEl.innerHTML = `<i class="fa-solid fa-clock text-emerald-400"></i><span>${escapeHtml(status.reason)}</span>`;
+          badgeEl.className = "px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 shrink-0";
+          badgeEl.textContent = "Abierta";
+        } else {
+          banner.className = "mt-2.5 rounded-xl px-3 py-2 text-xs font-bold flex items-center justify-between gap-2 bg-rose-950/65 border border-rose-500/40 text-rose-200";
+          textEl.innerHTML = `<i class="fa-solid fa-lock text-rose-400"></i><span>${escapeHtml(status.reason)}</span>`;
+          badgeEl.className = "px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-rose-500/25 text-rose-300 border border-rose-400/40 shrink-0";
+          badgeEl.textContent = "Cerrada";
+        }
+      }
+
+      document.querySelectorAll(".btn-redeem").forEach((btn) => {
+        if (status.open) {
+          btn.classList.remove("opacity-55", "cursor-not-allowed");
+          btn.classList.add("cursor-pointer");
+        } else {
+          btn.classList.add("opacity-55", "cursor-not-allowed");
+          btn.classList.remove("cursor-pointer");
+        }
+      });
+
+      return status;
+    }
+
     // Helpers para Código de Cooperación Semanal (se renueva cada lunes)
     function getCurrentMondayWeekKey(dateObj = new Date()) {
       const d = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
@@ -2043,6 +2124,7 @@
       renderStudentCoopCodeUI();
       document.getElementById("student-balance").textContent = currentUser.balance || 0;
       document.getElementById("shop-house-name").textContent = meta.name;
+      updateShopScheduleUI();
 
       // Actualizar contadores del historial total comprado (purchasedCoins)
       const pc = currentUser.purchasedCoins || { semilla: 0, virtud: 0, caballero: 0 };
@@ -2512,6 +2594,11 @@
 
     function openBuyCoinModal(coinType) {
       if (!currentUser) return;
+      const schedule = updateShopScheduleUI();
+      if (!schedule.open) {
+        showToast(schedule.reason, "error");
+        return;
+      }
       const coinMeta = OFFICIAL_COINS_META[coinType];
       if (!coinMeta) return;
 
@@ -2769,6 +2856,12 @@
 
     document.getElementById("btn-execute-buy-confirm").addEventListener("click", async () => {
       if (isPurchasingCoin || !currentUser || !selectedBuyCoinType) return;
+      const schedule = updateShopScheduleUI();
+      if (!schedule.open) {
+        closeBuyCoinModal();
+        showToast(schedule.reason, "error");
+        return;
+      }
       const coinType = selectedBuyCoinType;
       const coinMeta = OFFICIAL_COINS_META[coinType];
       const qty = parseInt(document.getElementById("buy-modal-qty").value, 10);
@@ -4280,6 +4373,8 @@
       showToast("Marcador y monedas oficiales de las 4 casas reiniciados a 0", "success");
     });
 
+    updateShopScheduleUI();
+    setInterval(updateShopScheduleUI, 30000);
     initApp();
   </script>
 
