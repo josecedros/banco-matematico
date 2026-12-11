@@ -549,13 +549,17 @@
 
       <!-- Opción Unir Saldo de Amigo -->
       <div class="bg-slate-950/85 border border-sky-400/30 rounded-2xl p-3.5 space-y-3">
-        <label class="flex items-center justify-between cursor-pointer select-none">
+        <label id="buy-coop-toggle-label" class="flex items-center justify-between cursor-pointer select-none">
           <span class="text-xs font-extrabold text-sky-300 flex items-center gap-2">
             <i class="fa-solid fa-user-group text-amber-400"></i>
             <span>Unir saldo de amigo (misma Casa)</span>
           </span>
           <input type="checkbox" id="buy-coop-toggle" class="w-4 h-4 accent-amber-400 cursor-pointer">
         </label>
+        <p id="buy-coop-weekly-used-msg" class="hidden text-[11px] font-bold text-amber-300 bg-amber-950/50 border border-amber-500/35 rounded-xl px-3 py-2 flex items-center gap-2">
+          <i class="fa-solid fa-lock text-amber-400 shrink-0"></i>
+          <span>Ya uniste saldos esta semana (límite: 1 vez por semana). Podrás volver a unir saldos el próximo lunes.</span>
+        </p>
 
         <div id="buy-coop-panel" class="hidden space-y-3 pt-2.5 border-t border-slate-800">
           <div class="flex items-center justify-between text-[11px] text-amber-200/90 bg-amber-950/40 border border-amber-500/30 rounded-xl px-3 py-1.5">
@@ -1164,6 +1168,15 @@
       const m = String(d.getMonth() + 1).padStart(2, "0");
       const dd = String(d.getDate()).padStart(2, "0");
       return `${y}-${m}-${dd}`;
+    }
+
+    function hasUsedCoopJoinThisWeek(studentObj) {
+      if (!studentObj) return false;
+      const currentWeek = getCurrentMondayWeekKey();
+      return Boolean(
+        studentObj.coopJoinWeek === currentWeek ||
+        (studentObj.coopCodeUsed && studentObj.coopCodeWeek === currentWeek)
+      );
     }
 
     function generateRandomCoopCode() {
@@ -2182,9 +2195,13 @@
       }
 
       if (hintEl) {
-        hintEl.textContent = isUsed
-          ? "Código usado • Se regenera automáticamente el lunes."
-          : "Uso único semanal • Se regenera cada lunes.";
+        if (isUsed) {
+          hintEl.textContent = "Ya participaste en compra conjunta • Se renueva el lunes.";
+        } else if (currentUser.coopJoinWeek === currentWeek) {
+          hintEl.textContent = "Ya uniste saldos esta semana • Código disponible para un amigo.";
+        } else {
+          hintEl.textContent = "Límite: 1 compra conjunta por semana (renueva lunes).";
+        }
       }
     }
 
@@ -2224,7 +2241,12 @@
           let matched = null;
           snap.forEach((docSnap) => {
             const data = docSnap.data();
-            if (data && data.coopCodeWeek === currentWeek && !data.coopCodeUsed) {
+            if (
+              data &&
+              data.coopCodeWeek === currentWeek &&
+              !data.coopCodeUsed &&
+              data.coopJoinWeek !== currentWeek
+            ) {
               matched = data;
             }
           });
@@ -2241,7 +2263,8 @@
           u &&
           (u.coopCode || "").toUpperCase() === cleanCode &&
           u.coopCodeWeek === currentWeek &&
-          !u.coopCodeUsed
+          !u.coopCodeUsed &&
+          u.coopJoinWeek !== currentWeek
         ) {
           return u;
         }
@@ -2420,9 +2443,22 @@
       document.getElementById("buy-modal-title").textContent = `Comprar ${coinMeta.label}`;
       document.getElementById("buy-modal-subtitle").textContent = `+${coinMeta.points} ${coinMeta.points === 1 ? "punto" : "puntos"} por moneda para ${houseName}`;
 
-      // Resetear estado cooperativo
+      // Resetear estado cooperativo y validar límite semanal (1 compra conjunta por semana)
       const coopToggle = document.getElementById("buy-coop-toggle");
+      const coopToggleLabel = document.getElementById("buy-coop-toggle-label");
+      const coopWeeklyUsedMsg = document.getElementById("buy-coop-weekly-used-msg");
+      const alreadyJoinedThisWeek = hasUsedCoopJoinThisWeek(currentUser);
+
       coopToggle.checked = false;
+      coopToggle.disabled = alreadyJoinedThisWeek;
+      if (coopToggleLabel) {
+        coopToggleLabel.classList.toggle("opacity-50", alreadyJoinedThisWeek);
+        coopToggleLabel.classList.toggle("cursor-not-allowed", alreadyJoinedThisWeek);
+        coopToggleLabel.classList.toggle("cursor-pointer", !alreadyJoinedThisWeek);
+      }
+      if (coopWeeklyUsedMsg) {
+        coopWeeklyUsedMsg.classList.toggle("hidden", !alreadyJoinedThisWeek);
+      }
       document.getElementById("buy-coop-panel").classList.add("hidden");
       document.getElementById("buy-coop-code-input").value = "";
       document.getElementById("buy-coop-friend-box").classList.add("hidden");
@@ -2454,6 +2490,11 @@
 
     document.getElementById("buy-coop-toggle").addEventListener("change", (e) => {
       if (!selectedBuyCoinType) return;
+      if (hasUsedCoopJoinThisWeek(currentUser)) {
+        e.target.checked = false;
+        showToast("Ya uniste saldos esta semana. Disponible nuevamente el lunes.", "error");
+        return;
+      }
       const coinMeta = OFFICIAL_COINS_META[selectedBuyCoinType];
       const isChecked = e.target.checked;
       const panel = document.getElementById("buy-coop-panel");
@@ -2628,6 +2669,10 @@
         showToast(`Necesitas ${totalCost} monedas para completar esta compra`, "error");
         return;
       }
+      if (isCoop && hasUsedCoopJoinThisWeek(currentUser)) {
+        showToast("Ya uniste saldos esta semana (límite: 1 vez por semana)", "error");
+        return;
+      }
       if (isCoop && (!coopFriendData || qty > coinMeta.coopMaxQty)) {
         showToast("Verifica los límites y el código de tu amigo", "error");
         return;
@@ -2710,6 +2755,18 @@
                 throw new Error("Ambos deben ser de la misma Casa");
               }
               if (
+                myData.coopJoinWeek === currentWeek ||
+                (myData.coopCodeUsed && myData.coopCodeWeek === currentWeek)
+              ) {
+                throw new Error("Ya uniste saldos esta semana (límite: 1 vez por semana)");
+              }
+              if (
+                fData.coopJoinWeek === currentWeek ||
+                (fData.coopCodeUsed && fData.coopCodeWeek === currentWeek)
+              ) {
+                throw new Error("Tu amigo ya participó en una compra conjunta esta semana");
+              }
+              if (
                 (fData.coopCode || "").toUpperCase() !== enteredCode ||
                 fData.coopCodeWeek !== currentWeek ||
                 fData.coopCodeUsed
@@ -2717,15 +2774,18 @@
                 throw new Error("El código del amigo ya fue usado o expiró");
               }
 
-              // Invalidar código de uso único del amigo hasta la renovación automática del próximo lunes
+              // Marcar en ambos alumnos que ya consumieron su única compra conjunta de la semana
               transaction.update(myRef, {
                 balance: increment(-myShare),
                 [`purchasedCoins.${coinType}`]: increment(qty),
-                [`pendingPayout.${coinType}`]: increment(qty)
+                [`pendingPayout.${coinType}`]: increment(qty),
+                coopJoinWeek: currentWeek,
+                coopCodeUsed: true
               });
 
               transaction.update(friendRef, {
                 balance: increment(-friendShare),
+                coopJoinWeek: currentWeek,
                 coopCodeUsed: true
               });
             });
@@ -2733,6 +2793,8 @@
 
           // Actualizar respaldo local
           currentUser.balance -= myShare;
+          currentUser.coopJoinWeek = currentWeek;
+          currentUser.coopCodeUsed = true;
           if (!currentUser.purchasedCoins) currentUser.purchasedCoins = { semilla: 0, virtud: 0, caballero: 0 };
           if (!currentUser.pendingPayout) currentUser.pendingPayout = { semilla: 0, virtud: 0, caballero: 0 };
           currentUser.purchasedCoins[coinType] = (currentUser.purchasedCoins[coinType] || 0) + qty;
@@ -2745,6 +2807,7 @@
               0,
               (Number(localUsers[coopFriendData.username].balance) || 0) - friendShare
             );
+            localUsers[coopFriendData.username].coopJoinWeek = currentWeek;
             localUsers[coopFriendData.username].coopCodeUsed = true;
           }
           localStorage.setItem("bm_users", JSON.stringify(localUsers));
