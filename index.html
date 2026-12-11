@@ -964,6 +964,9 @@
               <button type="button" id="btn-ask-clear-activity" class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-amber-600/20 hover:bg-amber-600/35 text-amber-300 border border-sky-300/30 font-bold text-xs transition cursor-pointer">
                 Limpiar Historial
               </button>
+              <button type="button" id="btn-ask-enable-weekly-coop" class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/35 text-indigo-300 border border-indigo-500/30 font-bold text-xs transition cursor-pointer" title="Habilita y renueva el código de compra conjunta de todos los alumnos para esta semana">
+                <i class="fa-solid fa-handshake mr-1"></i>Habilitar Códigos Semana
+              </button>
               <button type="button" id="btn-ask-reset-houses" class="w-full sm:w-auto px-3.5 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600/35 text-rose-400 border border-rose-500/30 font-bold text-xs transition cursor-pointer">
                 Reiniciar Puntos de Casas
               </button>
@@ -1007,6 +1010,14 @@
             <div class="flex gap-2">
               <button type="button" id="btn-confirm-delete-user" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold cursor-pointer">Sí, eliminar alumno</button>
               <button type="button" id="btn-cancel-delete-user" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold cursor-pointer">Cancelar</button>
+            </div>
+          </div>
+
+          <div id="confirm-enable-weekly-coop-banner" class="hidden bg-indigo-950/60 border border-indigo-500/40 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+            <p class="text-xs sm:text-sm text-indigo-200 font-semibold">¿Habilitar de inmediato los códigos semanales de compra conjunta para todos los alumnos registrados (incluyendo pruebas anteriores)?</p>
+            <div class="flex gap-2">
+              <button type="button" id="btn-confirm-enable-weekly-coop" class="px-3 py-1.5 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-slate-950 text-xs font-extrabold cursor-pointer">Sí, habilitar todos</button>
+              <button type="button" id="btn-cancel-enable-weekly-coop" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold cursor-pointer">Cancelar</button>
             </div>
           </div>
 
@@ -2229,8 +2240,24 @@
 
     async function findFriendByCoopCode(inputCode) {
       const cleanCode = inputCode.trim().toUpperCase();
-      if (cleanCode.length !== 6) return null;
+      if (cleanCode.length !== 6) return { status: "INVALID" };
       const currentWeek = getCurrentMondayWeekKey();
+
+      const evaluateCandidate = (data) => {
+        if (!data || (data.coopCode || "").toUpperCase() !== cleanCode) return null;
+        // Si el código pertenece a una semana anterior, considerarlo disponible para renovarse a esta semana
+        const isFromPastWeek = Boolean(data.coopCodeWeek && data.coopCodeWeek !== currentWeek);
+        const alreadyUsedThisWeek =
+          !isFromPastWeek &&
+          Boolean(
+            data.coopJoinWeek === currentWeek ||
+            (data.coopCodeUsed && data.coopCodeWeek === currentWeek)
+          );
+        if (alreadyUsedThisWeek) {
+          return { status: "ALREADY_USED_THIS_WEEK", friend: data };
+        }
+        return { status: "OK", friend: data };
+      };
 
       const cloudOk = await ensureCloudReady();
       if (cloudOk && db) {
@@ -2238,19 +2265,26 @@
           const studentsCol = collection(db, "artifacts", appId, "public", "data", "students");
           const q = query(studentsCol, where("coopCode", "==", cleanCode));
           const snap = await getDocs(q);
-          let matched = null;
+          let fallbackResult = null;
           snap.forEach((docSnap) => {
-            const data = docSnap.data();
-            if (
-              data &&
-              data.coopCodeWeek === currentWeek &&
-              !data.coopCodeUsed &&
-              data.coopJoinWeek !== currentWeek
-            ) {
-              matched = data;
+            const res = evaluateCandidate(docSnap.data());
+            if (res) {
+              if (res.status === "OK") fallbackResult = res;
+              else if (!fallbackResult) fallbackResult = res;
             }
           });
-          if (matched) return matched;
+          if (fallbackResult) return fallbackResult;
+
+          // Respaldo: escaneo directo por si coopCode estaba guardado en minúsculas o sin índice
+          const allSnap = await getDocs(studentsCol);
+          allSnap.forEach((docSnap) => {
+            const res = evaluateCandidate(docSnap.data());
+            if (res) {
+              if (res.status === "OK") fallbackResult = res;
+              else if (!fallbackResult) fallbackResult = res;
+            }
+          });
+          if (fallbackResult) return fallbackResult;
         } catch (err) {
           console.warn("Error buscando código de amigo en Firestore:", err);
         }
@@ -2258,18 +2292,10 @@
 
       const localUsers = JSON.parse(localStorage.getItem("bm_users") || "{}");
       for (const uname of Object.keys(localUsers)) {
-        const u = localUsers[uname];
-        if (
-          u &&
-          (u.coopCode || "").toUpperCase() === cleanCode &&
-          u.coopCodeWeek === currentWeek &&
-          !u.coopCodeUsed &&
-          u.coopJoinWeek !== currentWeek
-        ) {
-          return u;
-        }
+        const res = evaluateCandidate(localUsers[uname]);
+        if (res) return res;
       }
-      return null;
+      return { status: "NOT_FOUND" };
     }
 
     function autoDistributeCoopShares(totalCost) {
@@ -2535,14 +2561,22 @@
       verifyBtn.disabled = true;
       verifyBtn.textContent = "...";
       try {
-        const friend = await findFriendByCoopCode(rawCode);
-        if (!friend) {
+        const lookup = await findFriendByCoopCode(rawCode);
+        if (!lookup || lookup.status === "NOT_FOUND" || lookup.status === "INVALID") {
           coopFriendData = null;
           document.getElementById("buy-coop-friend-box").classList.add("hidden");
-          showToast("Código inválido, expirado o ya utilizado", "error");
+          showToast("Código de amigo no encontrado. Verifica que esté bien escrito.", "error");
           updateBuyModalPreview();
           return;
         }
+        if (lookup.status === "ALREADY_USED_THIS_WEEK") {
+          coopFriendData = null;
+          document.getElementById("buy-coop-friend-box").classList.add("hidden");
+          showToast("Tu amigo ya participó en una compra conjunta esta semana.", "error");
+          updateBuyModalPreview();
+          return;
+        }
+        const friend = lookup.friend;
         if (friend.username === currentUser.username) {
           coopFriendData = null;
           document.getElementById("buy-coop-friend-box").classList.add("hidden");
@@ -2766,12 +2800,12 @@
               ) {
                 throw new Error("Tu amigo ya participó en una compra conjunta esta semana");
               }
+              const isFriendFromPastWeek = Boolean(fData.coopCodeWeek && fData.coopCodeWeek !== currentWeek);
               if (
                 (fData.coopCode || "").toUpperCase() !== enteredCode ||
-                fData.coopCodeWeek !== currentWeek ||
-                fData.coopCodeUsed
+                (!isFriendFromPastWeek && fData.coopCodeUsed)
               ) {
-                throw new Error("El código del amigo ya fue usado o expiró");
+                throw new Error("El código del amigo ya fue usado o no coincide");
               }
 
               // Marcar en ambos alumnos que ya consumieron su única compra conjunta de la semana
@@ -3889,10 +3923,86 @@
       }
     });
 
+    document.getElementById("btn-ask-enable-weekly-coop").addEventListener("click", () => {
+      document.getElementById("confirm-reset-banner").classList.add("hidden");
+      document.getElementById("confirm-clear-activity-banner").classList.add("hidden");
+      document.getElementById("confirm-delete-user-banner").classList.add("hidden");
+      document.getElementById("confirm-clear-payouts-banner").classList.add("hidden");
+      document.getElementById("confirm-sync-initial-banner").classList.add("hidden");
+      document.getElementById("confirm-enable-weekly-coop-banner").classList.remove("hidden");
+    });
+
+    document.getElementById("btn-cancel-enable-weekly-coop").addEventListener("click", () => {
+      document.getElementById("confirm-enable-weekly-coop-banner").classList.add("hidden");
+    });
+
+    document.getElementById("btn-confirm-enable-weekly-coop").addEventListener("click", async () => {
+      document.getElementById("confirm-enable-weekly-coop-banner").classList.add("hidden");
+      const currentWeek = getCurrentMondayWeekKey();
+      const btn = document.getElementById("btn-ask-enable-weekly-coop");
+      btn.disabled = true;
+      try {
+        const localUsers = JSON.parse(localStorage.getItem("bm_users") || "{}");
+        const updates = [];
+
+        allStudentsCache.forEach((st) => {
+          const validCode = st.coopCode && String(st.coopCode).trim().length === 6
+            ? String(st.coopCode).trim().toUpperCase()
+            : generateRandomCoopCode();
+
+          st.coopCode = validCode;
+          st.coopCodeWeek = currentWeek;
+          st.coopCodeUsed = false;
+          st.coopJoinWeek = "";
+
+          if (localUsers[st.username]) {
+            localUsers[st.username].coopCode = validCode;
+            localUsers[st.username].coopCodeWeek = currentWeek;
+            localUsers[st.username].coopCodeUsed = false;
+            localUsers[st.username].coopJoinWeek = "";
+          }
+
+          if (currentUser && currentUser.username === st.username) {
+            currentUser.coopCode = validCode;
+            currentUser.coopCodeWeek = currentWeek;
+            currentUser.coopCodeUsed = false;
+            currentUser.coopJoinWeek = "";
+          }
+
+          if (db && auth && auth.currentUser && !auth.currentUser.isAnonymous) {
+            updates.push(
+              updateDoc(doc(db, "artifacts", appId, "public", "data", "students", st.username), {
+                coopCode: validCode,
+                coopCodeWeek: currentWeek,
+                coopCodeUsed: false,
+                coopJoinWeek: ""
+              })
+            );
+          }
+        });
+
+        localStorage.setItem("bm_users", JSON.stringify(localUsers));
+        if (updates.length > 0) {
+          await Promise.all(updates);
+        }
+        if (currentUser) {
+          loadStudentDashboard();
+        }
+        renderStudentsTable();
+        showToast(`¡Listo! Se habilitaron los códigos semanales de ${allStudentsCache.length} alumnos`, "success");
+      } catch (err) {
+        console.error("Error habilitando códigos semanales:", err);
+        showToast("No se pudieron actualizar algunos códigos en Firebase", "error");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
     document.getElementById("btn-ask-reset-houses").addEventListener("click", () => {
       document.getElementById("confirm-clear-activity-banner").classList.add("hidden");
       document.getElementById("confirm-delete-user-banner").classList.add("hidden");
       document.getElementById("confirm-clear-payouts-banner").classList.add("hidden");
+      document.getElementById("confirm-enable-weekly-coop-banner").classList.add("hidden");
       document.getElementById("confirm-reset-banner").classList.remove("hidden");
     });
 
