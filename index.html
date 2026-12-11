@@ -1106,7 +1106,9 @@
       getDocs,
       runTransaction,
       query,
-      where
+      where,
+      orderBy,
+      limit
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const MI_CONFIGURACION_FIREBASE = {
@@ -1745,9 +1747,13 @@
           }
         );
 
-        const actCollection = collection(db, "artifacts", appId, "public", "data", "activity");
+        const actQuery = query(
+          collection(db, "artifacts", appId, "public", "data", "activity"),
+          orderBy("timestamp", "desc"),
+          limit(20)
+        );
         onSnapshot(
-          actCollection,
+          actQuery,
           (snap) => {
             const list = [];
             snap.forEach((d) => list.push(d.data()));
@@ -2306,23 +2312,13 @@
           else hadNetworkError = true;
         }
 
-        // 2) Consulta en la colección `students`
+        // 2) Consulta filtrada por índice en la colección `students` (sin descarga masiva)
         try {
           const studentsCol = collection(db, "artifacts", appId, "public", "data", "students");
-          const q = query(studentsCol, where("coopCode", "==", cleanCode));
+          const q = query(studentsCol, where("coopCode", "==", cleanCode), limit(2));
           const snap = await getDocs(q);
           let fallbackResult = null;
           snap.forEach((docSnap) => {
-            const res = evaluateCandidate(docSnap.data());
-            if (res) {
-              if (res.status === "OK") fallbackResult = res;
-              else if (!fallbackResult) fallbackResult = res;
-            }
-          });
-          if (fallbackResult) return fallbackResult;
-
-          const allSnap = await getDocs(studentsCol);
-          allSnap.forEach((docSnap) => {
             const res = evaluateCandidate(docSnap.data());
             if (res) {
               if (res.status === "OK") fallbackResult = res;
