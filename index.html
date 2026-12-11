@@ -957,6 +957,9 @@
               <button type="button" id="btn-ask-sync-initial-payout" class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-purple-600/20 hover:bg-purple-600/35 text-purple-300 border border-purple-500/30 font-bold text-xs transition cursor-pointer" title="Usa esto una sola vez si hubo compras antes de activar el control de cortes">
                 Sincronizar Compras Previas
               </button>
+              <button type="button" id="btn-ask-rebuild-from-cutoff" class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-teal-600/20 hover:bg-teal-600/35 text-teal-300 border border-teal-500/30 font-bold text-xs transition cursor-pointer" title="Recalcula los puntos acumulados desde el corte anterior (si existe respaldo) y las monedas pendientes actuales de los alumnos">
+                <i class="fa-solid fa-rotate-left mr-1"></i>Reconstruir desde Corte
+              </button>
               <button type="button" id="btn-export-csv" class="flex-1 sm:flex-none justify-center px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-2 transition cursor-pointer">
                 <i class="fa-solid fa-file-excel"></i>
                 <span>Respaldo CSV</span>
@@ -986,6 +989,14 @@
             <div class="flex gap-2">
               <button type="button" id="btn-confirm-sync-initial" class="px-3 py-1.5 rounded-lg bg-purple-500 hover:bg-purple-400 text-slate-950 text-xs font-extrabold cursor-pointer">Sí, cargar pendientes</button>
               <button type="button" id="btn-cancel-sync-initial" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold cursor-pointer">Cancelar</button>
+            </div>
+          </div>
+
+          <div id="confirm-rebuild-cutoff-banner" class="hidden bg-teal-950/65 border border-teal-500/45 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+            <p id="confirm-rebuild-cutoff-text" class="text-xs sm:text-sm text-teal-100 font-semibold">¿Recalcular las monedas pendientes del tablero y los puntos de cada casa a partir de las compras registradas desde el último corte?</p>
+            <div class="flex gap-2">
+              <button type="button" id="btn-confirm-rebuild-cutoff" class="px-3 py-1.5 rounded-lg bg-teal-500 hover:bg-teal-400 text-slate-950 text-xs font-extrabold cursor-pointer">Sí, reconstruir</button>
+              <button type="button" id="btn-cancel-rebuild-cutoff" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold cursor-pointer">Cancelar</button>
             </div>
           </div>
 
@@ -1289,6 +1300,9 @@
           caballero: Number(c.caballero) || 0
         };
       });
+      if (raw.lastCutoff && typeof raw.lastCutoff === "object") {
+        base.lastCutoff = raw.lastCutoff;
+      }
       return base;
     }
 
@@ -1513,7 +1527,9 @@
         ? [...latestActivityCache]
         : JSON.parse(localStorage.getItem("bm_activity") || "[]");
 
-      const items = rawItems.sort((a, b) => (Number(b.timestamp) || 0) - (Number(a.timestamp) || 0));
+      const items = rawItems
+        .filter((it) => !String(it && it.text ? it.text : "").toLowerCase().includes("reconstruy"))
+        .sort((a, b) => (Number(b.timestamp) || 0) - (Number(a.timestamp) || 0));
 
       if (!items || items.length === 0) {
         container.innerHTML = '<div class="py-8 text-center text-slate-500 italic text-xs col-span-full">Sin movimientos recientes.</div>';
@@ -3018,6 +3034,7 @@
         document.getElementById("prof-content-box").classList.remove("hidden");
         setProfessorModalExpanded(true);
         startProfessorStudentsListener();
+        purgeRebuildActivityLogs();
         showToast("Acceso concedido al panel del profesor", "success");
       } catch (err) {
         showToast("Correo o contraseña de administrador incorrectos", "error");
@@ -3236,6 +3253,34 @@
         }
       });
     });
+
+    async function purgeRebuildActivityLogs() {
+      try {
+        const localAct = JSON.parse(localStorage.getItem("bm_activity") || "[]");
+        const filteredLocal = localAct.filter((it) => !String(it && it.text ? it.text : "").toLowerCase().includes("reconstruy"));
+        localStorage.setItem("bm_activity", JSON.stringify(filteredLocal));
+        if (Array.isArray(latestActivityCache)) {
+          latestActivityCache = latestActivityCache.filter((it) => !String(it && it.text ? it.text : "").toLowerCase().includes("reconstruy"));
+        }
+        renderRecentActivity();
+
+        if (db && auth && auth.currentUser && !auth.currentUser.isAnonymous) {
+          const actSnap = await getDocs(collection(db, "artifacts", appId, "public", "data", "activity"));
+          const deletions = [];
+          actSnap.forEach((docItem) => {
+            const data = docItem.data() || {};
+            if (String(data.text || "").toLowerCase().includes("reconstruy")) {
+              deletions.push(deleteDoc(doc(db, "artifacts", appId, "public", "data", "activity", docItem.id)));
+            }
+          });
+          if (deletions.length > 0) {
+            await Promise.all(deletions);
+          }
+        }
+      } catch (e) {
+        console.warn("No se pudo depurar el registro de reconstrucción:", e);
+      }
+    }
 
     function startProfessorStudentsListener() {
       if (unsubscribeStudentsListener) {
@@ -3868,6 +3913,18 @@
       const zeroCoins = { semilla: 0, virtud: 0, caballero: 0 };
 
       try {
+        // Guardar respaldo automático de los puntos acumulados al momento exacto del corte
+        const cutoffSnapshot = {
+          timestamp: Date.now(),
+          points: {
+            pardo: Number(housesData.pardo) || 0,
+            polar: Number(housesData.polar) || 0,
+            kodiak: Number(housesData.kodiak) || 0,
+            grizzlie: Number(housesData.grizzlie) || 0
+          }
+        };
+        housesData.lastCutoff = cutoffSnapshot;
+
         // Reiniciar únicamente el tablero de monedas de las 4 casas del colegio, manteniendo sus puntos intactos
         housesData.coins = {
           pardo: { ...zeroCoins },
@@ -3895,8 +3952,10 @@
         const cloudOk = await ensureCloudReady();
         if (cloudOk && db) {
           const housesRef = doc(db, "artifacts", appId, "public", "data", "houses", "scores");
+          const cutoffRef = doc(db, "artifacts", appId, "public", "data", "houses", "last_cutoff");
           const updates = [
-            setDoc(housesRef, { coins: housesData.coins }, { merge: true }),
+            setDoc(housesRef, { coins: housesData.coins, lastCutoff: cutoffSnapshot }, { merge: true }),
+            setDoc(cutoffRef, cutoffSnapshot),
             ...toResetStudents.map((st) =>
               updateDoc(doc(db, "artifacts", appId, "public", "data", "students", st.username), {
                 pendingPayout: zeroCoins
@@ -3906,12 +3965,115 @@
           await Promise.all(updates);
         }
 
-        await logBankActivity("pardo", "El profesor marcó corte de pagos: monedas del tablero reiniciadas a 0 (puntos de casas conservados)");
+        await logBankActivity("pardo", "El profesor marcó corte de pagos: respaldo guardado y monedas reiniciadas a 0 (puntos de casas conservados)");
         renderStudentsTable();
-        showToast("¡Corte de pagos marcado! Monedas del tablero reiniciadas a 0; los puntos de cada casa se mantienen intactos", "success");
+        showToast("¡Corte de pagos marcado! Respaldo guardado y monedas reiniciadas a 0", "success");
       } catch (err) {
         console.error("Error al marcar corte de pagos:", err);
         showToast("Error al actualizar Firebase. Intenta de nuevo.", "error");
+      }
+    });
+
+    // RECONSTRUIR MONEDAS Y PUNTOS DESDE EL CORTE DE PAGOS ANTERIOR
+    document.getElementById("btn-ask-rebuild-from-cutoff").addEventListener("click", async () => {
+      document.getElementById("confirm-reset-banner").classList.add("hidden");
+      document.getElementById("confirm-clear-activity-banner").classList.add("hidden");
+      document.getElementById("confirm-delete-user-banner").classList.add("hidden");
+      document.getElementById("confirm-clear-payouts-banner").classList.add("hidden");
+      document.getElementById("confirm-sync-initial-banner").classList.add("hidden");
+      document.getElementById("confirm-enable-weekly-coop-banner").classList.add("hidden");
+
+      const bannerText = document.getElementById("confirm-rebuild-cutoff-text");
+      let cutoffPts = housesData.lastCutoff && housesData.lastCutoff.points ? housesData.lastCutoff.points : null;
+      if (!cutoffPts && db) {
+        try {
+          const cutoffSnap = await getDoc(doc(db, "artifacts", appId, "public", "data", "houses", "last_cutoff"));
+          if (cutoffSnap.exists() && cutoffSnap.data().points) {
+            cutoffPts = cutoffSnap.data().points;
+          }
+        } catch (e) {}
+      }
+
+      if (cutoffPts) {
+        bannerText.textContent = `Se encontró el respaldo del último corte (Pardo: ${cutoffPts.pardo || 0}, Polar: ${cutoffPts.polar || 0}, Kodiak: ${cutoffPts.kodiak || 0}, Grizzlie: ${cutoffPts.grizzlie || 0} pts). ¿Sumar a esa base las compras pendientes realizadas después del corte?`;
+      } else {
+        bannerText.textContent = "No hay un corte previo grabado antes del reinicio: se reconstruirán las monedas pendientes (pendingPayout) y sus puntos correspondientes a partir de las compras actuales de cada alumno desde el último corte. ¿Continuar?";
+      }
+      document.getElementById("confirm-rebuild-cutoff-banner").classList.remove("hidden");
+    });
+
+    document.getElementById("btn-cancel-rebuild-cutoff").addEventListener("click", () => {
+      document.getElementById("confirm-rebuild-cutoff-banner").classList.add("hidden");
+    });
+
+    document.getElementById("btn-confirm-rebuild-cutoff").addEventListener("click", async () => {
+      document.getElementById("confirm-rebuild-cutoff-banner").classList.add("hidden");
+      try {
+        let basePoints = { pardo: 0, polar: 0, kodiak: 0, grizzlie: 0 };
+        let foundBackup = false;
+
+        if (housesData.lastCutoff && housesData.lastCutoff.points) {
+          basePoints = { ...basePoints, ...housesData.lastCutoff.points };
+          foundBackup = true;
+        } else if (db) {
+          try {
+            const cutoffSnap = await getDoc(doc(db, "artifacts", appId, "public", "data", "houses", "last_cutoff"));
+            if (cutoffSnap.exists() && cutoffSnap.data().points) {
+              basePoints = { ...basePoints, ...cutoffSnap.data().points };
+              foundBackup = true;
+            }
+          } catch (e) {}
+        }
+
+        const rebuiltCoins = {
+          pardo: { semilla: 0, virtud: 0, caballero: 0 },
+          polar: { semilla: 0, virtud: 0, caballero: 0 },
+          kodiak: { semilla: 0, virtud: 0, caballero: 0 },
+          grizzlie: { semilla: 0, virtud: 0, caballero: 0 }
+        };
+
+        allStudentsCache.forEach((st) => {
+          const hKey = String(st.house || "").toLowerCase();
+          if (!rebuiltCoins[hKey]) return;
+          const pp = st.pendingPayout || { semilla: 0, virtud: 0, caballero: 0 };
+          rebuiltCoins[hKey].semilla += Number(pp.semilla) || 0;
+          rebuiltCoins[hKey].virtud += Number(pp.virtud) || 0;
+          rebuiltCoins[hKey].caballero += Number(pp.caballero) || 0;
+        });
+
+        ["pardo", "polar", "kodiak", "grizzlie"].forEach((hKey) => {
+          const postCutoffPts =
+            rebuiltCoins[hKey].semilla * OFFICIAL_COINS_META.semilla.points +
+            rebuiltCoins[hKey].virtud * OFFICIAL_COINS_META.virtud.points +
+            rebuiltCoins[hKey].caballero * OFFICIAL_COINS_META.caballero.points;
+          housesData[hKey] = (Number(basePoints[hKey]) || 0) + postCutoffPts;
+          housesData.coins[hKey] = rebuiltCoins[hKey];
+        });
+
+        localStorage.setItem("bm_houses", JSON.stringify(housesData));
+        renderHouses();
+
+        const cloudOk = await ensureCloudReady();
+        if (cloudOk && db) {
+          const housesRef = doc(db, "artifacts", appId, "public", "data", "houses", "scores");
+          await setDoc(
+            housesRef,
+            {
+              pardo: housesData.pardo,
+              polar: housesData.polar,
+              kodiak: housesData.kodiak,
+              grizzlie: housesData.grizzlie,
+              coins: housesData.coins
+            },
+            { merge: true }
+          );
+        }
+
+        // Restauración silenciosa: no se registra en la actividad reciente
+        showToast("¡Marcador reconstruido correctamente desde el último corte!", "success");
+      } catch (err) {
+        console.error("Error al reconstruir desde corte:", err);
+        showToast("Error al reconstruir el marcador en Firebase.", "error");
       }
     });
 
