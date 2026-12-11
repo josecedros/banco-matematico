@@ -921,11 +921,17 @@
               </div>
             </div>
           </div>
-          <p class="text-[11px] text-slate-400">
-            <strong class="text-emerald-300">Semilla</strong> = 1 pt &bull;
-            <strong class="text-blue-300">Virtud</strong> = 50 pts &bull;
-            <strong class="text-amber-300">Caballero</strong> = 150 pts
-          </p>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <p class="text-[11px] text-slate-400">
+              <strong class="text-emerald-300">Semilla</strong> = 1 pt &bull;
+              <strong class="text-blue-300">Virtud</strong> = 50 pts &bull;
+              <strong class="text-amber-300">Caballero</strong> = 150 pts
+            </p>
+            <button type="button" id="btn-silent-virtud-deduction" class="px-3 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 text-rose-200 border border-rose-500/40 font-extrabold text-[11px] flex items-center gap-1.5 cursor-pointer transition" title="Descuenta -2 Virtud a Pardo, -2 Virtud a Polar y -1 Virtud a Grizzlie sin registrarlo en Actividad Reciente">
+              <i class="fa-solid fa-eye-slash text-rose-400"></i>
+              <span>Ajuste Silencioso (-2 Pardo, -2 Polar, -1 Grizzlie)</span>
+            </button>
+          </div>
         </div>
 
         </div>
@@ -1613,7 +1619,10 @@
         : JSON.parse(localStorage.getItem("bm_activity") || "[]");
 
       const items = rawItems
-        .filter((it) => !String(it && it.text ? it.text : "").toLowerCase().includes("reconstruy"))
+        .filter((it) => {
+          const t = String(it && it.text ? it.text : "").toLowerCase();
+          return !t.includes("reconstruy") && !t.includes("retiró");
+        })
         .sort((a, b) => (Number(b.timestamp) || 0) - (Number(a.timestamp) || 0));
 
       if (!items || items.length === 0) {
@@ -3391,7 +3400,7 @@
           const isAdding = delta > 0;
           const logMsg = isAdding
             ? `El profesor otorgó 1 ${coinMeta.label} (+${coinMeta.points} pts) a ${houseMeta.name}`
-            : `El profesor retiró 1 ${coinMeta.label} (-${coinMeta.points} pts) de ${houseMeta.name}`;
+            : null;
 
           const changed = await adjustOfficialCoinInHouse(houseKey, coinType, delta, logMsg);
           if (!changed) {
@@ -3412,13 +3421,39 @@
       });
     });
 
+    const btnSilentVirtudDeduction = document.getElementById("btn-silent-virtud-deduction");
+    if (btnSilentVirtudDeduction) {
+      btnSilentVirtudDeduction.addEventListener("click", async () => {
+        btnSilentVirtudDeduction.disabled = true;
+        try {
+          const pardoOk = await adjustOfficialCoinInHouse("pardo", "virtud", -2, null);
+          const polarOk = await adjustOfficialCoinInHouse("polar", "virtud", -2, null);
+          const grizzlieOk = await adjustOfficialCoinInHouse("grizzlie", "virtud", -1, null);
+          await purgeRebuildActivityLogs();
+          if (pardoOk || polarOk || grizzlieOk) {
+            showToast("Ajuste silencioso aplicado: -2 Virtud Pardo, -2 Virtud Polar, -1 Virtud Grizzlie", "success");
+          } else {
+            showToast("Las casas seleccionadas ya tienen 0 monedas Virtud", "error");
+          }
+        } catch (err) {
+          showToast("Error al aplicar el ajuste silencioso en Firebase", "error");
+        } finally {
+          btnSilentVirtudDeduction.disabled = false;
+        }
+      });
+    }
+
     async function purgeRebuildActivityLogs() {
       try {
+        const isHiddenLog = (txt) => {
+          const t = String(txt || "").toLowerCase();
+          return t.includes("reconstruy") || t.includes("retiró");
+        };
         const localAct = JSON.parse(localStorage.getItem("bm_activity") || "[]");
-        const filteredLocal = localAct.filter((it) => !String(it && it.text ? it.text : "").toLowerCase().includes("reconstruy"));
+        const filteredLocal = localAct.filter((it) => !isHiddenLog(it && it.text));
         localStorage.setItem("bm_activity", JSON.stringify(filteredLocal));
         if (Array.isArray(latestActivityCache)) {
-          latestActivityCache = latestActivityCache.filter((it) => !String(it && it.text ? it.text : "").toLowerCase().includes("reconstruy"));
+          latestActivityCache = latestActivityCache.filter((it) => !isHiddenLog(it && it.text));
         }
         renderRecentActivity();
 
@@ -3427,7 +3462,7 @@
           const deletions = [];
           actSnap.forEach((docItem) => {
             const data = docItem.data() || {};
-            if (String(data.text || "").toLowerCase().includes("reconstruy")) {
+            if (isHiddenLog(data.text)) {
               deletions.push(deleteDoc(doc(db, "artifacts", appId, "public", "data", "activity", docItem.id)));
             }
           });
