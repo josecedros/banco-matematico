@@ -1199,12 +1199,35 @@
       return code;
     }
 
+    async function syncCoopCodeIndexEntry(studentObj) {
+      if (!studentObj || !studentObj.coopCode || !studentObj.username) return;
+      const codeKey = String(studentObj.coopCode).trim().toUpperCase();
+      if (codeKey.length !== 6) return;
+      const cloudOk = await ensureCloudReady();
+      if (!cloudOk || !db) return;
+      try {
+        await setDoc(doc(db, "artifacts", appId, "public", "data", "coop_codes", codeKey), {
+          code: codeKey,
+          username: studentObj.username,
+          nombre: studentObj.nombre || "",
+          apellido: studentObj.apellido || "",
+          house: studentObj.house || "",
+          coopCodeWeek: studentObj.coopCodeWeek || getCurrentMondayWeekKey(),
+          coopCodeUsed: Boolean(studentObj.coopCodeUsed)
+        });
+      } catch (err) {
+        console.warn("No se pudo sincronizar índice de código amigo:", err);
+      }
+    }
+
     async function ensureStudentWeeklyCoopCode(studentObj) {
       if (!studentObj || !studentObj.username) return studentObj;
       const currentWeek = getCurrentMondayWeekKey();
       const needsMondayReset = !studentObj.coopCode || studentObj.coopCodeWeek !== currentWeek;
 
       if (!needsMondayReset) {
+        // Asegurar que el código vigente esté publicado en el índice directo coop_codes
+        syncCoopCodeIndexEntry(studentObj);
         return studentObj;
       }
 
@@ -1226,6 +1249,7 @@
             coopCodeWeek: currentWeek,
             coopCodeUsed: false
           });
+          await syncCoopCodeIndexEntry(studentObj);
         } catch (err) {
           console.warn("No se pudo sincronizar código semanal:", err);
         }
@@ -1777,6 +1801,7 @@
       }
       try {
         await setDoc(doc(db, "artifacts", appId, "public", "data", "students", studentObj.username), studentObj);
+        await syncCoopCodeIndexEntry(studentObj);
         const housesRef = doc(db, "artifacts", appId, "public", "data", "houses", "scores");
         await updateDoc(housesRef, {
           [`members.${studentObj.house}`]: increment(1)
@@ -2245,7 +2270,6 @@
 
       const evaluateCandidate = (data) => {
         if (!data || (data.coopCode || "").toUpperCase() !== cleanCode) return null;
-        // Si el código pertenece a una semana anterior, considerarlo disponible para renovarse a esta semana
         const isFromPastWeek = Boolean(data.coopCodeWeek && data.coopCodeWeek !== currentWeek);
         const alreadyUsedThisWeek =
           !isFromPastWeek &&
@@ -2260,7 +2284,28 @@
       };
 
       const cloudOk = await ensureCloudReady();
+      let hadPermissionError = false;
+
       if (cloudOk && db) {
+        // 1) Búsqueda directa por ID de documento en `coop_codes/{cleanCode}` (no requiere permiso `list`)
+        try {
+          const codeSnap = await getDoc(doc(db, "artifacts", appId, "public", "data", "coop_codes", cleanCode));
+          if (codeSnap.exists()) {
+            const indexInfo = codeSnap.data();
+            if (indexInfo && indexInfo.username) {
+              const friendSnap = await getDoc(doc(db, "artifacts", appId, "public", "data", "students", indexInfo.username));
+              if (friendSnap.exists()) {
+                const res = evaluateCandidate(friendSnap.data());
+                if (res) return res;
+              }
+            }
+          }
+        } catch (err) {
+          console.warn("Error leyendo índice coop_codes:", err);
+          if (err && err.code === "permission-denied") hadPermissionError = true;
+        }
+
+        // 2) Consulta en la colección `students`
         try {
           const studentsCol = collection(db, "artifacts", appId, "public", "data", "students");
           const q = query(studentsCol, where("coopCode", "==", cleanCode));
@@ -2275,7 +2320,6 @@
           });
           if (fallbackResult) return fallbackResult;
 
-          // Respaldo: escaneo directo por si coopCode estaba guardado en minúsculas o sin índice
           const allSnap = await getDocs(studentsCol);
           allSnap.forEach((docSnap) => {
             const res = evaluateCandidate(docSnap.data());
@@ -2287,6 +2331,7 @@
           if (fallbackResult) return fallbackResult;
         } catch (err) {
           console.warn("Error buscando código de amigo en Firestore:", err);
+          if (err && err.code === "permission-denied") hadPermissionError = true;
         }
       }
 
@@ -2294,6 +2339,10 @@
       for (const uname of Object.keys(localUsers)) {
         const res = evaluateCandidate(localUsers[uname]);
         if (res) return res;
+      }
+
+      if (hadPermissionError) {
+        return { status: "PERMISSION_ERROR" };
       }
       return { status: "NOT_FOUND" };
     }
@@ -2562,10 +2611,17 @@
       verifyBtn.textContent = "...";
       try {
         const lookup = await findFriendByCoopCode(rawCode);
+        if (lookup && lookup.status === "PERMISSION_ERROR") {
+          coopFriendData = null;
+          document.getElementById("buy-coop-friend-box").classList.add("hidden");
+          showToast("Firebase bloqueó la lectura del código en modo alumno. Pide a tu amigo abrir su sesión o revisa las Reglas de Firestore.", "error");
+          updateBuyModalPreview();
+          return;
+        }
         if (!lookup || lookup.status === "NOT_FOUND" || lookup.status === "INVALID") {
           coopFriendData = null;
           document.getElementById("buy-coop-friend-box").classList.add("hidden");
-          showToast("Código de amigo no encontrado. Verifica que esté bien escrito.", "error");
+          showToast("Código de amigo no encontrado. Pide a tu amigo recargar su página e intenta de nuevo.", "error");
           updateBuyModalPreview();
           return;
         }
@@ -3976,6 +4032,15 @@
                 coopCodeWeek: currentWeek,
                 coopCodeUsed: false,
                 coopJoinWeek: ""
+              }),
+              setDoc(doc(db, "artifacts", appId, "public", "data", "coop_codes", validCode), {
+                code: validCode,
+                username: st.username,
+                nombre: st.nombre || "",
+                apellido: st.apellido || "",
+                house: st.house || "",
+                coopCodeWeek: currentWeek,
+                coopCodeUsed: false
               })
             );
           }
