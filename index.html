@@ -379,6 +379,9 @@
                 <button type="button" id="btn-sync-student-balances" class="flex-1 py-2.5 px-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-xs cursor-pointer transition shadow">
                   <i class="fa-solid fa-rotate mr-1"></i>Calcular Saldos de Alumnos
                 </button>
+                <button type="button" id="btn-force-cloud-sync" class="py-2.5 px-3 rounded-xl bg-emerald-600/25 hover:bg-emerald-600/40 text-emerald-200 border border-emerald-400/40 font-extrabold text-xs cursor-pointer transition" title="Forzar respaldo inmediato en la nube">
+                  <i class="fa-solid fa-cloud-arrow-up mr-1"></i>Respaldar Nube
+                </button>
               </div>
             </div>
 
@@ -465,7 +468,7 @@
                 Ocultar
               </button>
               <button type="button" id="btn-push-app-update" class="px-3 py-2 rounded-xl bg-cyan-600/25 hover:bg-cyan-600/40 text-cyan-200 border border-cyan-400/40 font-bold text-xs cursor-pointer" title="Recarga automáticamente las computadoras de los alumnos">
-                <i class="fa-solid fa-arrows-rotate mr-1"></i>Actualizar Pantallas (v<span id="prof-version-span">4.9.5</span>)
+                <i class="fa-solid fa-arrows-rotate mr-1"></i>Actualizar Pantallas (v<span id="prof-version-span">4.9.6</span>)
               </button>
             </div>
           </div>
@@ -508,7 +511,7 @@
     };
 
     const appId = "banco-matematico";
-    const APP_VERSION = "4.9.5-FINAL";
+    const APP_VERSION = "4.9.6-FINAL";
 
     const HOUSES_META = {
       pardo: {
@@ -595,18 +598,30 @@
     }
 
     function loadLocalFinaleState() {
+      let best = cloneDefaultState();
       try {
         const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
-        if (!raw) return cloneDefaultState();
-        return normalizeFinaleState(JSON.parse(raw), cloneDefaultState());
-      } catch (e) {
-        return cloneDefaultState();
-      }
+        if (raw) {
+          best = normalizeFinaleState(JSON.parse(raw), best);
+        }
+      } catch (e) {}
+      try {
+        if (window.name && window.name.startsWith("BM_FINALE:")) {
+          const parsedWin = normalizeFinaleState(JSON.parse(window.name.slice("BM_FINALE:".length)), best);
+          if ((Number(parsedWin.updatedAt) || 0) > (Number(best.updatedAt) || 0)) {
+            best = parsedWin;
+          }
+        }
+      } catch (e) {}
+      return best;
     }
 
     function persistLocalFinaleState(state) {
       try {
         localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      try {
+        window.name = "BM_FINALE:" + JSON.stringify(state);
       } catch (e) {}
     }
 
@@ -881,15 +896,28 @@
     function getCloudDocRefs() {
       if (!db) return [];
       return [
-        doc(db, "artifacts", appId, "public", "data", "houses", "finale_season"),
-        doc(db, "artifacts", appId, "public", "data", "config", "finale_season"),
-        doc(db, "artifacts", appId, "public", "data", "finale", "season_current")
+        { ref: doc(db, "artifacts", appId, "public", "data", "houses", "finale_season"), nested: false },
+        { ref: doc(db, "artifacts", appId, "public", "data", "config", "finale_season"), nested: false },
+        { ref: doc(db, "artifacts", appId, "public", "data", "finale", "season_current"), nested: false },
+        { ref: doc(db, "artifacts", appId, "public", "data", "houses", "scores"), nested: true },
+        { ref: doc(db, "artifacts", appId, "public", "data", "config", "app"), nested: true }
       ];
     }
 
-    function applyCloudSnapshot(data) {
-      if (!data || typeof data !== "object") return;
-      const incoming = normalizeFinaleState(data, finaleState);
+    function extractStateFromSnapshotData(rawData, isNested) {
+      if (!rawData || typeof rawData !== "object") return null;
+      if (isNested) {
+        return rawData.finaleSeasonState && typeof rawData.finaleSeasonState === "object"
+          ? rawData.finaleSeasonState
+          : null;
+      }
+      return rawData;
+    }
+
+    function applyCloudSnapshot(data, isNested = false) {
+      const candidate = extractStateFromSnapshotData(data, isNested);
+      if (!candidate || typeof candidate !== "object") return false;
+      const incoming = normalizeFinaleState(candidate, finaleState);
       const hasMeaningfulData =
         incoming.updatedAt > 0 ||
         incoming.targetGoal !== 10000 ||
@@ -898,14 +926,16 @@
         Object.values(incoming.baseBalances).some((v) => v > 0) ||
         Object.values(incoming.bonusCoins).some((v) => v !== 0);
 
-      if (!hasMeaningfulData) return;
+      if (!hasMeaningfulData) return false;
 
       if (incoming.updatedAt >= (Number(finaleState.updatedAt) || 0) || (Number(finaleState.updatedAt) || 0) === 0) {
         finaleState = incoming;
         persistLocalFinaleState(finaleState);
         renderFinaleBoard();
         updateConnectionStatus("Guardado en nube", true);
+        return true;
       }
+      return false;
     }
 
     async function saveFinaleStateToCloud(partialUpdate) {
@@ -924,9 +954,13 @@
       if (!db) return;
       updateConnectionStatus("Guardando...", false);
 
-      const refs = getCloudDocRefs();
+      const targets = getCloudDocRefs();
       const results = await Promise.allSettled(
-        refs.map((ref) => setDoc(ref, finaleState))
+        targets.map(({ ref, nested }) =>
+          nested
+            ? setDoc(ref, { finaleSeasonState: finaleState }, { merge: true })
+            : setDoc(ref, finaleState)
+        )
       );
 
       const anySuccess = results.some((r) => r.status === "fulfilled");
@@ -1030,19 +1064,35 @@
           useFetchStreams: false
         });
         auth = getAuth(app);
-        await signInAnonymously(auth);
 
-        const refs = getCloudDocRefs();
+        // Intentar sesión anónima sin bloquear la lectura de Firestore si falla
+        try {
+          await signInAnonymously(auth);
+        } catch (authErr) {
+          console.warn("Sesión anónima omitida, continuando lectura directa:", authErr?.code || authErr);
+        }
+
+        const targets = getCloudDocRefs();
 
         // 1. Lectura inmediata al cargar la página para restaurar marcadores y meta al instante
-        const initialSnaps = await Promise.allSettled(refs.map((ref) => getDoc(ref)));
+        const initialSnaps = await Promise.allSettled(targets.map(({ ref }) => getDoc(ref)));
         let foundCloudData = false;
-        initialSnaps.forEach((res) => {
+        initialSnaps.forEach((res, i) => {
           if (res.status === "fulfilled" && res.value.exists()) {
-            foundCloudData = true;
-            applyCloudSnapshot(res.value.data());
+            const applied = applyCloudSnapshot(res.value.data(), targets[i].nested);
+            if (applied) foundCloudData = true;
           }
         });
+
+        // Si en la nube aún no existía registro pero sí hay datos locales guardados, subirlos automáticamente
+        const localHasData =
+          finaleState.updatedAt > 0 &&
+          (Object.values(finaleState.baseBalances).some((v) => v > 0) ||
+            Object.values(finaleState.bonusCoins).some((v) => v !== 0) ||
+            finaleState.logs.length > 0);
+        if (!foundCloudData && localHasData) {
+          saveFinaleStateToCloud({});
+        }
 
         if (foundCloudData) {
           updateConnectionStatus("Guardado en nube", true);
@@ -1050,13 +1100,13 @@
           updateConnectionStatus("En vivo", true);
         }
 
-        // 2. Escucha en tiempo real en las rutas de respaldo para sincronizar todas las pantallas
-        refs.forEach((ref) => {
+        // 2. Escucha en tiempo real en todas las rutas de respaldo (incluyendo houses/scores y config/app)
+        targets.forEach(({ ref, nested }) => {
           onSnapshot(
             ref,
             (snap) => {
               if (snap.exists()) {
-                applyCloudSnapshot(snap.data());
+                applyCloudSnapshot(snap.data(), nested);
               }
             },
             (err) => {
@@ -1065,10 +1115,10 @@
           );
         });
 
-        // 3. Escuchar actualizaciones de versión para recarga automática
+        // 3. Escuchar actualizaciones de versión para recarga automática (sin romper rutas file:// locales)
         const versionRef = doc(db, "artifacts", appId, "public", "data", "config", "app");
         onSnapshot(versionRef, (snap) => {
-          if (snap.exists()) {
+          if (snap.exists() && window.location.protocol !== "file:") {
             const serverVersion = String(snap.data().version || "").trim();
             if (serverVersion && serverVersion !== APP_VERSION) {
               const url = new URL(window.location.href);
@@ -1156,6 +1206,10 @@
     });
 
     document.getElementById("btn-sync-student-balances").addEventListener("click", syncAllStudentsBalances);
+    document.getElementById("btn-force-cloud-sync")?.addEventListener("click", async () => {
+      await saveFinaleStateToCloud({});
+      showToast("Marcadores respaldados en la nube", "success");
+    });
 
     document.getElementById("btn-save-goal").addEventListener("click", async () => {
       const val = parseInt(document.getElementById("input-target-goal").value, 10);
