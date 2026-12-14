@@ -71,19 +71,100 @@
     .fairy-light:nth-child(2n) { animation-delay: 0.45s; }
     .fairy-light:nth-child(3n) { animation-delay: 0.9s; }
     .fairy-light:nth-child(4n) { animation-delay: 1.35s; }
+    /* Relojes de Arena de Casas estilo Hogwarts */
+    .hourglass-frame {
+      position: relative;
+      width: 104px;
+      height: 184px;
+      margin: 0 auto;
+    }
+    .hourglass-glass {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      clip-path: polygon(6% 0%, 94% 0%, 94% 12%, 57% 48%, 57% 52%, 94% 88%, 94% 100%, 6% 100%, 6% 88%, 43% 52%, 43% 48%, 6% 12%);
+      background: linear-gradient(135deg, rgba(255,255,255,0.14) 0%, rgba(15,23,42,0.75) 50%, rgba(255,255,255,0.08) 100%);
+      box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.25);
+    }
+    .hourglass-fill {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      transition: height 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+    }
+    .hourglass-fill::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,0.55) 1.5px, transparent 2px),
+        radial-gradient(circle, rgba(251,191,36,0.65) 2px, transparent 2.5px);
+      background-size: 16px 16px, 22px 22px;
+      background-position: 0 0, 8px 8px;
+      opacity: 0.7;
+    }
+    .hourglass-fill::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.65);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
+    }
+    .hourglass-stream {
+      position: absolute;
+      top: 47%;
+      bottom: 4%;
+      left: 50%;
+      width: 3px;
+      transform: translateX(-50%);
+      opacity: 0.75;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.9) 0px,
+        rgba(255, 255, 255, 0.9) 4px,
+        transparent 4px,
+        transparent 8px
+      );
+      animation: sandFall 0.8s linear infinite;
+    }
+    @keyframes sandFall {
+      from { background-position: 0 0; }
+      to { background-position: 0 16px; }
+    }
+    .hourglass-cap {
+      height: 11px;
+      width: 124px;
+      margin: 0 auto;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #78350f 0%, #fbbf24 30%, #fef08a 50%, #d97706 75%, #78350f 100%);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.85), inset 0 1px 1px rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(253, 224, 71, 0.7);
+    }
+    .goal-spotlight-card {
+      background: radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.32), rgba(225, 29, 72, 0.22) 55%, rgba(11, 24, 44, 0.96) 100%);
+      box-shadow:
+        0 0 0 2px rgba(251, 191, 36, 0.75),
+        0 0 35px rgba(251, 191, 36, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #091511; }
     ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #f59e0b, #dc2626); border-radius: 9999px; }
   </style>
 </head>
-<body class="text-slate-100 min-h-screen flex flex-col selection:bg-amber-400 selection:text-slate-950 relative overflow-x-hidden">
+<body class="text-slate-100 min-h-screen lg:h-screen flex flex-col selection:bg-amber-400 selection:text-slate-950 relative overflow-x-hidden lg:overflow-hidden">
   <!-- Nieve y destellos dorados -->
   <canvas id="snow-canvas" class="fixed inset-0 pointer-events-none z-[60]" aria-hidden="true"></canvas>
   <!-- Confeti para cuando se revele al ganador el viernes -->
   <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-[70] hidden" aria-hidden="true"></canvas>
 
   <!-- Barra de Navegación -->
-  <nav class="bg-[#0b182c]/90 backdrop-blur-md border-b border-amber-400/35 sticky top-0 z-40 shadow-lg shadow-black/50">
+  <nav class="bg-[#0b182c]/90 backdrop-blur-md border-b border-amber-400/35 sticky top-0 z-40 shadow-lg shadow-black/50 shrink-0">
     <div class="festive-garland-bar w-full"></div>
     <div class="max-w-7xl mx-auto px-4 flex justify-between items-center h-3.5 overflow-hidden opacity-95 pointer-events-none" aria-hidden="true">
       <span class="fairy-light bg-amber-300 shadow-[0_0_10px_#fcd34d]"></span>
@@ -101,7 +182,8 @@
     </div>
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3.5">
-        <div class="relative w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 via-rose-600 to-amber-700 border-2 border-amber-200/90 flex items-center justify-center text-white text-xl shrink-0 shadow-lg shadow-amber-500/30">
+        <!-- Disparador secreto: mantener presionada la corona 3 segundos -->
+        <div id="secret-crown-trigger" class="relative w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 via-rose-600 to-amber-700 border-2 border-amber-200/90 flex items-center justify-center text-white text-xl shrink-0 shadow-lg shadow-amber-500/30 select-none">
           <i class="fa-solid fa-crown"></i>
           <span class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-white text-amber-600 text-[10px] flex items-center justify-center shadow border border-amber-400">
             <i class="fa-solid fa-star"></i>
@@ -119,65 +201,94 @@
       </div>
       <div class="flex items-center gap-2.5">
         <span id="connection-badge" class="hidden sm:flex text-[11px] font-semibold text-emerald-300 bg-emerald-950/80 px-2.5 py-1 rounded-full border border-amber-400/30 items-center gap-1.5">
-          <span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span>
-          <span>En vivo</span>
+          <span id="connection-dot" class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span>
+          <span id="connection-text">Conectando...</span>
         </span>
-        <button type="button" id="btn-profesor" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-rose-600 hover:from-amber-400 hover:to-rose-500 text-xs sm:text-sm font-extrabold text-white border border-amber-200/70 transition flex items-center gap-2 cursor-pointer shadow-md shadow-amber-900/40">
-          <i class="fa-solid fa-chalkboard-user text-amber-100"></i>
-          <span>Profesor</span>
-        </button>
       </div>
     </div>
   </nav>
 
   <!-- Contenido Principal -->
-  <main class="w-full max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-7 flex-1 flex flex-col gap-5">
-    <!-- Banner del Gran Botín y Meta de Temporada -->
-    <section class="bg-[#0b182c]/90 backdrop-blur-md border border-amber-400/45 luxury-gold-border rounded-3xl p-5 sm:p-6 relative overflow-hidden">
+  <main class="w-full max-w-6xl mx-auto px-4 sm:px-6 py-3 flex-1 lg:min-h-0 flex flex-col justify-between gap-2.5 lg:overflow-hidden">
+    <!-- Banner del Gran Botín + Indicador Llamativo de Meta del Viernes -->
+    <section class="bg-[#0b182c]/90 backdrop-blur-md border border-amber-400/45 luxury-gold-border rounded-3xl p-4 sm:p-5 relative overflow-hidden shrink-0">
       <div class="absolute -right-8 -bottom-8 text-amber-400/5 text-9xl pointer-events-none select-none">
         <i class="fa-solid fa-trophy"></i>
       </div>
-      <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-        <div class="space-y-1.5 max-w-xl">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-rose-600/30 text-rose-200 border border-rose-400/40">
-            <i class="fa-solid fa-fire text-amber-300"></i> Cierre de Temporada &bull; Todo o Nada
-          </span>
-          <h2 class="text-xl sm:text-2xl font-black text-white leading-tight">
-            ¡La primera Casa en alcanzar la meta se lleva el Botín Completo!
-          </h2>
-          <p class="text-xs sm:text-sm text-sky-100/80">
-            Cada Casa arranca con la suma de las monedas de matemáticas acumuladas en las bóvedas de sus alumnos, más las monedas ganadas en los retos especiales de esta semana.
-          </p>
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+        <!-- Descripción y Botín -->
+        <div class="lg:col-span-7 space-y-3">
+          <div class="space-y-1.5">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-rose-600/30 text-rose-200 border border-rose-400/40">
+              <i class="fa-solid fa-fire text-amber-300"></i> Gran Final &bull; Relojes de Arena de las Casas
+            </span>
+            <h2 class="text-xl sm:text-2xl font-black text-white leading-tight">
+              ¡La Casa con más monedas al alcanzar la meta el viernes se lleva todo el Botín!
+            </h2>
+            <p class="text-xs sm:text-sm text-sky-100/80">
+              Cada reloj de arena se llena con las monedas acumuladas de sus alumnos más los puntos ganados en los retos de la semana.
+            </p>
+          </div>
+
+          <!-- Botín en juego -->
+          <div class="grid grid-cols-3 gap-2.5 max-w-md">
+            <div class="bg-emerald-950/70 border border-emerald-500/45 rounded-2xl px-3 py-2.5 flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-base shrink-0">
+                <i class="fa-solid fa-seedling"></i>
+              </div>
+              <div>
+                <p class="text-lg font-black text-white leading-none">30</p>
+                <p class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-300 mt-0.5">Semillas</p>
+              </div>
+            </div>
+            <div class="bg-sky-950/70 border border-sky-500/45 rounded-2xl px-3 py-2.5 flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center text-base shrink-0">
+                <i class="fa-solid fa-tree"></i>
+              </div>
+              <div>
+                <p class="text-lg font-black text-white leading-none">4</p>
+                <p class="text-[10px] font-extrabold uppercase tracking-wider text-sky-300 mt-0.5">Virtudes</p>
+              </div>
+            </div>
+            <div class="bg-amber-950/70 border border-amber-400/55 rounded-2xl px-3 py-2.5 flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center text-base shrink-0">
+                <i class="fa-solid fa-shield-halved"></i>
+              </div>
+              <div>
+                <p class="text-lg font-black text-white leading-none">1</p>
+                <p class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300 mt-0.5">Caballero</p>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <!-- Tarjetas del Botín + Meta -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 shrink-0">
-          <div class="bg-emerald-950/60 border border-emerald-500/45 rounded-2xl p-3 text-center">
-            <i class="fa-solid fa-seedling text-emerald-400 text-lg"></i>
-            <p class="text-xl font-black text-white mt-0.5">30</p>
-            <p class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">Semillas</p>
-          </div>
-          <div class="bg-sky-950/60 border border-sky-500/45 rounded-2xl p-3 text-center">
-            <i class="fa-solid fa-tree text-sky-400 text-lg"></i>
-            <p class="text-xl font-black text-white mt-0.5">4</p>
-            <p class="text-[10px] font-extrabold uppercase tracking-wider text-sky-300">Virtudes</p>
-          </div>
-          <div class="bg-amber-950/60 border border-amber-400/55 rounded-2xl p-3 text-center">
-            <i class="fa-solid fa-shield-halved text-amber-300 text-lg"></i>
-            <p class="text-xl font-black text-white mt-0.5">1</p>
-            <p class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">Caballero</p>
-          </div>
-          <div class="bg-gradient-to-b from-amber-500/25 to-rose-950/60 border-2 border-amber-300/75 rounded-2xl p-3 text-center shadow-lg shadow-amber-500/10">
-            <i class="fa-solid fa-bullseye text-amber-300 text-lg"></i>
-            <p id="goal-display-value" class="text-xl font-black text-amber-300 mt-0.5">3,500</p>
-            <p class="text-[10px] font-extrabold uppercase tracking-wider text-white">Meta (Mon.)</p>
+        <!-- Indicador Gigante y Llamativo de la Meta del Viernes -->
+        <div class="lg:col-span-5">
+          <div class="goal-spotlight-card rounded-3xl p-4 sm:p-5 text-center relative overflow-hidden">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-[10px] sm:text-xs font-black uppercase tracking-widest shadow-md mb-1.5">
+              <i class="fa-solid fa-bullseye"></i>
+              <span>Meta Oficial del Viernes</span>
+            </div>
+            <div class="flex items-center justify-center gap-2.5 my-1">
+              <i class="fa-solid fa-coins text-amber-300 text-2xl sm:text-3xl animate-pulse"></i>
+              <span id="goal-display-value" class="text-4xl sm:text-5xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-300 to-amber-400 gold-shimmer-text drop-shadow-[0_2px_12px_rgba(251,191,36,0.5)]">
+                10,000
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-amber-100">
+              Monedas de Matemáticas
+            </p>
+            <div class="mt-2.5 pt-2 border-t border-amber-400/25 flex items-center justify-center gap-2 text-[11px] font-bold text-rose-200">
+              <i class="fa-solid fa-trophy text-amber-300"></i>
+              <span>¡Llena el reloj de arena de tu Casa para ganar!</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Banner de Ganador Revelado (Se muestra el viernes cuando el profesor pulsa Revelar) -->
-    <section id="winner-reveal-banner" class="hidden bg-gradient-to-r from-amber-600/35 via-rose-700/35 to-amber-600/35 border-2 border-amber-300 rounded-3xl p-6 text-center shadow-2xl shadow-amber-500/25 relative overflow-hidden">
+    <section id="winner-reveal-banner" class="hidden bg-gradient-to-r from-amber-600/35 via-rose-700/35 to-amber-600/35 border-2 border-amber-300 rounded-3xl p-4 text-center shadow-2xl shadow-amber-500/25 relative overflow-hidden shrink-0">
       <div class="space-y-2 relative z-10">
         <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-amber-400 text-slate-950 text-3xl shadow-xl mx-auto mb-1 animate-bounce">
           <i class="fa-solid fa-crown"></i>
@@ -192,22 +303,23 @@
       </div>
     </section>
 
-    <!-- Marcador de Carrera por Casa -->
-    <section class="grid grid-cols-1 md:grid-cols-2 gap-4" id="finale-houses-grid">
+    <!-- Relojes de Arena en Hilera (4 Casas Juntas) -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:flex-1 lg:min-h-0" id="finale-houses-grid">
       <!-- Renderizado dinámicamente -->
     </section>
 
-    <!-- Bitácora de Retos de la Semana -->
-    <section class="bg-[#0b182c]/85 backdrop-blur-md border border-sky-300/25 rounded-3xl p-4 sm:p-5">
-      <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-800">
-        <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-white flex items-center gap-2">
+    <!-- Bitácora de Retos de la Semana (Altura estrictamente fija con scroll interno para no estirar la página) -->
+    <section class="bg-[#0b182c]/95 backdrop-blur-md border border-sky-300/25 rounded-2xl px-4 py-2.5 h-[126px] shrink-0 flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between gap-2 pb-1.5 mb-1.5 border-b border-slate-800 shrink-0">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-white flex items-center gap-2">
           <i class="fa-solid fa-bolt text-amber-400"></i>
           <span>Movimientos y Retos de la Gran Final</span>
+          <span id="logs-count-badge" class="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-400/20 text-amber-200 border border-amber-400/40">0</span>
         </h3>
-        <span class="text-[11px] text-slate-400 font-semibold">Los puntos oficiales de la Copa permanecen protegidos</span>
+        <span class="text-[11px] text-slate-400 font-semibold hidden sm:inline">Desliza dentro de este cuadro para ver movimientos anteriores</span>
       </div>
-      <div id="finale-logs-list" class="flex flex-col gap-2 max-h-56 overflow-y-auto pr-1">
-        <p class="text-xs text-slate-500 italic text-center py-4">Aún no se han registrado puntos extra en la Gran Final.</p>
+      <div id="finale-logs-list" class="flex-1 min-h-0 overflow-y-auto pr-1 flex flex-col gap-1.5">
+        <p class="text-xs text-slate-500 italic text-center py-2">Aún no se han registrado puntos extra en la Gran Final.</p>
       </div>
     </section>
   </main>
@@ -276,7 +388,7 @@
                 </p>
               </div>
               <div class="flex items-center gap-2 pt-1">
-                <input type="number" id="input-target-goal" min="100" step="50" value="3500" class="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-amber-400/40 text-amber-300 font-mono font-black text-base focus:border-amber-400 focus:outline-none">
+                <input type="number" id="input-target-goal" min="100" step="50" value="10000" class="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-amber-400/40 text-amber-300 font-mono font-black text-base focus:border-amber-400 focus:outline-none">
                 <button type="button" id="btn-save-goal" class="py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs cursor-pointer transition">
                   Guardar Meta
                 </button>
@@ -347,7 +459,7 @@
                 Ocultar
               </button>
               <button type="button" id="btn-push-app-update" class="px-3 py-2 rounded-xl bg-cyan-600/25 hover:bg-cyan-600/40 text-cyan-200 border border-cyan-400/40 font-bold text-xs cursor-pointer" title="Recarga automáticamente las computadoras de los alumnos">
-                <i class="fa-solid fa-arrows-rotate mr-1"></i>Actualizar Pantallas (v<span id="prof-version-span">4.8.1</span>)
+                <i class="fa-solid fa-arrows-rotate mr-1"></i>Actualizar Pantallas (v<span id="prof-version-span">4.9.0</span>)
               </button>
             </div>
           </div>
@@ -390,7 +502,7 @@
     };
 
     const appId = "banco-matematico";
-    const APP_VERSION = "4.8.1-FINAL";
+    const APP_VERSION = "4.9.0-FINAL";
 
     const HOUSES_META = {
       pardo: {
@@ -398,7 +510,8 @@
         bg: "bg-amber-900/40",
         border: "border-amber-500/60",
         text: "text-amber-400",
-        bar: "bg-gradient-to-r from-amber-700 via-amber-500 to-yellow-400",
+        bar: "bg-gradient-to-t from-amber-800 via-amber-500 to-yellow-300",
+        glow: "shadow-[0_0_24px_rgba(245,158,11,0.35)]",
         icon: "fa-paw"
       },
       polar: {
@@ -406,7 +519,8 @@
         bg: "bg-sky-900/40",
         border: "border-sky-400/60",
         text: "text-sky-300",
-        bar: "bg-gradient-to-r from-sky-700 via-sky-500 to-cyan-300",
+        bar: "bg-gradient-to-t from-sky-800 via-sky-500 to-cyan-200",
+        glow: "shadow-[0_0_24px_rgba(56,189,248,0.35)]",
         icon: "fa-snowflake"
       },
       kodiak: {
@@ -414,7 +528,8 @@
         bg: "bg-rose-900/40",
         border: "border-rose-500/60",
         text: "text-rose-400",
-        bar: "bg-gradient-to-r from-rose-700 via-rose-500 to-amber-400",
+        bar: "bg-gradient-to-t from-rose-800 via-rose-500 to-amber-300",
+        glow: "shadow-[0_0_24px_rgba(244,63,94,0.35)]",
         icon: "fa-fire-flame-curved"
       },
       grizzlie: {
@@ -422,22 +537,76 @@
         bg: "bg-emerald-900/40",
         border: "border-emerald-500/60",
         text: "text-emerald-400",
-        bar: "bg-gradient-to-r from-emerald-700 via-emerald-500 to-lime-300",
+        bar: "bg-gradient-to-t from-emerald-800 via-emerald-500 to-lime-300",
+        glow: "shadow-[0_0_24px_rgba(16,185,129,0.35)]",
         icon: "fa-tree"
       }
     };
 
+    const LOCAL_STORAGE_KEY = "banco_matematico_finale_permanent_v1";
+
+    function cloneDefaultState() {
+      return {
+        targetGoal: 10000,
+        baseBalances: { pardo: 0, polar: 0, kodiak: 0, grizzlie: 0 },
+        studentCounts: { pardo: 0, polar: 0, kodiak: 0, grizzlie: 0 },
+        bonusCoins: { pardo: 0, polar: 0, kodiak: 0, grizzlie: 0 },
+        winnerRevealed: false,
+        winnerHouse: "",
+        logs: [],
+        updatedAt: 0
+      };
+    }
+
+    function normalizeFinaleState(raw, fallback = cloneDefaultState()) {
+      if (!raw || typeof raw !== "object") return fallback;
+      const goalVal = Number(raw.targetGoal);
+      return {
+        targetGoal: !isNaN(goalVal) && goalVal >= 1 ? goalVal : (Number(fallback.targetGoal) || 10000),
+        baseBalances: {
+          pardo: Number(raw.baseBalances?.pardo ?? fallback.baseBalances?.pardo ?? 0) || 0,
+          polar: Number(raw.baseBalances?.polar ?? fallback.baseBalances?.polar ?? 0) || 0,
+          kodiak: Number(raw.baseBalances?.kodiak ?? fallback.baseBalances?.kodiak ?? 0) || 0,
+          grizzlie: Number(raw.baseBalances?.grizzlie ?? fallback.baseBalances?.grizzlie ?? 0) || 0
+        },
+        studentCounts: {
+          pardo: Number(raw.studentCounts?.pardo ?? fallback.studentCounts?.pardo ?? 0) || 0,
+          polar: Number(raw.studentCounts?.polar ?? fallback.studentCounts?.polar ?? 0) || 0,
+          kodiak: Number(raw.studentCounts?.kodiak ?? fallback.studentCounts?.kodiak ?? 0) || 0,
+          grizzlie: Number(raw.studentCounts?.grizzlie ?? fallback.studentCounts?.grizzlie ?? 0) || 0
+        },
+        bonusCoins: {
+          pardo: Number(raw.bonusCoins?.pardo ?? fallback.bonusCoins?.pardo ?? 0) || 0,
+          polar: Number(raw.bonusCoins?.polar ?? fallback.bonusCoins?.polar ?? 0) || 0,
+          kodiak: Number(raw.bonusCoins?.kodiak ?? fallback.bonusCoins?.kodiak ?? 0) || 0,
+          grizzlie: Number(raw.bonusCoins?.grizzlie ?? fallback.bonusCoins?.grizzlie ?? 0) || 0
+        },
+        winnerRevealed: Boolean(raw.winnerRevealed),
+        winnerHouse: String(raw.winnerHouse || ""),
+        logs: Array.isArray(raw.logs) ? raw.logs : (Array.isArray(fallback.logs) ? fallback.logs : []),
+        updatedAt: Number(raw.updatedAt) || Number(fallback.updatedAt) || 0
+      };
+    }
+
+    function loadLocalFinaleState() {
+      try {
+        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+        if (!raw) return cloneDefaultState();
+        return normalizeFinaleState(JSON.parse(raw), cloneDefaultState());
+      } catch (e) {
+        return cloneDefaultState();
+      }
+    }
+
+    function persistLocalFinaleState(state) {
+      try {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
     let db = null;
     let auth = null;
-    let finaleState = {
-      targetGoal: 3500,
-      baseBalances: { pardo: 0, polar: 0, kodiak: 0, grizzlie: 0 },
-      studentCounts: { pardo: 0, polar: 0, kodiak: 0, grizzlie: 0 },
-      bonusCoins: { pardo: 0, polar: 0, kodiak: 0, grizzlie: 0 },
-      winnerRevealed: false,
-      winnerHouse: "",
-      logs: []
-    };
+    let finaleState = loadLocalFinaleState();
 
     function escapeHtml(text) {
       const div = document.createElement("div");
@@ -459,7 +628,7 @@
     }
 
     function getHouseTotals() {
-      const goal = Math.max(1, Number(finaleState.targetGoal) || 3500);
+      const goal = Math.max(1, Number(finaleState.targetGoal) || 10000);
       return Object.keys(HOUSES_META).map((key) => {
         const base = Number(finaleState.baseBalances?.[key]) || 0;
         const bonus = Number(finaleState.bonusCoins?.[key]) || 0;
@@ -482,7 +651,7 @@
     }
 
     function renderFinaleBoard() {
-      const goal = Math.max(1, Number(finaleState.targetGoal) || 3500);
+      const goal = Math.max(1, Number(finaleState.targetGoal) || 10000);
       document.getElementById("goal-display-value").textContent = goal.toLocaleString("es-MX");
 
       const goalInput = document.getElementById("input-target-goal");
@@ -501,45 +670,62 @@
         hintEl.textContent = `Líder actual: ${highestTotal.toLocaleString("es-MX")} mon. • Meta sugerida: ${suggested.toLocaleString("es-MX")} mon.`;
       }
 
-      // Render tarjetas principales de las 4 Casas
+      // Render tarjetas principales de las 4 Casas en Hilera con Reloj de Arena Vertical
       const grid = document.getElementById("finale-houses-grid");
       grid.innerHTML = sortedEntries.map((h, idx) => {
         const isLeader = h.total > 0 && h.total === highestTotal;
         const rankBadge = idx === 0 && h.total > 0 ? "1° Lugar" : `${idx + 1}° Lugar`;
+        const fillHeight = Math.max(5, h.pct);
         return `
-          <div class="house-card border-2 ${h.reachedGoal || isLeader ? "border-amber-400 shadow-xl shadow-amber-500/15" : h.border} rounded-3xl p-5 flex flex-col justify-between gap-4 relative overflow-hidden">
-            ${isLeader ? '<div class="absolute top-3 right-3.5 text-amber-300 text-base drop-shadow-[0_0_8px_rgba(251,191,36,0.9)]"><i class="fa-solid fa-crown"></i></div>' : ""}
-            <div class="flex items-center justify-between gap-3 pr-5">
-              <div class="flex items-center gap-3">
-                <div class="w-12 h-12 rounded-2xl ${h.bg} border ${h.border} flex items-center justify-center ${h.text} text-xl shrink-0">
+          <div class="house-card border-2 ${h.reachedGoal || isLeader ? "border-amber-400 shadow-2xl shadow-amber-500/20" : h.border} rounded-3xl p-4 sm:p-5 flex flex-col items-center justify-between gap-3.5 relative overflow-hidden text-center">
+            ${isLeader ? '<div class="absolute top-3.5 right-3.5 text-amber-300 text-lg drop-shadow-[0_0_10px_rgba(251,191,36,0.95)] animate-bounce"><i class="fa-solid fa-crown"></i></div>' : ""}
+
+            <!-- Encabezado de Casa -->
+            <div class="flex flex-col items-center gap-1.5 w-full">
+              <div class="flex items-center justify-center gap-2">
+                <div class="w-9 h-9 rounded-xl ${h.bg} border ${h.border} flex items-center justify-center ${h.text} text-base shrink-0">
                   <i class="fa-solid ${h.icon}"></i>
                 </div>
-                <div>
-                  <div class="flex items-center gap-2">
-                    <h3 class="font-black text-lg tracking-wide ${h.text}">${h.name}</h3>
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-900 text-slate-300 border border-slate-700">${rankBadge}</span>
-                  </div>
-                  <p class="text-xs text-slate-400">${h.members} ${h.members === 1 ? "alumno" : "alumnos"} &bull; Partida: <strong class="text-slate-200">${h.base.toLocaleString("es-MX")}</strong> + Retos: <strong class="text-emerald-300">${h.bonus >= 0 ? "+" : ""}${h.bonus.toLocaleString("es-MX")}</strong></p>
-                </div>
+                <h3 class="font-black text-xl tracking-wider ${h.text}">${h.name}</h3>
               </div>
-              <div class="text-right shrink-0">
-                <span class="text-2xl sm:text-3xl font-black text-white leading-none block">${h.total.toLocaleString("es-MX")}</span>
-                <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">MONEDAS</span>
-              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${isLeader ? "bg-amber-400/20 text-amber-200 border border-amber-400/50" : "bg-slate-900 text-slate-300 border border-slate-700"}">
+                ${rankBadge} &bull; ${h.members} alumnos
+              </span>
             </div>
 
-            <div class="space-y-1.5">
-              <div class="flex items-center justify-between text-xs font-extrabold">
-                <span class="${h.reachedGoal ? "text-emerald-300" : "text-sky-200"}">
-                  ${h.reachedGoal ? "¡META ALCANZADA!" : `Progreso: ${h.pct}%`}
-                </span>
-                <span class="text-slate-400">
-                  ${h.reachedGoal ? `+${(h.total - goal).toLocaleString("es-MX")} sobre la meta` : `Faltan ${h.remaining.toLocaleString("es-MX")} mon.`}
-                </span>
+            <!-- Reloj de Arena Vertical estilo Harry Potter -->
+            <div class="py-1 flex flex-col items-center justify-center w-full">
+              <div class="hourglass-cap"></div>
+              <div class="hourglass-frame ${h.glow}">
+                <div class="hourglass-glass">
+                  <div class="hourglass-stream"></div>
+                  <div class="hourglass-fill ${h.bar}" style="height: ${fillHeight}%"></div>
+                </div>
+                <!-- Etiqueta flotante de porcentaje en el centro -->
+                <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                  <span class="px-2.5 py-0.5 rounded-full bg-slate-950/85 border border-amber-400/45 text-xs font-black text-white shadow-lg">
+                    ${h.pct}%
+                  </span>
+                </div>
               </div>
-              <div class="w-full h-3.5 bg-slate-900 rounded-full overflow-hidden border border-slate-800 p-0.5">
-                <div class="h-full ${h.bar} rounded-full transition-all duration-700" style="width: ${Math.max(4, h.pct)}%"></div>
+              <div class="hourglass-cap"></div>
+            </div>
+
+            <!-- Totales y Desglose -->
+            <div class="w-full space-y-2">
+              <div class="bg-slate-950/85 border border-slate-800 rounded-2xl py-2.5 px-3">
+                <span class="text-2xl sm:text-3xl font-black text-white leading-none block">${h.total.toLocaleString("es-MX")}</span>
+                <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-300 mt-0.5 block">MONEDAS TOTALES</span>
               </div>
+
+              <div class="flex items-center justify-between text-[11px] bg-slate-900/70 rounded-xl px-3 py-1.5 border border-slate-800/80">
+                <span class="text-slate-400">Partida: <strong class="text-slate-200">${h.base.toLocaleString("es-MX")}</strong></span>
+                <span class="text-slate-400">Retos: <strong class="text-emerald-300">${h.bonus >= 0 ? "+" : ""}${h.bonus.toLocaleString("es-MX")}</strong></span>
+              </div>
+
+              <p class="text-xs font-extrabold ${h.reachedGoal ? "text-emerald-300" : "text-sky-200"}">
+                ${h.reachedGoal ? "¡META ALCANZADA! (+" + (h.total - goal).toLocaleString("es-MX") + ")" : "Faltan " + h.remaining.toLocaleString("es-MX") + " mon. para la meta"}
+              </p>
             </div>
           </div>
         `;
@@ -592,19 +778,21 @@
       // Render Bitácora
       const logsEl = document.getElementById("finale-logs-list");
       const logs = Array.isArray(finaleState.logs) ? finaleState.logs : [];
+      const logsCountBadge = document.getElementById("logs-count-badge");
+      if (logsCountBadge) logsCountBadge.textContent = String(logs.length);
       if (logs.length === 0) {
-        logsEl.innerHTML = '<p class="text-xs text-slate-500 italic text-center py-4">Aún no se han registrado puntos extra en la Gran Final.</p>';
+        logsEl.innerHTML = '<p class="text-xs text-slate-500 italic text-center py-2">Aún no se han registrado puntos extra en la Gran Final.</p>';
       } else {
-        logsEl.innerHTML = logs.slice(0, 25).map((item) => {
+        logsEl.innerHTML = logs.slice(0, 40).map((item) => {
           const meta = HOUSES_META[item.house] || HOUSES_META.pardo;
           const dateStr = item.timestamp ? new Date(item.timestamp).toLocaleString("es-MX", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
           return `
-            <div class="bg-slate-950/90 border border-slate-800 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-3">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <span class="px-2 py-0.5 rounded-md text-[10px] font-black uppercase ${meta.bg} ${meta.text} border ${meta.border} shrink-0">${meta.name}</span>
-                <p class="text-xs text-slate-200 font-semibold truncate">${escapeHtml(item.text)}</p>
+            <div class="bg-slate-950/90 border border-slate-800 rounded-lg px-3 py-1.5 flex items-center justify-between gap-2.5 shrink-0">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="px-2 py-0.5 rounded text-[10px] font-black uppercase ${meta.bg} ${meta.text} border ${meta.border} shrink-0">${meta.name}</span>
+                <p class="text-xs text-slate-200 font-semibold truncate" title="${escapeHtml(item.text)}">${escapeHtml(item.text)}</p>
               </div>
-              <span class="text-[11px] font-mono text-slate-400 shrink-0">${escapeHtml(dateStr)}</span>
+              <span class="text-[10px] font-mono text-slate-400 shrink-0">${escapeHtml(dateStr)}</span>
             </div>
           `;
         }).join("");
@@ -673,16 +861,75 @@
       }
     }
 
+    function updateConnectionStatus(label, isOk = true) {
+      const textEl = document.getElementById("connection-text");
+      const dotEl = document.getElementById("connection-dot");
+      if (textEl) textEl.textContent = label;
+      if (dotEl) {
+        dotEl.className = isOk
+          ? "w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"
+          : "w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse";
+      }
+    }
+
+    function getCloudDocRefs() {
+      if (!db) return [];
+      return [
+        doc(db, "artifacts", appId, "public", "data", "houses", "finale_season"),
+        doc(db, "artifacts", appId, "public", "data", "config", "finale_season"),
+        doc(db, "artifacts", appId, "public", "data", "finale", "season_current")
+      ];
+    }
+
+    function applyCloudSnapshot(data) {
+      if (!data || typeof data !== "object") return;
+      const incoming = normalizeFinaleState(data, finaleState);
+      const hasMeaningfulData =
+        incoming.updatedAt > 0 ||
+        incoming.targetGoal !== 10000 ||
+        incoming.winnerRevealed ||
+        incoming.logs.length > 0 ||
+        Object.values(incoming.baseBalances).some((v) => v > 0) ||
+        Object.values(incoming.bonusCoins).some((v) => v !== 0);
+
+      if (!hasMeaningfulData) return;
+
+      if (incoming.updatedAt >= (Number(finaleState.updatedAt) || 0) || (Number(finaleState.updatedAt) || 0) === 0) {
+        finaleState = incoming;
+        persistLocalFinaleState(finaleState);
+        renderFinaleBoard();
+        updateConnectionStatus("Guardado en nube", true);
+      }
+    }
+
     async function saveFinaleStateToCloud(partialUpdate) {
-      finaleState = { ...finaleState, ...partialUpdate };
+      const nextState = normalizeFinaleState(
+        {
+          ...finaleState,
+          ...partialUpdate,
+          updatedAt: Date.now()
+        },
+        finaleState
+      );
+      finaleState = nextState;
+      persistLocalFinaleState(finaleState);
       renderFinaleBoard();
+
       if (!db) return;
-      try {
-        const finaleRef = doc(db, "artifacts", appId, "public", "data", "finale", "season_current");
-        await setDoc(finaleRef, finaleState, { merge: true });
-      } catch (err) {
-        console.error("Error guardando Gran Final en Firestore:", err);
-        showToast("Error al guardar en Firebase. Revisa tus Reglas de Firestore.", "error");
+      updateConnectionStatus("Guardando...", false);
+
+      const refs = getCloudDocRefs();
+      const results = await Promise.allSettled(
+        refs.map((ref) => setDoc(ref, finaleState))
+      );
+
+      const anySuccess = results.some((r) => r.status === "fulfilled");
+      if (anySuccess) {
+        updateConnectionStatus("Guardado en nube", true);
+      } else {
+        console.error("Error guardando Gran Final en Firestore:", results);
+        updateConnectionStatus("Guardado local", false);
+        showToast("Guardado en este navegador, pero Firebase rechazó la escritura (revisa Reglas de Firestore).", "error");
       }
     }
 
@@ -757,8 +1004,19 @@
       showToast(`${HOUSES_META[houseKey].name}: ${actionLabel} registradas`, "success");
     }
 
+    function openProfessorModal() {
+      document.getElementById("professor-modal").classList.remove("hidden");
+    }
+
     async function initApp() {
       renderFinaleBoard();
+
+      // Apertura automática si se entra con ?prof=1
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get("prof") === "1") {
+        openProfessorModal();
+      }
+
       try {
         const app = initializeApp(MI_CONFIGURACION_FIREBASE);
         db = initializeFirestore(app, {
@@ -768,16 +1026,40 @@
         auth = getAuth(app);
         await signInAnonymously(auth);
 
-        // Escuchar en vivo el marcador de la Gran Final
-        const finaleRef = doc(db, "artifacts", appId, "public", "data", "finale", "season_current");
-        onSnapshot(finaleRef, (snap) => {
-          if (snap.exists()) {
-            finaleState = { ...finaleState, ...snap.data() };
-            renderFinaleBoard();
+        const refs = getCloudDocRefs();
+
+        // 1. Lectura inmediata al cargar la página para restaurar marcadores y meta al instante
+        const initialSnaps = await Promise.allSettled(refs.map((ref) => getDoc(ref)));
+        let foundCloudData = false;
+        initialSnaps.forEach((res) => {
+          if (res.status === "fulfilled" && res.value.exists()) {
+            foundCloudData = true;
+            applyCloudSnapshot(res.value.data());
           }
         });
 
-        // Escuchar actualizaciones de versión para recarga automática
+        if (foundCloudData) {
+          updateConnectionStatus("Guardado en nube", true);
+        } else {
+          updateConnectionStatus("En vivo", true);
+        }
+
+        // 2. Escucha en tiempo real en las rutas de respaldo para sincronizar todas las pantallas
+        refs.forEach((ref) => {
+          onSnapshot(
+            ref,
+            (snap) => {
+              if (snap.exists()) {
+                applyCloudSnapshot(snap.data());
+              }
+            },
+            (err) => {
+              console.warn("Listener Firestore omitido en ruta:", ref.path, err?.code || err);
+            }
+          );
+        });
+
+        // 3. Escuchar actualizaciones de versión para recarga automática
         const versionRef = doc(db, "artifacts", appId, "public", "data", "config", "app");
         onSnapshot(versionRef, (snap) => {
           if (snap.exists()) {
@@ -791,13 +1073,44 @@
         });
       } catch (err) {
         console.error("Error inicializando Firebase:", err);
-        showToast("Error de conexión con Firebase", "error");
+        updateConnectionStatus("Modo local", false);
+        showToast("Error de conexión con Firebase (usando respaldo local)", "error");
       }
     }
 
-    // Eventos del Panel del Profesor
-    document.getElementById("btn-profesor").addEventListener("click", () => {
-      document.getElementById("professor-modal").classList.remove("hidden");
+    // Disparador secreto 1: Mantener presionada la corona 3 segundos (touch o ratón)
+    (function initSecretCrownTrigger() {
+      const crownEl = document.getElementById("secret-crown-trigger");
+      if (!crownEl) return;
+      let holdTimer = null;
+
+      const startHold = (e) => {
+        if (e.type === "mousedown" && e.button !== 0) return;
+        clearTimeout(holdTimer);
+        holdTimer = setTimeout(() => {
+          openProfessorModal();
+        }, 3000);
+      };
+
+      const cancelHold = () => {
+        clearTimeout(holdTimer);
+      };
+
+      crownEl.addEventListener("touchstart", startHold, { passive: true });
+      crownEl.addEventListener("touchend", cancelHold);
+      crownEl.addEventListener("touchcancel", cancelHold);
+      crownEl.addEventListener("touchmove", cancelHold, { passive: true });
+      crownEl.addEventListener("mousedown", startHold);
+      crownEl.addEventListener("mouseup", cancelHold);
+      crownEl.addEventListener("mouseleave", cancelHold);
+    })();
+
+    // Disparador secreto 2: Atajo de teclado Ctrl + Shift + P (o Cmd + Shift + P)
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "p") {
+        e.preventDefault();
+        openProfessorModal();
+      }
     });
 
     document.getElementById("btn-close-prof").addEventListener("click", async () => {
